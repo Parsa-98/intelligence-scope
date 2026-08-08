@@ -1,0 +1,158 @@
+---
+import Layout from "./Layout.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<Layout
+  title={`${frontmatter.title} | Intelligence Scope`}
+  description={frontmatter.description}
+>
+  <article class="article">
+    <header class="article-head">
+      <div class="meta">
+        <span class="topic-tag">{frontmatter.topic}</span>
+        <span class="dot">&middot;</span>
+        <time>{frontmatter.date}</time>
+      </div>
+      <h1>{frontmatter.title}</h1>
+      <p class="standfirst">{frontmatter.description}</p>
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <footer class="article-foot">
+      <a href="/articles">&larr; All articles</a>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .article {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4.5rem 2rem 0;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .topic-tag {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .dot {
+    opacity: 0.5;
+  }
+
+  .article-head h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin: 1rem 0 0;
+  }
+
+  .standfirst {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #39414e;
+    margin: 1.2rem 0 0;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .article-foot {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .article-foot a {
+    text-decoration: none;
+  }
+
+  .article-foot a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
+
+<style is:global>
+  .prose {
+    font-size: 1.14rem;
+    line-height: 1.75;
+  }
+
+  .prose > p:first-of-type::first-letter {
+    float: left;
+    font-size: 3.6rem;
+    line-height: 0.82;
+    padding: 0.1em 0.09em 0 0;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .prose h2 {
+    font-size: 1.7rem;
+    margin: 2.8rem 0 0;
+  }
+
+  .prose h3 {
+    font-size: 1.3rem;
+    margin: 2rem 0 0;
+  }
+
+  .prose p {
+    margin: 1.1rem 0 0;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin: 1.1rem 0 0;
+    padding-left: 1.3rem;
+  }
+
+  .prose li {
+    margin: 0.45rem 0;
+  }
+
+  .prose blockquote {
+    margin: 2rem 0 0;
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    border-left: 3px solid var(--blue);
+    font-size: 1.22rem;
+    color: #2c333f;
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  .prose code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.88em;
+    background: #eef1f6;
+    padding: 0.12em 0.38em;
+    border-radius: 3px;
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2.6rem 0 0;
+  }
+</style>

@@ -1,0 +1,40 @@
+INTELLIGENCE SCOPE - how to install these files
+================================================
+
+1. In VS Code, open the terminal (Terminal > New Terminal).
+   Make sure `pwd` ends in my-site.
+
+2. Delete your old src folder:
+
+      Remove-Item -Recurse -Force src
+
+3. Extract this zip into your my-site folder.
+   You should end up with:
+
+      my-site/src/...
+      my-site/public/favicon.svg
+
+4. Your site should already be reloading. If not:
+
+      npm run dev
+
+   Then open http://localhost:4321
+
+
+WHAT'S INSIDE
+-------------
+src/layouts/Layout.astro     Dark navy header + footer, shared by every page
+src/layouts/Article.astro    The wrapper for article pages
+src/components/Logo.astro    The node-network logo, drawn in code (SVG)
+src/pages/index.astro        Homepage
+src/pages/about.astro        About page
+src/pages/articles/index.astro   List of all articles
+src/pages/articles/*.md      Three sample articles - replace these with yours
+public/favicon.svg           The little icon in the browser tab
+
+
+TO ADD AN ARTICLE
+-----------------
+Copy any .md file in src/pages/articles/, rename it (lowercase, hyphens,
+no spaces), and change the block at the top between the --- lines.
+It appears on the homepage and the articles page automatically.

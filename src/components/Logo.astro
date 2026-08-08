@@ -1,0 +1,70 @@
+---
+// The node-network mark. Lines inherit `currentColor`, so it adapts to
+// dark or light backgrounds automatically.
+const { size = 34, wordmark = true } = Astro.props;
+---
+
+<span class="logo">
+  <svg
+    class="mark"
+    width={size}
+    height={size}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <g class="edges" stroke="currentColor" stroke-width="1.1">
+      <path d="M32 8 L52.8 20 M32 8 L52.8 44 M32 8 L32 56 M32 8 L11.2 44 M32 8 L11.2 20 M32 8 L32 32" />
+      <path d="M52.8 20 L52.8 44 M52.8 20 L32 56 M52.8 20 L11.2 44 M52.8 20 L11.2 20 M52.8 20 L32 32" />
+      <path d="M52.8 44 L32 56 M52.8 44 L11.2 44 M52.8 44 L11.2 20 M52.8 44 L32 32" />
+      <path d="M32 56 L11.2 44 M32 56 L11.2 20 M32 56 L32 32" />
+      <path d="M11.2 44 L11.2 20 M11.2 44 L32 32" />
+      <path d="M11.2 20 L32 32" />
+    </g>
+
+    <circle cx="32" cy="8" r="6.2" fill="var(--node-primary)" />
+    <circle cx="52.8" cy="20" r="5" fill="var(--node-bright)" />
+    <circle cx="32" cy="32" r="4" fill="var(--node-pale)" />
+    <circle cx="52.8" cy="44" r="5" fill="var(--node-pale)" />
+    <circle cx="32" cy="56" r="4.2" fill="var(--node-deep)" />
+    <circle cx="11.2" cy="44" r="5.6" fill="var(--node-pale)" />
+    <circle cx="11.2" cy="20" r="4.6" fill="var(--node-deep)" />
+  </svg>
+
+  {
+    wordmark && (
+      <span class="wordmark">
+        <span>Intelligence</span>
+        <span>Scope</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .mark {
+    flex: none;
+  }
+
+  .edges {
+    opacity: 0.42;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.02rem;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+</style>

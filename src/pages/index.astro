@@ -1,0 +1,402 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const modules = import.meta.glob("./articles/*.md", { eager: true });
+const articles = Object.values(modules).sort(
+  (a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
+);
+
+const lead = articles[0];
+const rest = articles.slice(1);
+
+const topics = [
+  { name: "Science", note: "How the physical world behaves" },
+  { name: "Technology", note: "The systems running underneath" },
+  { name: "History", note: "Why things ended up this way" },
+  { name: "Economics", note: "Money, incentives, and trade" },
+  { name: "Health", note: "The body, evidence-first" },
+];
+---
+
+<Layout>
+  <section class="hero wrap">
+    <div class="hero-main">
+      <span class="eyebrow">A general knowledge hub</span>
+      <h1>
+        Understand how<br />
+        things actually work.
+      </h1>
+      <p class="standfirst">
+        Intelligence Scope publishes careful, plain-language explanations across
+        science, technology, history, economics and health. No hype, no filler.
+        Just the reasoning laid out so you can follow it yourself.
+      </p>
+      <a class="cta" href="/articles">
+        Browse all articles
+        <span class="cta-arrow">&rarr;</span>
+      </a>
+    </div>
+
+    <aside class="hero-side">
+      <span class="eyebrow">Start here</span>
+      <ol class="starter">
+        {
+          articles.slice(0, 3).map((a) => (
+            <li>
+              <a href={a.url}>{a.frontmatter.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+  </section>
+
+  {
+    lead && (
+      <section class="lead-story wrap">
+        <span class="eyebrow">Latest</span>
+        <article class="lead-card">
+          <div class="lead-meta">
+            <span class="topic-tag">{lead.frontmatter.topic}</span>
+            <span class="dot">&middot;</span>
+            <time>{lead.frontmatter.date}</time>
+          </div>
+          <h2>
+            <a href={lead.url}>{lead.frontmatter.title}</a>
+          </h2>
+          <div class="lead-aside">
+            <p>{lead.frontmatter.description}</p>
+            <a class="read" href={lead.url}>Read the article</a>
+          </div>
+        </article>
+      </section>
+    )
+  }
+
+  {
+    rest.length > 0 && (
+      <section class="more wrap">
+        <span class="eyebrow">More reading</span>
+        <ul class="story-list">
+          {rest.map((a, i) => (
+            <li>
+              <span class="num">{String(i + 2).padStart(2, "0")}</span>
+              <div class="story-body">
+                <div class="lead-meta">
+                  <span class="topic-tag">{a.frontmatter.topic}</span>
+                  <span class="dot">&middot;</span>
+                  <time>{a.frontmatter.date}</time>
+                </div>
+                <h3>
+                  <a href={a.url}>{a.frontmatter.title}</a>
+                </h3>
+                <p>{a.frontmatter.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="topics wrap">
+    <span class="eyebrow">What we cover</span>
+    <ul class="topic-grid">
+      {
+        topics.map((t, i) => (
+          <li>
+            <span class="topic-num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{t.name}</h3>
+            <p>{t.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-top: 5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      gap: 4.5rem;
+      align-items: start;
+    }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+    margin: 1.1rem 0 0;
+  }
+
+  .standfirst {
+    max-width: 54ch;
+    margin: 1.6rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #2c333f;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.2rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--navy);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 0.35rem;
+  }
+
+  .cta-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .cta:hover .cta-arrow {
+    transform: translateX(4px);
+  }
+
+  .hero-side {
+    border-top: 3px solid var(--navy);
+    padding-top: 1.1rem;
+  }
+
+  .starter {
+    list-style: none;
+    counter-reset: s;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .starter li {
+    counter-increment: s;
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .starter li::before {
+    content: counter(s, decimal-leading-zero);
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    padding-top: 0.3rem;
+  }
+
+  .starter a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1.02rem;
+    line-height: 1.35;
+  }
+
+  .starter a:hover {
+    color: var(--blue);
+  }
+
+  /* ---------- stories ---------- */
+
+  .lead-story {
+    padding-top: 1rem;
+  }
+
+  .lead-card {
+    border-top: 3px solid var(--navy);
+    padding-top: 1.6rem;
+    margin-top: 1rem;
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  @media (min-width: 900px) {
+    .lead-card {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      column-gap: 4rem;
+      row-gap: 0.7rem;
+      align-items: start;
+    }
+
+    .lead-card .lead-meta {
+      grid-column: 1 / -1;
+    }
+
+    .lead-aside {
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  .lead-card h2 {
+    font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+    margin: 0.7rem 0 0;
+  }
+
+  .lead-card h2 a,
+  .story-body h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lead-card h2 a:hover,
+  .story-body h3 a:hover {
+    color: var(--blue);
+  }
+
+  .lead-card p {
+    max-width: 60ch;
+    color: #39414e;
+    margin: 1rem 0 0;
+  }
+
+  .lead-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .topic-tag {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .dot {
+    opacity: 0.5;
+  }
+
+  .read {
+    display: inline-block;
+    margin-top: 1.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--blue);
+  }
+
+  .read:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .more {
+    padding-top: 4.5rem;
+  }
+
+  .story-list {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .story-list li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .num {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    padding-top: 0.35rem;
+  }
+
+  .story-body h3 {
+    font-size: 1.55rem;
+    margin: 0.55rem 0 0;
+    max-width: 30ch;
+  }
+
+  .story-body p {
+    margin: 0.6rem 0 0;
+    max-width: 62ch;
+    color: #39414e;
+    font-size: 1rem;
+  }
+
+  /* ---------- topics ---------- */
+
+  .topics {
+    padding-top: 4.5rem;
+  }
+
+  .topic-grid {
+    list-style: none;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  @media (min-width: 620px) {
+    .topic-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 940px) {
+    .topic-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  .topic-grid li {
+    background: var(--paper);
+    padding: 1.5rem 1.25rem 1.8rem;
+    transition: background 0.18s ease;
+  }
+
+  .topic-grid li:hover {
+    background: #fff;
+  }
+
+  .topic-num {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--blue-bright);
+  }
+
+  .topic-grid h3 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .topic-grid p {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+</style>
