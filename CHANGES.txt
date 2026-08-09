@@ -505,3 +505,38 @@ and both showed worst on Sales.
 Checked at 1440, 1100, 820 and 390 pixels, on all four categories, measuring
 the actual overflow rather than looking at a screenshot. Zero clipping, zero
 collision, and the industries and funnel still fit one screen at 563px tall.
+
+
+================================================================
+NEW DEEP DIVE — HOW FINE TUNING WORKS AND WHERE IT WENT
+================================================================
+
+  /articles/how-fine-tuning-works
+
+  The gap in Deep Dives was the third way of changing a model's behaviour.
+  There was a piece on retrieval and pieces on how models work, and nothing on
+  fine tuning, which is the question people ask right after those two.
+
+  The angle nobody else has taken: fine tuning is being withdrawn as a
+  self-serve option, and most explanations of it have not caught up. OpenAI
+  published a retirement schedule on 7 May 2026, and the Gemini API has had no
+  fine tunable model since May 2025. Both facts are verified on the vendors'
+  own documentation pages and both are linked from the article.
+
+  Two new visuals, neither reused from anywhere else on the site:
+    - a three panel diagram of prompting against retrieval against fine tuning,
+      showing what each one changes, costs and cannot fix
+    - a timeline of the wind down, from OpenAI's deprecations page
+
+  Plus new hero artwork: a frozen grid of weights beside the small adapter that
+  actually gets trained.
+
+  Sources, all primary: the LoRA paper on arXiv, OpenAI's deprecations page,
+  OpenAI's reinforcement fine tuning guide, and Google's model tuning
+  documentation.
+
+  Checked against the other eight Deep Dives for overlap. No existing page
+  targets this keyword, and the article links to four of them rather than
+  repeating them.
+
+  Site is now 15 explainers, 4 news pieces and 2 roundups, 43 pages.
