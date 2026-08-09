@@ -1,11 +1,12 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is Machine Learning? Training, Inference and Generalisation"
-description: "Machine learning replaces hand-written rules with examples. Here is what training actually does, the three main types, and why generalisation is the whole game."
+description: "Machine learning replaces hand-written rules with examples. Here is the same feature built both ways, what training actually does, and the one mistake that ruins a model."
 cluster: "AI Basics"
 topic: "AI Basics"
 date: "2026-07-31"
-readingTime: "8 min read"
+updated: "2026-08-09"
+readingTime: "9 min read"
 image: "/img/art/what-is-machine-learning.svg"
 keyword: "what is machine learning"
 keywords: "machine learning explained, supervised learning, training vs inference, overfitting, generalisation"
@@ -30,29 +31,38 @@ faq:
 
 Machine learning is the part of artificial intelligence that stopped trying to write the rules down.
 
-That sentence carries most of the meaning. In traditional programming, a person works out the logic and encodes it: if the transaction is over this amount, and from this country, and the card was issued last week, flag it. In machine learning, you supply thousands of transactions already labelled fraudulent or legitimate, and the system works out the pattern itself.
+The easiest way to see what that means is to build the same thing twice.
 
-You are not specifying the answer. You are specifying what a good answer looks like, and letting an optimisation process search for one.
+<figure class="chart">
+  <img src="/img/charts/rules-vs-examples.svg" alt="Diagram comparing a hand-written set of if-then fraud rules with a machine learning approach where a pattern is learned from fifty thousand labelled transactions" width="680" height="296" loading="lazy" />
+  <figcaption>The same feature, a fraud check, built the old way and the new way. Notice that the second column has no rule in it at all.</figcaption>
+</figure>
+
+On the left, a person works out the logic and writes it down. On the right, nobody writes the logic. You supply examples that have already been judged, and an optimisation process searches for a pattern that fits them.
+
+You are not specifying the answer. You are specifying what a good answer looks like, and letting the search find one.
+
+That distinction matters commercially as well as technically. Stanford's [2026 AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report) reports that 88% of surveyed organisations now use AI in at least one business function, up from 78% a year earlier. Almost all of that is machine learning of the kind described here, not the kind in films.
 
 ## Training and inference are two different things
 
-Almost every misunderstanding about machine learning comes from blurring these.
+Almost every misunderstanding about machine learning comes from blurring these two words.
 
-**Training** is the expensive, one-off phase. The system sees examples, produces outputs, measures how wrong it was, and adjusts its internal numbers to be slightly less wrong. Repeat this millions of times and the numbers settle into a configuration that captures real structure in the data. Training can take hours on a laptop or months across thousands of specialist chips.
+**Training** is the expensive phase, and it happens once. The system sees examples, produces outputs, measures how wrong it was, and adjusts its internal numbers to be slightly less wrong. Repeat that millions of times and the numbers settle into a configuration that captures real structure in the data. Training can take hours on a laptop or months across thousands of specialist chips.
 
-**Inference** is what happens afterwards, every time the finished model is used. The numbers are frozen. An input goes in, an output comes out, and nothing is learned.
+**Inference** is everything afterwards. The numbers are frozen. An input goes in, an output comes out, and nothing is learned.
 
-This is why a deployed model does not get smarter from talking to you, and why fixing a mistake usually means retraining rather than correcting it in place.
+This is why a deployed model does not get smarter from talking to you, and why fixing a mistake usually means retraining rather than correcting it in place. It is also why the two have completely different costs: training is a capital expense, inference is a bill that arrives every month.
 
 ## The three families
 
-**Supervised learning** uses labelled examples: inputs paired with the correct outputs. Spam detection, medical image classification, price prediction. It works well and it is the most widely deployed kind, but somebody has to produce the labels, and that is often the most expensive part of the project.
+**Supervised learning** uses labelled examples: inputs paired with correct outputs. Spam detection, medical image classification, price prediction. It works well and it is the most widely deployed kind. Somebody has to produce the labels, though, and that is often the most expensive part of the whole project.
 
-**Unsupervised learning** gets data with no labels and looks for structure: clusters of similar customers, unusual readings in a sensor stream, a lower-dimensional summary of something complicated. Useful when you do not know in advance what you are looking for.
+**Unsupervised learning** gets data with no labels and looks for structure: clusters of similar customers, unusual readings in a sensor stream, a simpler summary of something complicated. Useful when you do not know in advance what you are looking for.
 
-**Reinforcement learning** has no correct answers, only outcomes. An agent acts, receives a reward or a penalty, and adjusts to earn more reward over time. This is how systems learn to play games, and it is also the mechanism behind much of the post-training that turns a raw language model into an assistant.
+**Reinforcement learning** has no correct answers, only outcomes. Something acts, receives a reward or a penalty, and adjusts to earn more reward over time. This is how systems learn to play games, and it is also behind much of the training that turns a raw language model into a usable assistant.
 
-A fourth deserves a mention because it powers the current wave: **self-supervised learning**, where the data labels itself. Hide the next word in a sentence and ask the model to predict it, and you have supervised learning without a single human annotator. That trick is what made training on the scale of the whole internet practical.
+A fourth deserves a mention because it powers the current wave. In **self-supervised learning** the data labels itself. Hide the next word in a sentence and ask the model to predict it, and you have supervised learning without a single human annotator. That trick is what made training on the scale of the whole internet practical.
 
 Set side by side, the three main families differ in one thing above all: what kind of feedback the system gets while it learns.
 
@@ -62,11 +72,18 @@ Set side by side, the three main families differ in one thing above all: what ki
 | Unsupervised | No labels at all | Customer segmentation, anomaly detection | Find structure nobody specified |
 | Reinforcement | Rewards and penalties, no correct answer given | Game playing, chatbot post-training | Maximise reward over time |
 
-## Generalisation is the only thing that matters
+## The one mistake that ruins a model
 
-A model that performs perfectly on the data it trained on may be worthless. What you actually want is performance on data it has never seen.
+A model that performs perfectly on the data it trained on may be worthless.
 
-The failure mode has a name. **Overfitting** is when a model memorises the quirks of its training set rather than the pattern underneath. It scores brilliantly on the exam it studied and badly on a new one.
+The failure has a name. **Overfitting** is when a model memorises the quirks of its training set instead of the pattern underneath. It scores brilliantly on the exam it studied and badly on a new one.
+
+<figure class="chart">
+  <img src="/img/charts/overfitting.svg" alt="Three small plots of the same scattered points, fitted with a line that is too simple, one that is about right, and one that wiggles through every point" width="680" height="286" loading="lazy" />
+  <figcaption>The third panel is not a better model. It has learned the noise in these particular points, which will not be there next time.</figcaption>
+</figure>
+
+The middle panel is what you want, and it is harder to hit than it looks, because the third panel scores better on the data in front of you. That is the trap. A model is not judged by how well it fits what it has seen, but by how well it handles what it has not.
 
 The standard defence is to split your data before you start:
 
@@ -74,24 +91,22 @@ The standard defence is to split your data before you start:
 - **Validation set**. Used while developing, to compare approaches and tune settings.
 - **Test set**. Locked away and used once, at the end, to get an honest number.
 
-If the test set leaks into training, every number you report becomes meaningless. This happens more often than anyone likes to admit, and it is one reason to treat benchmark claims carefully.
-
-> A model is not judged by how well it fits what it has seen. It is judged by how well it handles what it has not.
+If the test set leaks into training, every number you report becomes meaningless. This happens more often than anyone likes to admit, and it is one reason to treat published benchmark claims carefully. [How AI models are evaluated](/articles/how-ai-models-are-evaluated) goes further into why those numbers are so slippery.
 
 ## Features, and why deep learning changed things
 
 Classical machine learning depended on **feature engineering**: humans deciding which properties of the raw data to feed the model. For house prices you might supply floor area, number of bedrooms, distance to a station. Choosing well was a craft, and it capped how far the system could go.
 
-Deep learning removed that ceiling. A **neural network** with many layers learns its own features from raw input, building progressively more abstract representations as data passes through. Nobody tells an image model to look for edges, then textures, then shapes. That hierarchy emerges because it is useful for the task.
+Deep learning removed that ceiling. A [neural network](/articles/what-are-neural-networks) with many layers learns its own features from raw input, building steadily more abstract representations as data passes through. Nobody tells an image model to look for edges, then textures, then shapes. That hierarchy appears because it is useful for the task.
 
-## What this means when you read AI claims
-
-Three questions cut through most of the noise:
+## Three questions that cut through most AI claims
 
 1. **What data was it trained on?** Capability and bias both trace back here.
 2. **What was it measured on, and was that data genuinely held out?** A number without this context tells you nothing.
-3. **How different is the real use case from the training distribution?** Models degrade, sometimes sharply, when conditions shift.
+3. **How different is the real use from the training data?** Models degrade, sometimes sharply, when conditions shift.
+
+Those three will get you further in a vendor meeting than any amount of vocabulary.
 
 ---
 
-Machine learning is the engine underneath nearly every system described as AI today. If you want to see what that engine looks like inside, neural networks are the next step, and large language models are the largest thing anyone has yet built with them.
+Machine learning is the engine underneath nearly every system now described as AI. To see what that engine looks like inside, [neural networks](/articles/what-are-neural-networks) are the next step. [Large language models](/articles/what-is-a-large-language-model) are the largest thing anyone has yet built with one.

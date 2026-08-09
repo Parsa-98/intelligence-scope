@@ -1,11 +1,12 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is AGI? The Definition Problem Nobody Has Solved"
-description: "Artificial general intelligence has no agreed definition and no agreed test. Here is what people mean by it, why the disagreement runs deep, and what would count as evidence."
+description: "Nobody agrees what artificial general intelligence means, which is why nobody can agree when it arrives. Here are the competing definitions, the three camps, and what would actually count as evidence."
 cluster: "AI Basics"
 topic: "AI Basics"
 date: "2026-07-22"
-readingTime: "8 min read"
+updated: "2026-08-09"
+readingTime: "9 min read"
 image: "/img/art/what-is-agi.svg"
 keyword: "what is AGI"
 keywords: "artificial general intelligence, AGI definition, narrow AI vs AGI, AGI timeline debate"
@@ -28,70 +29,85 @@ faq:
     a: "Genuine transfer of a skill to an unrelated domain without retraining, learning a new competence from only a few examples and keeping it, reliable self-assessment of what the system does and does not know, and coherent pursuit of a goal over long stretches without drifting. Current systems clearly lack all four, which is why progress on them matters more than another benchmark record."
 ---
 
-Artificial general intelligence describes a system that could handle any intellectual task a person can, transferring competence between domains rather than being trained separately for each.
+Artificial general intelligence describes a system that could handle any intellectual task a person can, carrying competence between domains instead of being trained separately for each.
 
-That is the standard one-line definition, and it falls apart the moment you press on it. Which people? Any task, or most tasks? Handled how well? The vagueness is not sloppiness on the part of whoever wrote the sentence. There is genuinely no agreed definition, and that absence shapes every argument you will read about it.
+That is the standard one-line definition, and it falls apart the moment you press on it. Which people? Any task, or most tasks? Handled how well?
+
+The vagueness is not sloppiness on the part of whoever wrote the sentence. There is genuinely no agreed definition, and that absence shapes every argument you will ever read about it.
+
+## The disagreement starts with the people closest to it
+
+Before getting into definitions, it helps to see how differently this technology looks depending on where you stand.
+
+<figure class="chart">
+  <img src="/img/charts/experts-vs-public.svg" alt="Grouped bar chart comparing AI experts and the US public on excitement, expected personal benefit and expected effect on jobs, with experts far more positive on all three" width="680" height="338" loading="lazy" />
+  <figcaption>The same three questions, asked of people who build these systems and of everybody else. The gap is not small.</figcaption>
+</figure>
+
+Those figures come from [Pew Research Center](https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/), which surveyed 1,013 AI experts and 5,410 US adults. On whether AI will benefit them personally, 76% of experts said yes against 24% of the public.
+
+Keep that gap in mind. Much of the AGI conversation is conducted between people on the left-hand bars, and reported to people living on the right-hand ones.
 
 ## What exists today, for contrast
 
-Essentially all deployed AI is **narrow**: capable inside a defined domain and useless outside it.
+Essentially all deployed AI is **narrow**: capable inside a defined domain and useless outside it. [What artificial intelligence covers](/articles/what-is-artificial-intelligence) sets out that distinction in full.
 
-The reason the distinction feels blurrier than it used to is that large language models are narrow across an unusually wide range. One system can draft an email, explain a legal concept, write working code and translate Japanese. That is not general intelligence, but it is not the old picture of narrow either, and honest people disagree about how much that matters.
+The reason it feels blurrier than it used to is that large language models are narrow across an unusually wide range. One system drafts an email, explains a legal concept, writes working code and translates Japanese. That is not general intelligence, and it is not the old picture of narrow either, and honest people disagree about how much that matters.
 
-What remains missing is easier to see in the failures. Current systems do not reliably learn a new skill from a handful of examples and retain it. They do not carry knowledge from one session into the next without an external memory bolted on. They do not notice when a problem has quietly changed shape.
+What is missing is easier to see in the failures. Current systems do not reliably learn a new skill from a handful of examples and keep it. They do not carry knowledge from one session to the next without an external memory bolted on. They do not notice when a problem has quietly changed shape.
 
 ## Why nobody can agree on a test
 
-The Turing test was the historical answer and it has aged badly. It measures whether a system can imitate human conversation convincingly, which turns out to be a test of a specific skill rather than of general capability. Systems pass versions of it while failing at things a child manages.
+The Turing test was the historical answer and it has aged badly. It measures whether a system can imitate human conversation convincingly, which turned out to be a test of one specific skill rather than of general capability. Systems pass versions of it while failing at things a child manages.
 
-Every replacement proposal runs into one of two problems.
+Every replacement proposal hits one of two problems.
 
-**Benchmark saturation.** A test gets defined, models improve until they beat it, and it becomes clear the test measured something narrower than intended. This has happened repeatedly, and it should make anyone cautious about the next benchmark.
+**Benchmark saturation.** A test gets defined, models improve until they beat it, and it becomes clear the test measured something narrower than intended. This has happened repeatedly, which should make anyone cautious about the next one. [How AI models are evaluated](/articles/how-ai-models-are-evaluated) covers the pattern.
 
-**Contamination.** If the test material appeared anywhere in the training data, a high score may reflect memorisation rather than capability. With training corpora spanning much of the public internet, guaranteeing a clean test is genuinely difficult.
+**Contamination.** If the test material appeared anywhere in the training data, a high score may reflect memorisation rather than capability. With training sets spanning much of the public internet, guaranteeing a clean test is genuinely hard.
 
-Some researchers propose economic definitions instead: a system counts as general when it can perform a substantial fraction of paid human work. That is at least measurable, but it conflates capability with deployment, and deployment depends on regulation, trust, cost and infrastructure as much as on intelligence.
+Some researchers propose economic definitions instead: a system counts as general when it can do a substantial fraction of paid human work. That is at least measurable, and it conflates capability with deployment, which depends on regulation, trust, cost and infrastructure as much as on intelligence.
 
-> The disagreement about when AGI will arrive is downstream of a disagreement about what it is. Two people confidently predicting different decades are often not predicting the same event.
+> The disagreement about when AGI will arrive is downstream of a disagreement about what it is. Two people confidently predicting different decades are frequently not predicting the same event.
 
-None of the proposals above has become the standard, and each is popular with a different audience for a different reason.
+None of the proposals has become standard, and each is popular with a different audience for a different reason.
 
 | Definition | What it requires | Who tends to use it |
 | --- | --- | --- |
 | Turing test | Convincing a human it is talking to another human | Popular and historical discussion, now widely seen by researchers as a weak test |
 | Transfer across domains | Handling arbitrary intellectual tasks the way a person adapts, without retraining | Most technical definitions used in AI research |
 | Economic definition | Performing a substantial fraction of paid human work | Some economists and industry commentators, since it is at least measurable |
-| "The question is malformed" | Rejects a single threshold, treats intelligence as a bundle of separate capabilities | Researchers sceptical that AGI is one thing that gets "achieved" |
+| The question is malformed | Rejects a single threshold, treats intelligence as a bundle of separate capabilities | Researchers sceptical that AGI is one thing that gets achieved |
 
-## The positions, fairly stated
+## The three camps, fairly stated
 
-It is worth knowing the main camps, because coverage rarely presents them evenly.
+Coverage rarely presents these evenly, so it is worth knowing all three.
 
-**Scaling continues to work.** Capability has improved predictably with more data, parameters and compute, and there is no established ceiling. On this view, current methods plus more resources plus incremental architectural work gets there.
+**Scaling continues to work.** Capability has improved predictably with more data, more parameters and more compute, and no ceiling has been established. On this view, current methods plus more resources plus incremental architectural work gets there.
 
-**Something is missing.** Language models learn statistical structure in text, and text is a lossy record of the world. On this view, general intelligence needs grounding in the physical world, causal models, or a form of continual learning that current training does not provide.
+**Something is missing.** Language models learn statistical structure in text, and text is a lossy record of the world. On this view, general intelligence needs grounding in the physical world, causal models, or a kind of continual learning that current training does not provide.
 
-**The question is malformed.** Intelligence is not one quantity to be scaled up. It is a bundle of loosely related capabilities, and asking when machines will "have" it is like asking when a vehicle becomes a good vehicle.
+**The question is malformed.** Intelligence is not one quantity to be scaled up. It is a bundle of loosely related capabilities, and asking when machines will have it is like asking at what point a vehicle becomes a good vehicle.
 
 All three are held by serious researchers. Anyone presenting one as settled consensus is overstating.
 
 ## What would actually be evidence
 
-Rather than tracking predictions, it is more useful to watch for capabilities that current systems clearly lack:
+Rather than tracking predictions, watch for capabilities today's systems clearly lack.
 
-- **Genuine transfer.** Learning a skill in one domain and applying it in an unrelated one without retraining.
-- **Sample efficiency.** Acquiring a new competence from a few examples and keeping it.
-- **Reliable self-assessment.** Knowing what it does not know, consistently enough to trust the signal.
+- **Genuine transfer.** Learning a skill in one domain and applying it in an unrelated one, without retraining.
+- **Sample efficiency.** Picking up a new competence from a few examples and keeping it.
+- **Reliable self-assessment.** Knowing what it does not know, consistently enough that the signal is worth trusting.
 - **Long-horizon coherence.** Pursuing a goal over days or weeks without drifting or losing the thread.
 
-Progress on any of these would be more informative than another benchmark record.
+Progress on any one of these would tell you more than another benchmark record. [Reasoning models](/articles/how-reasoning-models-work) are the current attempt at the fourth, and they are worth watching for that reason.
 
-## Why the term is worth handling carefully
+## Why the term needs handling carefully
 
-AGI does commercial work. It justifies enormous investment, attracts talent, and frames regulation. That does not make anyone dishonest, but it does mean the incentive to describe current systems as nearly-there is strong and widely shared.
+AGI does commercial work. It justifies enormous investment, attracts talent, and frames regulation. That does not make anybody dishonest, and it does mean the incentive to describe current systems as nearly-there is strong and widely shared.
 
-The practical advice is unglamorous. When you read a claim about AGI, ask what definition is being used and what evidence is offered. Most of the time one or both will be absent, and that absence is itself the useful finding.
+The practical advice is unglamorous. When you meet a claim about AGI, ask what definition is being used and what evidence is offered. Most of the time one or both will be missing, and that absence is itself the useful finding.
 
 ---
 
-For the ground floor of all this, start with what artificial intelligence actually means. For what today's most capable systems are really doing, how large language models work is the honest answer.
+For the ground floor of all this, start with [what artificial intelligence actually means](/articles/what-is-artificial-intelligence). For what today's most capable systems are really doing, [how large language models work](/articles/how-language-models-work) is the honest answer.

@@ -1,104 +1,122 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is Artificial Intelligence? A Beginner's Guide to How AI Works"
-description: "A plain-English guide to what artificial intelligence actually is, how machine learning changed the field, and the difference between narrow AI and AGI."
+description: "Half of Americans have now used an AI chatbot. Here is what artificial intelligence actually is, in plain English, and the one distinction that makes headlines readable."
 cluster: "AI Basics"
 topic: "AI Basics"
 date: "2026-08-04"
-readingTime: "9 min read"
+updated: "2026-08-09"
+readingTime: "10 min read"
 image: "/img/art/what-is-artificial-intelligence.svg"
 keyword: "what is artificial intelligence"
 keywords: "artificial intelligence explained, AI for beginners, narrow AI vs AGI, how AI works"
 takeaways:
-  - "Artificial intelligence describes systems that perform tasks we would call intelligent if a human did them, regardless of whether the system understands anything."
-  - "Machine learning took over from hand-written rules because most human knowledge cannot be stated explicitly, a problem known as Polanyi's paradox."
-  - "Almost every AI system in use today is narrow AI, meaning it is capable in one domain and useless outside it."
-  - "Artificial general intelligence, a system that transfers competence across arbitrary domains like a person does, does not currently exist."
-  - "A model producing fluent, confident text is optimising for plausibility, not accuracy, so fluency should never be mistaken for correctness."
+  - "Artificial intelligence describes systems that do tasks we would call intelligent if a person did them. It says nothing about whether the machine understands anything."
+  - "Half of US adults have used an AI chatbot and 60% read AI summaries in search results, so most people are already users whether or not they would say so."
+  - "Machine learning replaced hand-written rules because most of what people know cannot be written down."
+  - "Everything in use today is narrow AI, good at one thing and useless outside it. General intelligence does not exist yet."
+  - "Fluent, confident text is optimised for sounding right, which is not the same target as being right."
 faq:
   - q: "What is the difference between AI and machine learning?"
-    a: "Artificial intelligence is the broader field concerned with building systems that perform tasks we would call intelligent. Machine learning is the dominant method used to build such systems today, where a model learns patterns from examples instead of following hand-written rules. Not all AI historically used machine learning, but almost all AI built now does."
-  - q: "Is AI actually intelligent or just pattern matching?"
-    a: "Current AI systems find statistical patterns in the data they were trained on and use them to produce outputs, without anything resembling human understanding or awareness. Whether that should count as a form of intelligence is a genuinely open question among researchers. What is not in dispute is the mechanism, which is pattern-based prediction rather than reasoning from first principles the way a person might describe their own thinking."
+    a: "Artificial intelligence is the broad field of building systems that do tasks we would call intelligent. Machine learning is the method almost every modern system uses to get there, where a model learns patterns from examples rather than following rules somebody wrote. Older AI did not use machine learning. Nearly all new AI does."
+  - q: "Is AI actually intelligent, or is it just pattern matching?"
+    a: "Today's systems find statistical patterns in what they were trained on and use them to produce outputs. There is no understanding or awareness involved. Whether that counts as a kind of intelligence is a real open question among researchers, but the mechanism is not in dispute."
   - q: "What is the difference between narrow AI and AGI?"
-    a: "Narrow AI performs well within a specific domain it was built or trained for, such as translating text or recognising images, and fails outside that domain. Artificial general intelligence, or AGI, would transfer competence across arbitrary domains the way a person can learn a new skill. AGI does not exist yet, and researchers disagree on whether current methods can reach it at all."
-  - q: "When was artificial intelligence invented?"
-    a: "The field of artificial intelligence dates back to the 1950s, when researchers began building rule-based expert systems by encoding human reasoning as if-then statements. Those systems worked only in narrow, well-defined domains. The shift to machine learning, where systems learn patterns from examples instead of being told the rules, is what enabled the broader capabilities seen today."
+    a: "Narrow AI works inside one domain it was built for, like translating text or reading a scan, and fails outside it. Artificial general intelligence would carry competence across domains the way a person does. It does not exist, and researchers disagree about whether current methods can reach it."
+  - q: "How many people actually use AI?"
+    a: "Pew Research Center found in February 2026 that 49% of US adults have used an AI chatbot, up from 33% two years earlier, and that 24% use one daily. Sixty per cent read the AI-generated summaries that now appear in search results, which is usually the point at which somebody realises they are a user."
   - q: "Why is AI improving so quickly now compared to decades ago?"
-    a: "Three things came together: far more digitised data to learn from, much cheaper computing power suited to the matrix arithmetic training requires, and the transformer architecture introduced in 2017, which made training very large models on sequences practical. None of these alone would have been enough, but together they let capability scale fairly predictably with the resources invested."
+    a: "Three things arrived together: enough digitised data to learn from, computer chips that made the necessary arithmetic cheap, and the transformer architecture published in 2017. None alone would have been enough. Together they let capability scale fairly predictably with money spent."
 ---
 
-Artificial intelligence is one of those terms that has been stretched so far it risks meaning nothing. A spam filter is called AI. So is a chess engine, a chatbot, a self-driving car, and the autocomplete on your phone. If all of those count, what is actually being described?
+You have almost certainly used artificial intelligence today. Not in the science fiction sense. In the ordinary sense of a summary at the top of a search result, a suggested reply in your email, or a photo app that found every picture of your dog.
 
-The useful definition is narrower than the marketing one. **Artificial intelligence is the field concerned with building systems that perform tasks which, when humans do them, we would describe as requiring intelligence.** That is deliberately a statement about tasks, not about minds. It says nothing about whether the machine understands, feels, or is aware. It only says the output resembles something a thinking person could have produced.
+That gap between using it and knowing you are using it is the reason the word is so slippery.
+
+<figure class="chart">
+  <img src="/img/charts/pew-ai-use.svg" alt="Bar chart showing 49% of US adults have used an AI chatbot, 60% read AI summaries in search, 24% use a chatbot daily and 38% of employed adults use one for work" width="680" height="232" loading="lazy" />
+  <figcaption>The chatbot figure was 33% two years earlier. The line most people cross without noticing is the second one.</figcaption>
+</figure>
+
+Those numbers come from the [Pew Research Center's February 2026 survey](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/) of 5,119 US adults. Half the country has typed something into a chatbot. Rather more than half is reading AI-written text in search results, often without registering that anything has changed.
+
+So it is worth being precise about what the word covers.
+
+## A definition you can actually use
+
+**Artificial intelligence is the field concerned with building systems that do tasks which, when a human does them, we would describe as requiring intelligence.**
+
+Read that again, because the important part is what it leaves out. It is a statement about tasks, not about minds. It makes no claim that the machine understands, feels or is aware of anything. It says only that the output looks like something a thinking person could have produced.
+
+That is why a spam filter, a chess engine and a chatbot can all sit under the same word without the word being meaningless. They are doing tasks that used to need a person.
 
 ## The shift that made modern AI work
 
-For most of the field's history, from the 1950s onward, the dominant approach was to write the rules down. If you wanted a system that diagnosed illnesses, you interviewed doctors, extracted their reasoning, and encoded it as thousands of if-then statements. These were called expert systems, and they worked in narrow, tidy domains.
+For most of the field's history, from the 1950s onward, the approach was to write the rules down. If you wanted a system that diagnosed illness, you interviewed doctors, extracted their reasoning, and encoded it as thousands of if-then statements. These were called expert systems. They worked in narrow, tidy domains.
 
-They failed everywhere else, for a reason that turned out to be fundamental. Most of what humans know, we cannot state. You can recognise a friend's face in a crowd but cannot write down the rule you used. You know a sentence sounds wrong without being able to cite the grammar. This is sometimes called Polanyi's paradox: **we know more than we can tell.** Any approach that requires knowledge to be written down inherits that ceiling.
+They failed everywhere else, for a reason that turned out to be fundamental.
 
-Machine learning removed the requirement. Instead of stating the rule, you supply examples and let the system find the pattern. Show it enough labelled photographs and it works out for itself what distinguishes a cat from a dog, without anyone ever articulating what that difference is.
+Most of what people know, they cannot state. You recognise a friend's face in a crowd without being able to write down the rule you used. You hear that a sentence sounds wrong before you can name the grammar. This is sometimes called Polanyi's paradox: **we know more than we can tell.** Any method that requires knowledge to be written out inherits that ceiling.
 
-That is the whole conceptual leap, and everything since is a matter of scale and architecture.
+Machine learning removed the requirement. Instead of stating the rule, you supply examples and let the system find the pattern for itself. Show it enough labelled photographs and it works out what separates a cat from a dog, without anyone ever articulating the difference.
 
-## What "learning" actually means here
+That is the entire conceptual leap. Everything since has been scale and architecture. [What machine learning is](/articles/what-is-machine-learning) takes that mechanism apart properly.
 
-The word learning invites the wrong picture. Nothing is being memorised in the way you memorise a phone number, and nothing is being understood in the way you understand a joke.
+## What "learning" means here, and what it does not
 
-A model is, underneath, a very large mathematical function with millions or billions of adjustable numbers, called parameters. Training works like this:
+The word invites the wrong picture. Nothing is memorised the way you memorise a phone number, and nothing is understood the way you understand a joke.
+
+A model is a very large mathematical function with millions or billions of adjustable numbers, called parameters. Training goes like this:
 
 1. Feed it an input and let it produce an output.
-2. Compare that output to the correct answer and measure how wrong it was.
-3. Nudge every parameter slightly in the direction that would have made it less wrong.
+2. Compare that output with the right answer and measure how wrong it was.
+3. Nudge every parameter slightly in whichever direction would have made it less wrong.
 4. Repeat, billions of times.
 
-There is no insight in any single step. What emerges after enough repetitions is a function whose parameters happen to encode a great deal of structure about the data it saw. Calling that "learning" is a convenient shorthand, not a claim about cognition.
+No single step contains any insight. What emerges after enough repetitions is a function whose numbers happen to encode a great deal of structure about the data it saw. Calling it learning is convenient shorthand, not a claim about thinking.
 
-## Narrow AI and the thing people worry about
+## The one distinction worth carrying around
 
-Almost every AI system in the world today is what researchers call **narrow AI**: capable within a defined domain and useless outside it. A model that writes fluent prose cannot drive a car. A model that plays Go at superhuman level cannot play checkers unless retrained.
+Almost every AI system in the world today is **narrow AI**: capable inside a defined domain, useless outside it. A model that writes fluent prose cannot drive. A model that plays Go at superhuman level cannot play draughts without being retrained from scratch.
 
-**Artificial general intelligence**, or AGI, describes a system that could transfer competence across arbitrary domains the way a person does. It does not currently exist, and researchers disagree sharply about whether current methods lead there at all, or whether something conceptually new is required. When you see confident predictions about AGI arrival dates, note that the confidence is not coming from any agreed measurement, because no one has settled on how you would test for it.
+<figure class="chart">
+  <img src="/img/charts/narrow-vs-general.svg" alt="Diagram showing three tasks a narrow AI can each do well, and a fourth line, doing all three after learning only one, which would require general AI" width="680" height="274" loading="lazy" />
+  <figcaption>The first three lines are ordinary products you can buy today. The fourth is the research problem, and nothing on the market is close to it.</figcaption>
+</figure>
 
-> The gap between "performs impressively on a task" and "understands the task" is where most public confusion about AI lives. A system can do the first without the second, and current systems routinely do.
+**Artificial general intelligence**, or AGI, describes a system that could carry competence across arbitrary domains the way a person does. It does not exist. Researchers disagree sharply about whether current methods lead there at all. When you see a confident prediction of an arrival date, notice that the confidence cannot be coming from a measurement, because nobody has agreed on how you would test for it. [What AGI is, and why the definition keeps moving](/articles/what-is-agi) covers that argument.
 
-The two terms get mixed together constantly in headlines, so it helps to see them side by side.
+> The gap between "performs impressively on a task" and "understands the task" is where most public confusion about AI lives. A system can do the first without the second, and today's systems routinely do.
+
+Side by side, the two terms stop blurring together.
 
 | | Narrow AI | Artificial general intelligence |
 | --- | --- | --- |
 | Where it works | One defined domain, such as translation or image recognition | Any domain, in principle, the way a person adapts |
 | Does it exist today | Yes, this is what every deployed AI system is | No, it remains a research goal |
-| What happens outside its domain | Fails or has to be retrained from scratch | Would transfer what it already knows |
+| Outside its domain | Fails, or must be retrained from scratch | Would carry over what it already knows |
 | How it is measured | Benchmarks specific to the task | No agreed test exists |
 
-## Why it matters now rather than in 1985
+## Why now, and not in 1985
 
 Three things changed, none of them a single breakthrough.
 
-- **Data.** Digitised text, images and video reached a scale that made statistical pattern-finding viable.
-- **Compute.** Graphics processors, built for rendering games, turned out to be well suited to the matrix arithmetic that training requires, and got dramatically cheaper per operation.
-- **Architecture.** The transformer, introduced in 2017, made it practical to train very large models on sequences efficiently. Nearly every well-known language model since descends from it.
+- **Data.** Digitised text, images and video reached a scale that made statistical pattern finding viable.
+- **Compute.** Graphics processors, built for rendering games, turned out to suit the matrix arithmetic that training needs, and got dramatically cheaper per operation.
+- **Architecture.** The transformer, published in 2017, made it practical to train very large models on sequences. Nearly every well-known language model since descends from it.
 
-The result is that capability now scales fairly predictably with resources invested. That is unusual, and it is the reason the field moves in visible jumps rather than gradual increments.
+The result is that capability now scales fairly predictably with resources invested. That is unusual in research, and it is why the field moves in visible jumps rather than gradual increments. It is also why the money arrived: according to [Stanford's 2026 AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report), global private investment in AI reached $344.66 billion in 2025, more than double the year before.
 
-It is also the reason the money arrived.
+Whether that spending produces a return is a separate question, and [the 2026 AI Index numbers](/news/ai-index-2026-what-the-numbers-say) treat it at length.
 
-<figure class="chart">
-  <img src="/img/charts/ai-index-investment.svg" alt="Horizontal bar chart of global private investment in artificial intelligence, showing 253 billion dollars in 2024 and 581 billion in 2025" width="680" height="180" loading="lazy" />
-  <figcaption>Global private investment in AI, in billions of US dollars. Source: Stanford HAI AI Index 2026, as reported by IEEE Spectrum. The United States figure is a share of the 2025 global total.</figcaption>
-</figure>
+## Three things to carry into any conversation about AI
 
-Scaling that works is an investable proposition in a way that scaling that does not work is not. Whether the returns arrive is a separate question, and one the [2026 AI Index numbers](/news/ai-index-2026-what-the-numbers-say) treat at length.
+**Fluency is not accuracy.** A system producing confident, well-formed text is optimising for plausibility. Plausible and true are different targets, and only one of them is being aimed at.
 
-## What to keep in mind
+**Training data shapes behaviour.** Bias in what a system saw shows up in what it produces. That makes it a data problem before it is an algorithm problem.
 
-A few things worth carrying into any conversation about AI:
-
-- **Fluency is not accuracy.** A system that produces confident, well-formed text is optimising for plausibility, and plausible and true are not the same target.
-- **Training data shapes behaviour.** Bias in what a system saw shows up in what it produces, and this is a data problem before it is an algorithm problem.
-- **Benchmarks are narrow.** A model scoring well on a test tells you it does well on that test. Generalisation has to be demonstrated separately.
+**Benchmarks are narrow.** A model scoring well on a test tells you it does well on that test. Anything beyond that has to be demonstrated separately, which is what [how AI models are evaluated](/articles/how-ai-models-are-evaluated) is about.
 
 ---
 
-Everything else on this site builds on these foundations. If a term here was new to you, that is the point. Start from the mechanism, and the headlines become much easier to read critically.
+If a term here was new, that is the point of starting here. The next step is either [how machine learning works](/articles/what-is-machine-learning) if you want the mechanism, or the [practical guides](/use-ai) if you would rather start using it and come back for the theory later.

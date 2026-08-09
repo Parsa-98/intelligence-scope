@@ -1,11 +1,12 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Are Neural Networks? Layers, Weights and Learning"
-description: "A neural network is a stack of simple numeric operations that learns its own features. Here is what a layer does, what training adjusts, and why depth matters."
+description: "Start with one artificial neuron doing three simple things, then stack a few million of them. Here is what a neural network is, how training changes it, and why depth mattered."
 cluster: "AI Basics"
 topic: "AI Basics"
 date: "2026-07-27"
-readingTime: "8 min read"
+updated: "2026-08-09"
+readingTime: "10 min read"
 image: "/img/art/what-are-neural-networks.svg"
 keyword: "what are neural networks"
 keywords: "neural network explained, deep learning layers, backpropagation, activation function, weights and biases"
@@ -28,9 +29,16 @@ faq:
     a: "A transformer is a specific architecture, meaning a specific way of arranging layers within a neural network, so a transformer is a neural network but not every neural network is a transformer. What distinguishes it is that it processes a whole sequence at once and lets every position attend to every other position, rather than processing one step at a time like older recurrent networks did. This architecture is what underlies essentially every modern large language model."
 ---
 
-The name is unhelpful. A neural network is only loosely inspired by biology, and pushing the brain analogy further than a sentence or two will mislead you. What it actually is: a large mathematical function, built by stacking very simple operations, whose behaviour is set by numbers that get tuned automatically.
+The name is unhelpful. A neural network is only loosely inspired by biology, and pushing the brain analogy further than a sentence or two will mislead you.
 
-That is less romantic and considerably more useful.
+What it actually is: a large mathematical function, built by stacking very simple operations, whose behaviour is set by numbers that get tuned automatically. Less romantic, considerably more useful.
+
+The simplest way in is to look at one unit doing its entire job.
+
+<figure class="chart">
+  <img src="/img/charts/neuron.svg" alt="Diagram of a single artificial neuron taking three inputs, multiplying each by a weight, adding them together and passing the total through a threshold to produce one output" width="680" height="268" loading="lazy" />
+  <figcaption>Three inputs, three weights, one sum, one decision. That is the whole unit, and a network is millions of them.</figcaption>
+</figure>
 
 ## One neuron, in full
 
@@ -40,21 +48,21 @@ A single artificial neuron does three things.
 2. It multiplies each by a **weight**, adds them together, and adds one more number called a **bias**.
 3. It passes the result through an **activation function** and outputs a single number.
 
-That is the whole unit. The weights and the bias are what training adjusts. Everything a network knows is stored in those numbers, and nowhere else.
+That is it. The weights and the bias are what training adjusts. Everything a network knows is stored in those numbers and nowhere else. There is no separate memory, no rulebook, no list of facts.
 
-The activation function matters more than its plainness suggests. Without it, stacking layers would be pointless: a chain of linear operations collapses into one linear operation, no matter how many you stack. The activation introduces a bend, and bends are what let a network represent complicated relationships. The common choice, ReLU, is almost comically simple. It passes positive numbers through unchanged and turns negative ones into zero.
+The activation function matters more than its plainness suggests. Without it, stacking layers would be pointless, because a chain of linear operations collapses into a single linear operation no matter how many you stack. The activation introduces a bend, and bends are what let a network represent complicated relationships. The common choice, ReLU, is almost comically simple: pass positive numbers through unchanged, turn negative ones into zero.
 
 ## Layers, and what depth buys you
 
-Neurons are arranged in layers. Data enters the **input layer**, passes through one or more **hidden layers**, and leaves through the **output layer**. Each layer's outputs become the next layer's inputs.
+Neurons are arranged in layers. Data enters the **input layer**, passes through one or more **hidden layers**, and leaves through the **output layer**. Each layer's outputs are the next layer's inputs.
 
 The useful thing about depth is that representations get progressively more abstract. In an image network, early layers respond to edges and colour gradients. Middle layers combine those into textures and simple shapes. Later layers respond to whole objects.
 
-Nobody designed that hierarchy. It emerges because it happens to be an efficient way to solve the task, and this is precisely what distinguishes deep learning from classical machine learning, where a human chose the features by hand.
+Nobody designed that hierarchy. It appears because it happens to be an efficient way to solve the task, and that is exactly what separates deep learning from the [classical machine learning](/articles/what-is-machine-learning) that came before it, where a person chose the features by hand.
 
 "Deep" simply means many layers. Modern networks run to dozens or hundreds.
 
-The terms neuron, layer, network and architecture get used almost interchangeably in casual writing, which makes explanations harder to follow than they need to be.
+The words neuron, layer, network and architecture get used almost interchangeably in casual writing, which makes explanations harder to follow than they need to be.
 
 | Term | What it refers to |
 | --- | --- |
@@ -63,38 +71,51 @@ The terms neuron, layer, network and architecture get used almost interchangeabl
 | Network | The full stack of layers, from the input layer to the output layer |
 | Architecture | The particular pattern of how the layers are arranged and connected |
 
-## How training actually adjusts the numbers
+## How training actually changes the numbers
 
-Training a network is a loop, and it is worth knowing the four steps because the vocabulary appears everywhere.
+Training is a loop, and the four steps are worth knowing because the vocabulary turns up everywhere.
 
 - **Forward pass.** Feed an example through the network and get an output.
-- **Loss.** Compare that output to the correct answer using a loss function, which produces a single number measuring wrongness.
-- **Backpropagation.** Work backwards through the layers calculating how much each individual weight contributed to that error. This is calculus, applied efficiently by the chain rule, and it is the algorithmic insight that makes the whole field practical.
-- **Update.** Nudge every weight a small step in the direction that reduces the loss. How big that step is, is the **learning rate**, and it is one of the most consequential settings in the whole process.
+- **Loss.** Compare that output with the correct answer using a loss function, which produces one number measuring wrongness.
+- **Backpropagation.** Work backwards through the layers, calculating how much each individual weight contributed to that error. This is calculus applied efficiently, and it is the algorithmic insight that makes the whole field practical.
+- **Update.** Nudge every weight a small step in the direction that reduces the loss. The size of that step is the **learning rate**, one of the most consequential settings in the process.
 
 Repeat across millions of examples. No single step contains insight. What emerges after enough of them is a function that captures real structure.
 
 > Nothing in a neural network is designed to represent a concept. Concepts, where they appear at all, are a side effect of minimising error at scale.
 
+## Why they only started working recently
+
+The mathematics here is decades old. Backpropagation was well understood in the 1980s. What changed is that the arithmetic became affordable, and then kept becoming more affordable at a rate that is hard to hold in your head.
+
+<figure class="chart">
+  <img src="/img/charts/ai-compute-growth.svg" alt="Bar chart showing AI compute capacity indexed to 2022, rising from one to over thirty six times by 2025" width="680" height="228" loading="lazy" />
+  <figcaption>Compounding is the story. A rate that sounds modest year on year becomes a different world in four.</figcaption>
+</figure>
+
+Stanford's [2026 AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report) reports global AI compute capacity growing 3.3 times a year since 2022, reaching 17.1 million H100 equivalents. The chart above simply compounds that stated rate, so you can see what four years of it looks like.
+
+An idea that does not work at one scale and works at another is not a new idea. It is the same idea, finally affordable.
+
 ## The architectures worth knowing by name
 
-The word "network" hides considerable variety. The arrangement of layers is called the **architecture**, and it is usually chosen to match the shape of the data.
+The word network hides considerable variety. The arrangement of layers is called the **architecture**, and it is usually chosen to match the shape of the data.
 
 - **Feedforward networks** pass data straight through. The simplest case, still used for tabular data.
-- **Convolutional networks (CNNs)** slide small filters across an image, which builds in the assumption that a pattern means the same thing wherever it appears. They dominated computer vision for a decade.
-- **Recurrent networks (RNNs)** process sequences one step at a time while carrying a hidden state. Largely superseded for language work, but the idea still matters.
-- **Transformers** process a whole sequence at once and let every position attend to every other. This is the architecture behind essentially every modern large language model.
+- **Convolutional networks**, or CNNs, slide small filters across an image, which builds in the assumption that a pattern means the same thing wherever it appears. They dominated computer vision for a decade.
+- **Recurrent networks**, or RNNs, process sequences one step at a time while carrying a hidden state. Largely superseded for language work, though the idea still matters.
+- **Transformers** process a whole sequence at once and let every position attend to every other. Introduced in [Attention Is All You Need](https://arxiv.org/abs/1706.03762) in 2017, this is the architecture behind essentially every modern [large language model](/articles/what-is-a-large-language-model).
 
 ## What they are bad at, and why
 
 Being clear about the limits is more useful than listing successes.
 
-**They need a lot of examples.** A person learns a new category from a handful. A network typically needs thousands, though pretraining on a large corpus first has softened this considerably.
+**They need a lot of examples.** A person learns a new category from a handful. A network typically needs thousands, though pretraining on a large body of data first has softened this considerably.
 
-**They are hard to interpret.** Knowing which of a billion weights produced a decision is genuinely difficult. Interpretability research is active and improving, but "why did it do that?" often has no clean answer yet.
+**They are hard to interpret.** Working out which of a billion weights produced a decision is genuinely difficult. Interpretability research is active and improving, and "why did it do that?" still often has no clean answer.
 
-**They fail strangely off-distribution.** Small changes that a person would not notice can flip a confident prediction. This is not a bug to be patched so much as a property of how the function was fitted.
+**They fail strangely on unfamiliar input.** Small changes a person would not notice can flip a confident prediction. This is not a bug waiting to be patched so much as a property of how the function was fitted, and it is the reason [evaluation](/articles/how-ai-models-are-evaluated) is harder than it sounds.
 
 ---
 
-Neural networks are the substrate. Machine learning is the training method, and large language models are what you get when you build an enormous transformer and feed it most of the written internet.
+Neural networks are the substrate. [Machine learning](/articles/what-is-machine-learning) is the training method. [Large language models](/articles/what-is-a-large-language-model) are what you get when you build an enormous transformer and feed it most of the written internet.

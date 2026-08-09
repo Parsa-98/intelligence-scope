@@ -8,8 +8,8 @@ readingTime: "6 min read"
 image: "/img/news/eu-ai-act.svg"
 keyword: "EU AI Act August 2026"
 keywords: "AI Act high risk deadline, Digital Omnibus, Article 50 transparency, AI Act compliance 2026"
-source: "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/"
-sourceName: "Gibson Dunn, EU AI Act Omnibus Agreement, postponed high risk deadlines and other key changes"
+source: "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force"
+sourceName: "European Commission, AI Omnibus enters into force"
 takeaways:
   - "Annex III high risk obligations moved from 2 August 2026 to 2 December 2027, a delay of sixteen months."
   - "Article 50 transparency duties were not delayed. They apply from 2 August 2026 as originally written."
@@ -86,8 +86,10 @@ Three practical readings.
 
 ## The caveat that matters
 
-At the point the agreement was announced, the changes still required formal adoption and publication in the Official Journal before 2 August 2026 in order to take legal effect. A political agreement is not law.
+At the point the agreement was announced, the changes still required formal adoption and publication in the Official Journal before 2 August 2026 in order to take legal effect. A political agreement is not law. The omnibus has since entered into force, on 27 July 2026.
 
 That is the kind of detail that gets lost in a headline and then costs somebody a quarter of planning. If you are making decisions on the strength of this delay, confirm the text was published before you rely on the new dates.
 
 Regulation moves slower than the technology it regulates, which is exactly why the dates keep moving. What has not changed is the direction: systems that make consequential decisions about people are going to have to explain themselves. The date that happens is now December 2027.
+
+If you are working out whether any of this touches what you are building, [how AI models are evaluated](/articles/how-ai-models-are-evaluated) covers the documentation problem underneath the compliance one, and [what artificial intelligence actually covers](/articles/what-is-artificial-intelligence) is the place to start if the definitions in the Act are new to you.

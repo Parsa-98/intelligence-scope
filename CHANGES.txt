@@ -381,3 +381,127 @@ STILL TO DO BEFORE LAUNCH
   - A lawyer on the three legal pages.
   - Diary 1 September 2026. The Best AI roundup names a price change on that
     date, and the page needs rechecking when it happens.
+
+
+================================================================
+AI BASICS REWRITE — SIX ARTICLES, TEN NEW VISUALS
+================================================================
+
+WHAT CHANGED
+  All six AI Basics articles were rewritten for a reader who is new to the
+  subject. Same house voice as the news pieces, more visual, more linked, and
+  each one built on a different shape rather than one template applied six
+  times.
+
+  What Is Artificial Intelligence   opens on the reader's own week, using survey
+                                    data on how many people already use AI
+  What Is Machine Learning          opens by building the same feature twice,
+                                    once by hand and once from examples
+  What Is Generative AI             opens on the difference between sorting
+                                    things and making things
+  What Is a Large Language Model    takes the name apart one word at a time,
+                                    then shows the prediction loop
+  What Are Neural Networks          starts with one neuron doing its whole job,
+                                    then scales up
+  What Is AGI                       opens on the gap between what researchers
+                                    expect and what everybody else expects
+
+TEN NEW VISUALS
+  Five are charts built from measured data, each with its source inside the
+  image. Five are diagrams that explain a mechanism, and every one of those
+  says on its own face that it is an illustration rather than data, so a
+  drawing can never be mistaken for a measurement.
+
+    Charts        how many people use AI, organisational adoption, compute
+                  growth, researchers against the public, and two corrected
+                  AI Index charts
+    Diagrams      rules against examples, overfitting, tokens and next word
+                  prediction, one neuron, sorting against making, and narrow
+                  against general
+
+  Every article now carries at least one, and no two articles lead with the
+  same kind of visual.
+
+SOURCES
+  Every outbound link on the site now goes to a primary source. There is an
+  audit that fails the build if a new link points anywhere else, and the list
+  of what counts is in gen/audit5.py.
+
+    Pew Research Center           survey data on public use and opinion
+    Stanford HAI AI Index 2026    investment, adoption, compute, model counts
+    arXiv                         the transformer paper, the prompt injection study
+    European Commission           the AI Act omnibus
+    Anthropic, OpenAI, Google,
+    DeepSeek official docs        pricing and model behaviour
+
+  Three news pieces were pointed at better sources. Prompt injection now links
+  the paper rather than a trade magazine's write-up of it. The EU piece links
+  the Commission rather than a law firm's client note. The Opus 5 piece links
+  Anthropic's own announcement.
+
+A CORRECTION YOU SHOULD KNOW ABOUT
+  While sourcing the new charts I read the AI Index at the primary source for
+  the first time, rather than through a publication reporting it. Three figures
+  in the AI Index news piece were wrong.
+
+    Global private AI investment 2024   was $253bn, actually $151.48bn
+    Global private AI investment 2025   was $581bn, actually $344.66bn
+    Notable models by region            was 50 US / 30 China / 2 Europe,
+                                        actually 59 US / 35 China / 8 South Korea
+
+  The old figures came from a second-hand report of the Index. They are now
+  corrected in the article, in both charts, in the description, the takeaways
+  and the FAQ, and the charts cite the exact figure numbers in the report so
+  anyone can check them.
+
+  Two smaller corrections came out of the same pass. The prompt injection chart
+  said direct attacks succeeded 79 to 100% of the time; the paper says 79.01 to
+  92.28%. The energy figures in the AI Index piece were given in watts; the
+  report gives watt hours, which is a different unit.
+
+  Claims from that second-hand report that could not be confirmed at source
+  have been removed rather than left in.
+
+ONE BUG FOUND WHILE CHECKING
+  A markdown link written inside the settings block at the top of a file does
+  not become a link. It prints on the page as raw text, brackets, URL and all,
+  which also pushed the page sideways on a phone. Links belong in the article
+  body. The same applies inside a raw HTML block such as a chart caption, where
+  a normal <a href> tag is needed instead.
+
+WHAT WAS CHECKED
+  Four audit scripts, all passing with zero failures. On top of the existing
+  checks, the new one confirms every outbound link is on the approved list,
+  resolves, and uses descriptive text rather than a bare URL.
+
+NEXT
+  Deep Dives has had the furniture but not this treatment. Those eight articles
+  are the natural next batch, and they need a different visual vocabulary again,
+  because the reader arriving there already has the basics.
+
+
+================================================================
+FIX — THE ROTATING HEADLINE WORD
+================================================================
+
+Two things were wrong with the word that rotates in the AI section headline,
+and both showed worst on Sales.
+
+  The italic S was cut off. The word sits in a box whose width animates
+  between categories, and that box has to clip horizontally or the morph
+  does not work. Plain overflow:hidden clipped the italic S as well, because
+  an italic capital leans left of its own box. It now uses overflow:clip with
+  a clip margin, so the lean shows and the width still animates.
+
+  The underline collided with the line below. The line height was 1.18, and
+  the word's box is taller than the others because it carries the rule under
+  it. Raised to 1.34, which clears it on every category including Customer
+  Support, the longest.
+
+  The word also gets a little breathing room on its left now, and the hidden
+  element used to measure each word carries the same padding, so the widths
+  still match exactly and nothing jumps mid-transition.
+
+Checked at 1440, 1100, 820 and 390 pixels, on all four categories, measuring
+the actual overflow rather than looking at a screenshot. Zero clipping, zero
+collision, and the industries and funnel still fit one screen at 563px tall.

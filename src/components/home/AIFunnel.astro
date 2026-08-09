@@ -281,23 +281,32 @@ const catData = categories.map((c) => ({
     margin: 0 auto;
   }
 
+  /* Roomy enough for the italic word plus its rule to sit inside its own line
+     box. At 1.18 the underline collided with the line beneath it. */
   .intro h2 {
     font-size: clamp(1.9rem, 3.6vw, 3.1rem);
-    line-height: 1.18;
+    line-height: 1.34;
   }
 
   .rot {
     display: inline-block;
-    overflow: hidden;
     vertical-align: bottom;
     white-space: nowrap;
     transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    /* The width animates, so this has to clip horizontally. Plain hidden also
+       cut the italic S, which leans left of its own box, so clip with a margin
+       lets the overhang show while the morph still works. */
+    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: 0.24em;
   }
 
   .rot-word {
     display: inline-block;
     font-style: italic;
     color: var(--cat);
+    /* matched by .rot-measure, so the measured width includes it */
+    padding-left: 0.07em;
     /* the rule sits below the descenders, not through them */
     padding-bottom: 0.16em;
     border-bottom: 3px solid var(--cat);
@@ -330,6 +339,8 @@ const catData = categories.map((c) => ({
     font-weight: 500;
     letter-spacing: -0.016em;
     font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    /* must match .rot-word, or every word is measured a fraction too narrow */
+    padding-left: 0.07em;
   }
 
   /* ---------- industry rail ---------- */

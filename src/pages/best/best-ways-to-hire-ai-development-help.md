@@ -103,7 +103,7 @@ The clearest picture of where enterprise AI actually stands comes from the gap b
 
 <figure class="chart">
   <img src="/img/charts/ai-roi-gap.svg" alt="Horizontal bar chart showing 93% of large enterprises piloting AI, 74% with a system in production, 50% unable to measure return and 7% reporting an established AI return on investment" width="680" height="266" loading="lazy" />
-  <figcaption>Plug and Play's 2026 Enterprise AI Strategy Pulse, with supporting figures from KPMG (2,145 leaders) and Deloitte (3,235 leaders), as reported by Forbes on 6 August 2026.</figcaption>
+  <figcaption>Plug and Play's 2026 Enterprise AI Strategy Pulse, with supporting figures from KPMG (2,145 leaders) and Deloitte (3,235 leaders), as reported by <a href="https://www.forbes.com/sites/sandycarter/2026/08/06/enterprise-ai-roi-production-survey/" rel="noopener">Forbes</a> on 6 August 2026.</figcaption>
 </figure>
 
 Ninety three per cent are piloting or further. Seventy four per cent have something in production. Half cannot consistently measure return, and only seven per cent report an established one.

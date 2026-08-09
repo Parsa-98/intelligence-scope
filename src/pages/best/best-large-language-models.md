@@ -10,7 +10,7 @@ keyword: "best large language models"
 keywords: "best LLMs 2026, LLM pricing comparison, Claude Opus 5 price, GPT-5.6 pricing, Gemini 2.5 Flash cost, DeepSeek V4 pricing, open weight models"
 handsOn: false
 methodHeading: "How we built this list"
-method: "Every price here was read off the vendor's own pricing page on 9 August 2026, not off an aggregator. Where a vendor publishes tiered pricing, we quote the tier a normal request falls into and say so. Where we could not confirm a number at source, the model is in the section at the bottom explaining what we left out rather than in the list with a guess attached."
+method: "Every price here was read off the vendor's own pricing page on 9 August 2026, not off an aggregator. The four pages are linked in the article below. Where a vendor publishes tiered pricing, we quote the tier a normal request falls into and say so. Where we could not confirm a number at source, the model is in the section at the bottom explaining what we left out rather than in the list with a guess attached."
 criteria:
   - "The model is generally available, not in preview or waitlisted."
   - "The vendor publishes a price we can read and quote."
@@ -106,6 +106,8 @@ faq:
 revisit: "A general availability launch from any of the four vendors, the Claude Sonnet 5 price change on 1 September 2026, the DeepSeek increase its documentation already warns about, or a credible independent evaluation that contradicts the vendor benchmarks we have had to rely on for capability claims."
 ---
 
+Prices on this page were read on 9 August 2026 from the vendors themselves: [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [OpenAI](https://developers.openai.com/api/docs/pricing), [Google](https://ai.google.dev/gemini-api/docs/pricing) and [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing). They change often, so check before you budget.
+
 Everyone comparing models compares the wrong number. The rate card is the easiest thing to find and the least useful thing to know, because the price per token only becomes a price once you know how many tokens your work turns into, and that is a property of the model, not of your text.
 
 Start with the number that does decide the bill.
@@ -142,7 +144,7 @@ Here is the part that almost no comparison mentions.
 
 Models do not split text the same way. The same paragraph becomes a different number of tokens depending on whose tokeniser processes it, which means two models advertising the same rate can produce different invoices for identical work.
 
-This is not speculation. Anthropic's own pricing documentation notes that models from Claude 4.7 onward use a newer tokeniser that produces roughly 30% more tokens for the same text than earlier models.
+This is not speculation. [Anthropic's own pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) notes that models from Claude 4.7 onward use a newer tokeniser that produces roughly 30% more tokens for the same text than earlier models.
 
 <figure class="chart">
   <img src="/img/charts/llm-tokenizer-effect.svg" alt="Bar chart showing an unchanged twenty five dollar list rate alongside an adjusted thirty two dollar fifty effective rate for the same text" width="680" height="164" loading="lazy" />
