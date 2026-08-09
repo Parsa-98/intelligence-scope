@@ -1,0 +1,167 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "writing", label: "Write With AI" },
+  { id: "brainstorm", label: "Brainstorm With AI" },
+  { id: "presentations", label: "Create Presentations With AI" },
+  { id: "images", label: "Generate Images With AI" },
+  { id: "credit", label: "Attribution, rights and honesty" },
+];
+---
+
+<Guide
+  title="How to Create With AI: Writing, Ideas, Slides and Images"
+  description="How to use AI for writing, brainstorming, slides and image generation without losing what made the work worth making, plus the rights questions."
+  keywords="how to create with AI, write with AI, AI brainstorming, AI presentations, generate images with AI"
+  eyebrow="Create more"
+  heading="Create More With AI"
+  lede="Generative tools are best understood as an enormous increase in the number of drafts you can afford. That is genuinely useful, and it is not the same as an increase in the number of good ideas."
+  image="/img/use/create.svg"
+  sections={sections}
+  reading={["what-is-generative-ai", "how-multimodal-ai-works", "what-open-source-ai-means"]}
+>
+  <p>
+    Creative work has always been bottlenecked by the cost of trying things. You
+    write one opening because writing five takes a week. Generative models make
+    the fifth version nearly free, which changes the process more than it
+    changes the product.
+  </p>
+
+  <h2 id="writing">Write With AI</h2>
+  <p>
+    Asking for a finished piece produces something competent and forgettable,
+    for a structural reason: the model is producing the most likely continuation
+    of your prompt, and the most likely version of anything is the average one.
+    Averages are exactly what you do not want in writing.
+  </p>
+  <p>
+    So use it at the edges of the process rather than the middle.
+  </p>
+  <ul>
+    <li>
+      <strong>Before.</strong> Twenty possible angles, five structures, ten
+      openings. You are looking for the one that surprises you.
+    </li>
+    <li>
+      <strong>During.</strong> When you are stuck on a transition or a paragraph
+      that will not sit right, describe the problem and ask for three attempts.
+      Often the fix is obvious once you see a wrong version.
+    </li>
+    <li>
+      <strong>After.</strong> Ask what is unclear, what is repeated, where the
+      argument jumps, and which paragraph could be cut without loss. Models are
+      better critics than authors.
+    </li>
+  </ul>
+  <p>
+    If you want it to sound like you, give it your writing. Several samples plus
+    &ldquo;match this voice&rdquo; works considerably better than adjectives.
+    But treat the output as raw material &mdash; the last pass should always be
+    yours, or the piece will read like everyone else's.
+  </p>
+
+  <h2 id="brainstorm">Brainstorm With AI</h2>
+  <p>
+    Brainstorming is the use with the least downside, because bad ideas cost
+    nothing and you are the filter.
+  </p>
+  <p>
+    The technique that makes the difference is constraint. &ldquo;Give me
+    ideas&rdquo; produces the obvious ones. &ldquo;Give me ideas that would
+    require no budget,&rdquo; &ldquo;that a competitor could not copy,&rdquo;
+    &ldquo;that would embarrass us slightly,&rdquo; &ldquo;that assume the
+    opposite of our usual approach&rdquo; &mdash; each constraint pushes the
+    output away from the average, which is the entire goal.
+  </p>
+  <p>
+    Volume then selection also works. Ask for thirty, expect twenty-five to be
+    useless, and look for the two that suggest a direction you had not
+    considered. Judging thirty ideas is quick; generating thirty is not.
+  </p>
+  <p>
+    Ask it to argue against your favorite idea before you commit. It is
+    unattached to the idea, which you are not.
+  </p>
+
+  <h2 id="presentations">Create Presentations With AI</h2>
+  <p>
+    Tools that generate a whole deck from a prompt produce a deck-shaped object.
+    The slides look right, and the argument underneath is usually absent,
+    because there was nothing to make an argument from.
+  </p>
+  <p>
+    A better sequence: decide the single thing the audience should do or believe
+    afterwards. Write the argument as a few sentences. Ask the model to turn
+    that argument into a slide sequence, one idea per slide, with a headline
+    that states the point rather than naming the topic. Then ask what a
+    skeptical audience member would ask at each step, and whether the order
+    could be tightened.
+  </p>
+  <p>
+    It is also good at the mechanical parts: rewriting a wall of text as a
+    headline plus three supports, generating speaker notes from slides, or
+    producing a version for a different audience. And it is genuinely useful for
+    the rehearsal &mdash; give it the deck and ask for the ten hardest questions
+    you will get.
+  </p>
+
+  <h2 id="images">Generate Images With AI</h2>
+  <p>
+    Image models work differently from language models, and the practical
+    consequences are worth knowing: they are far better at overall composition
+    and style than at specific detail, they are unreliable with text inside
+    images, and they have no persistent memory of a character or product unless
+    the tool provides one.
+  </p>
+  <p>
+    Prompting them well means describing a picture, not requesting a concept.
+    Subject, setting, composition, lighting, medium, mood. &ldquo;A ceramic mug
+    on a pale oak table, morning light from the left, shallow depth of field,
+    editorial product photography&rdquo; will beat &ldquo;nice photo of a
+    mug&rdquo; every time.
+  </p>
+  <p>
+    Where they fit best is exploration &mdash; mood boards, concept sketches,
+    layout tests, ten directions before committing to one. Where they fit worst
+    is anything requiring exact consistency: your actual product, a real person,
+    a repeated character, a diagram where the labels must be correct.
+  </p>
+  <p>
+    <a href="/articles/how-multimodal-ai-works">How multimodal AI works</a>
+    explains why the same system can describe an image accurately and struggle
+    to draw six fingers correctly.
+  </p>
+
+  <h2 id="credit">Attribution, rights and honesty</h2>
+  <p>
+    Three practical questions come up constantly, and none has a single global
+    answer.
+  </p>
+  <p>
+    <strong>Who owns the output?</strong> It depends on the tool's terms and on
+    your jurisdiction. Several copyright offices have held that purely
+    machine-generated work without meaningful human authorship is not
+    protectable, which matters if the output is commercially important. Read the
+    terms of the specific tool.
+  </p>
+  <p>
+    <strong>What was it trained on?</strong> Contested, and actively litigated.
+    If provenance matters for your use &mdash; commercial work, publishing,
+    anything with client indemnity &mdash; some vendors offer models trained on
+    licensed material and contractual indemnities. That is a procurement
+    decision, not a technical one.
+  </p>
+  <p>
+    <strong>Should you disclose it?</strong> Norms differ by field, but the
+    honest default is that the audience's expectation decides. A journalist's
+    photograph, a testimonial, a portfolio piece meant to demonstrate your own
+    skill &mdash; in those, undisclosed generation is a misrepresentation. For a
+    diagram or a background texture, nobody expects a provenance note.
+  </p>
+  <p>
+    The uncomfortable version of the same question applies to your own work:
+    make sure the finished thing still contains a decision only you would have
+    made.
+  </p>
+</Guide>

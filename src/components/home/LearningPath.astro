@@ -1,0 +1,118 @@
+---
+import { journey } from "../../data/workflow.js";
+---
+
+<section class="path" aria-labelledby="path-heading">
+  <div class="shell">
+    <h2 id="path-heading">Your AI Learning Path</h2>
+
+    <ol class="steps">
+      {
+        journey.map((s) => (
+          <li>
+            <a href={s.href}>
+              <span class="n">{s.n}</span>
+              <span class="t">{s.title}</span>
+              <span class="b">{s.body}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path {
+    padding-top: var(--section);
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    letter-spacing: 0.01em;
+  }
+
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 780px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .steps li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 780px) {
+    .steps li {
+      border-bottom: 0;
+    }
+
+    .steps li + li {
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  .steps a {
+    display: block;
+    padding: 1.4rem 0 1.5rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @media (min-width: 780px) {
+    .steps a {
+      padding: 1.5rem 2rem 1.6rem 0;
+    }
+
+    .steps li + li a {
+      padding-left: 2rem;
+    }
+  }
+
+  .n {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+  }
+
+  .t {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--navy);
+    transition: color 0.16s ease;
+  }
+
+  .steps a:hover .t {
+    color: var(--blue);
+  }
+
+  .b {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t {
+      transition: none;
+    }
+  }
+</style>

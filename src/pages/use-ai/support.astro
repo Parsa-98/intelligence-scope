@@ -1,0 +1,169 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "responses", label: "How to Draft Customer Responses With AI" },
+  { id: "summaries", label: "How to Summarize Support Tickets" },
+  { id: "knowledge", label: "How AI Knowledge Assistants Work" },
+  { id: "automation", label: "How to Automate Repetitive Support Tasks" },
+  { id: "handover", label: "Where the handover to a person belongs" },
+];
+---
+
+<Guide
+  title="How to Use AI for Customer Support: Replies, Summaries and Routing"
+  description="Practical AI in customer support: drafting replies, summarizing tickets, knowledge assistants and routing, plus where a person must stay in the loop."
+  keywords="how to use AI for customer support, AI customer service replies, summarize support tickets, AI knowledge assistant, support automation"
+  heading="Use AI for Customer Support"
+  lede="Support is the function with the clearest AI success stories and the most public failures. The pattern behind both is the same: systems that retrieve and draft work well, systems that improvise answers do not."
+  image="/img/use/support.svg"
+  sections={sections}
+  reading={["retrieval-augmented-generation", "how-ai-agents-work", "what-is-a-large-language-model"]}
+>
+  <p>
+    Every widely reported customer-service AI failure has the same shape. A
+    system was asked a question, had no reliable source for the answer, and
+    produced a fluent one anyway. Sometimes the company was then held to it.
+  </p>
+  <p>
+    The fix is not a better model. It is an architecture where the answer comes
+    from your documentation, and a person is accountable for anything the
+    documentation does not cover.
+  </p>
+
+  <h2 id="responses">How to Draft Customer Responses With AI</h2>
+  <p>
+    The reliable version is assisted drafting: the model proposes, the agent
+    edits and sends. That is not a compromise position, it is where most of the
+    value is, because writing the reply was never the hard part &mdash; deciding
+    what to say was.
+  </p>
+  <p>
+    A good drafting prompt includes the ticket, the customer's history, the
+    relevant policy text and the outcome you have decided on. The model's job is
+    to turn a decision into clear, correctly-toned prose, not to make the
+    decision.
+  </p>
+  <p>
+    Particularly useful in practice:
+  </p>
+  <ul>
+    <li>
+      Rewriting a technically correct but blunt reply into something a
+      frustrated customer can read without escalating.
+    </li>
+    <li>
+      Producing the same explanation at three levels of detail, so the agent can
+      pick.
+    </li>
+    <li>
+      Translating a reply while keeping the technical terms intact.
+    </li>
+    <li>
+      Turning a resolved ticket into a draft help-centre article, which is how
+      the knowledge base stays alive.
+    </li>
+  </ul>
+  <p>
+    One rule worth enforcing: never let a model invent a commitment. Refunds,
+    timelines, exceptions and compensation come from policy, not from a
+    generated sentence.
+  </p>
+
+  <h2 id="summaries">How to Summarize Support Tickets</h2>
+  <p>
+    Ticket summarization is quietly one of the highest-value uses anywhere,
+    because it attacks the most expensive moment in support: the handover.
+  </p>
+  <p>
+    When a case moves between agents, shifts or teams, the next person reads
+    forty messages to reconstruct the state. A summary that captures what the
+    customer wants, what has been tried, what was promised and what is
+    outstanding turns that into thirty seconds. The source material is entirely
+    contained in the thread, which is exactly the condition under which models
+    are accurate.
+  </p>
+  <p>
+    The same technique works across tickets rather than within one. Feed a week
+    of subject lines and first messages and ask for the recurring themes, then
+    for the three the documentation apparently does not answer. That is a
+    product and content backlog generated from evidence rather than opinion.
+  </p>
+
+  <h2 id="knowledge">How AI Knowledge Assistants Work</h2>
+  <p>
+    A knowledge assistant that works is not a model that memorised your product.
+    It is a retrieval system with a model attached, and it runs in three steps.
+  </p>
+  <ol>
+    <li>
+      The question is converted into a search over your help centre, policies
+      and past tickets.
+    </li>
+    <li>
+      The most relevant passages are pulled back.
+    </li>
+    <li>
+      The model is asked to answer <em>using only those passages</em>, and to
+      cite them.
+    </li>
+  </ol>
+  <p>
+    This is retrieval-augmented generation, and it matters because it changes
+    what happens when the answer is not there. A retrieval system can say
+    &ldquo;nothing in our documentation covers this&rdquo; and hand over to a
+    person. A model answering from memory cannot, because it does not know the
+    difference between remembering and inventing.
+  </p>
+  <p>
+    It also makes the answers auditable. If a customer is told the wrong thing,
+    you can see which document was retrieved and fix it once for everyone. The
+    full mechanism is in <a href="/articles/retrieval-augmented-generation">how
+    retrieval-augmented generation works</a>.
+  </p>
+  <p>
+    The practical consequence is that most of the work of a good support
+    assistant is documentation work, not AI work. A retrieval system over a
+    neglected help centre confidently retrieves outdated answers.
+  </p>
+
+  <h2 id="automation">How to Automate Repetitive Support Tasks</h2>
+  <p>
+    Classification is the safest automation in support, because a wrong answer
+    is cheap. Sorting incoming tickets by topic, urgency, language and sentiment
+    is a well-suited task, and a misrouted ticket costs a few minutes rather
+    than a customer.
+  </p>
+  <p>
+    Other low-risk candidates: tagging for reporting, detecting a duplicate of
+    an open case, flagging a message that reads as a cancellation risk so a
+    person sees it sooner, drafting the follow-up nobody remembers to send, and
+    filing the resolution notes.
+  </p>
+  <p>
+    The judgment call is always the same: what does a wrong output cost? Routing
+    wrongly, cheap. Auto-closing a ticket, expensive. Promising a refund,
+    expensive and possibly binding. Automate the cheap end and leave the rest
+    assisted &mdash; see <a href="/use-ai/operations">using AI for
+    operations</a> for how to build those flows.
+  </p>
+
+  <h2 id="handover">Where the handover to a person belongs</h2>
+  <p>
+    Design the escape hatch before the automation. A support system should hand
+    over to a human when retrieval finds nothing relevant, when the customer
+    asks for a person, when the message involves money, a legal claim, an
+    account closure or distress, and when the same customer comes back a second
+    time on the same issue.
+  </p>
+  <p>
+    That last one is the most commonly missed. A repeat contact is direct
+    evidence that the first answer did not work, and it is the point where an
+    automated loop starts damaging the relationship.
+  </p>
+  <p>
+    Support teams that use AI this way do not shrink into a call queue. They
+    spend less time re-reading threads and re-typing the same explanation, and
+    more time on the cases that were always the difficult ones.
+  </p>
+</Guide>

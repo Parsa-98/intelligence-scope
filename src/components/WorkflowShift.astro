@@ -1,0 +1,589 @@
+---
+// "Before AI / With AI" — one scene that transforms itself, department by
+// department, when it scrolls into view. Built from HTML + CSS + an SVG
+// connector layer, so it stays sharp at any size and ships no images.
+//
+// The whole animation is driven by a single .is-on class on .scene, with
+// per-card transition-delay creating the stagger. prefers-reduced-motion
+// jumps straight to the finished state.
+
+const teams = [
+  {
+    key: "marketing",
+    label: "Marketing",
+    pos: "m",
+    tasks: ["Campaign brief", "Ad copy round 3", "Performance report"],
+    late: 2,
+    icon: "M4 9.5 12 6v12l-8-3.5V9.5Z M15 8v8 M18 9.5v5",
+  },
+  {
+    key: "finance",
+    label: "Finance",
+    pos: "f",
+    tasks: ["Invoice matching", "Month-end close", "Cash forecast"],
+    late: 1,
+    icon: "M12 4v16 M8.5 8.2h5.2a2.3 2.3 0 0 1 0 4.6H9.8a2.3 2.3 0 0 0 0 4.6h5.4",
+  },
+  {
+    key: "hr",
+    label: "HR",
+    pos: "h",
+    tasks: ["Screen 80 CVs", "Onboarding pack", "Policy questions"],
+    late: 2,
+    icon: "M12 11.5a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z M5 20a7 7 0 0 1 14 0",
+  },
+  {
+    key: "ops",
+    label: "Operations",
+    pos: "o",
+    tasks: ["Stock reconcile", "Supplier chasing", "Update the SOP"],
+    late: 1,
+    icon: "M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z M12 3v2.4 M12 18.6V21 M3 12h2.4 M18.6 12H21 M5.6 5.6l1.7 1.7 M16.7 16.7l1.7 1.7 M18.4 5.6l-1.7 1.7 M7.3 16.7l-1.7 1.7",
+  },
+  {
+    key: "support",
+    label: "Support",
+    pos: "s",
+    tasks: ["Triage 140 tickets", "Refund exceptions", "Rewrite the FAQ"],
+    late: 2,
+    icon: "M5 13.5v-1.8a7 7 0 0 1 14 0v1.8 M5 13.5h2v5H6a1 1 0 0 1-1-1v-4Z M19 13.5h-2v5h1a1 1 0 0 0 1-1v-4Z",
+  },
+];
+---
+
+<section class="shift" aria-labelledby="shift-heading">
+  <div class="shell">
+    <p class="eyebrow">Before and after</p>
+    <h2 id="shift-heading">What changes when AI enters the workflow</h2>
+    <p class="intro">
+      Five teams, five tools, and work queued behind whoever has time. Watch what
+      happens when one system connects them.
+    </p>
+
+    <div class="scene" id="wf-scene" role="img" aria-label="Five separate department queues, each backed up with late tasks, reorganising into a single connected workflow once AI is introduced.">
+      <svg class="wires" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+        <g class="tangle">
+          <path d="M150 130 C 380 90, 300 300, 520 250" />
+          <path d="M120 360 C 330 420, 420 210, 700 300" />
+          <path d="M860 130 C 640 200, 760 380, 520 330" />
+          <path d="M500 560 C 300 520, 720 470, 880 360" />
+          <path d="M150 150 C 420 330, 560 540, 500 555" />
+          <path d="M880 350 C 640 470, 380 300, 130 340" />
+        </g>
+        <g class="spokes">
+          <path d="M198 168 L470 292" style="--i:0" />
+          <path d="M168 372 L460 310" style="--i:1" />
+          <path d="M812 168 L540 292" style="--i:2" />
+          <path d="M842 372 L552 310" style="--i:3" />
+          <path d="M500 520 L505 350" style="--i:4" />
+        </g>
+      </svg>
+
+      <div class="core" aria-hidden="true">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="core-dot">AI</span>
+      </div>
+
+      {
+        teams.map((t, i) => (
+          <article class:list={["card", `p-${t.pos}`]} style={`--i:${i}`}>
+            <header>
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d={t.icon} stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="name">{t.label}</span>
+              <span class="badge">
+                <span class="badge-before">{t.late} late</span>
+                <span class="badge-after">clear</span>
+              </span>
+            </header>
+            <ul>
+              {t.tasks.map((task, k) => (
+                <li class:list={[{ late: k < t.late }]}>
+                  <span class="mark" aria-hidden="true" />
+                  <span class="text">{task}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="state" aria-live="off">
+      <span class="s-before"><strong>Without AI.</strong> Disconnected teams, scattered tools, and more tasks than hours.</span>
+      <span class="s-after"><strong>With AI.</strong> One connected workflow. One person can carry the whole thing.</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  const scene = document.getElementById("wf-scene");
+  if (scene) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      scene.classList.add("is-on");
+    } else {
+      let timer;
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              clearTimeout(timer);
+              timer = setTimeout(() => scene.classList.add("is-on"), 450);
+            } else {
+              clearTimeout(timer);
+              scene.classList.remove("is-on");
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(scene);
+    }
+  }
+</script>
+
+<style>
+  .shift {
+    padding-top: var(--section);
+  }
+
+  .shift .eyebrow,
+  h2,
+  .intro {
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0.9rem auto 0;
+    font-size: clamp(1.85rem, 2.8vw, 2.6rem);
+    max-width: 22ch;
+  }
+
+  .intro {
+    margin: 1.05rem auto 0;
+    max-width: 56ch;
+    color: var(--slate);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* ---------------- scene ---------------- */
+
+  .scene {
+    position: relative;
+    max-width: 1000px;
+    margin: 3rem auto 0;
+    aspect-ratio: 1000 / 620;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background:
+      radial-gradient(58% 62% at 50% 48%, #eef5fd 0%, #f8fbff 62%, #ffffff 100%);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tangle path {
+    fill: none;
+    stroke: #b9c8d9;
+    stroke-width: 1.6;
+    stroke-dasharray: 7 9;
+    opacity: 0.85;
+    transition: opacity 0.5s ease;
+  }
+
+  .spokes path {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 340;
+    stroke-dashoffset: 340;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease;
+  }
+
+  .is-on .tangle path {
+    opacity: 0;
+  }
+
+  .is-on .spokes path {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition-delay: calc(0.42s + var(--i) * 0.34s);
+  }
+
+  /* ---------------- AI core ---------------- */
+
+  .core {
+    position: absolute;
+    left: 50%;
+    top: 48.5%;
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1);
+    z-index: 3;
+  }
+
+  .is-on .core {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .core-dot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(150deg, #1f7ada, #0d54a6);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: 0 14px 34px -14px rgba(17, 103, 204, 0.75);
+  }
+
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    border: 1.5px solid var(--blue);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+
+  .r1 {
+    width: 132px;
+    height: 132px;
+  }
+
+  .r2 {
+    width: 184px;
+    height: 184px;
+  }
+
+  .is-on .ring {
+    animation: pulse 2.8s ease-out infinite;
+  }
+
+  .is-on .r2 {
+    animation-delay: 1.4s;
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 0.5;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+    70% {
+      opacity: 0.08;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+  }
+
+  /* ---------------- department cards ---------------- */
+
+  .card {
+    position: absolute;
+    z-index: 2;
+    width: 27%;
+    min-width: 172px;
+    padding: 0.85rem 0.95rem 0.95rem;
+    border: 1px solid #dde6f1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 10px 26px -20px rgba(7, 27, 56, 0.55);
+    transition:
+      transform 0.6s cubic-bezier(0.34, 1.2, 0.5, 1),
+      box-shadow 0.6s ease,
+      border-color 0.6s ease;
+    transition-delay: calc(0.42s + var(--i) * 0.34s);
+  }
+
+  .p-m { left: 2%;  top: 5%; transform: rotate(-3.2deg) translate(-6px, 4px); }
+  .p-h { right: 2%; top: 5%; transform: rotate(2.8deg) translate(6px, 5px); }
+  .p-f { left: 0%;  top: 52%; transform: rotate(2.2deg) translate(-4px, 6px); }
+  .p-s { right: 0%; top: 52%; transform: rotate(-2.6deg) translate(5px, 7px); }
+  .p-o { left: 50%; bottom: 4%; transform: translateX(-50%) rotate(1.8deg); }
+
+  .is-on .p-m,
+  .is-on .p-h,
+  .is-on .p-f,
+  .is-on .p-s {
+    transform: rotate(0deg) translate(0, 0);
+  }
+
+  .is-on .p-o {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  .is-on .card {
+    border-color: #c9dcf1;
+    box-shadow: 0 16px 34px -22px rgba(17, 103, 204, 0.55);
+  }
+
+  .card header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border-radius: 7px;
+    background: #e9f1fc;
+    color: var(--blue);
+  }
+
+  .ico svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .name {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .badge {
+    position: relative;
+    margin-left: auto;
+    font-family: var(--font-ui);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .badge-before,
+  .badge-after {
+    display: inline-block;
+    padding: 0.16rem 0.42rem;
+    border-radius: 5px;
+    transition: opacity 0.35s ease;
+    transition-delay: calc(0.42s + var(--i) * 0.34s);
+  }
+
+  .badge-before {
+    background: #fdecec;
+    color: #c0392b;
+  }
+
+  .badge-after {
+    position: absolute;
+    right: 0;
+    top: 0;
+    opacity: 0;
+    background: #e6f4ec;
+    color: #1c7a4a;
+  }
+
+  .is-on .badge-before {
+    opacity: 0;
+  }
+
+  .is-on .badge-after {
+    opacity: 1;
+  }
+
+  .card ul {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+  }
+
+  .card li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    color: #64748b;
+    transition: color 0.4s ease;
+    transition-delay: calc(0.52s + var(--i) * 0.34s);
+  }
+
+  .mark {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    border: 1.4px solid #c6d2e0;
+    background: #fff;
+    position: relative;
+    transition:
+      background 0.4s ease,
+      border-color 0.4s ease;
+    transition-delay: calc(0.52s + var(--i) * 0.34s);
+  }
+
+  .card li.late .mark {
+    border-color: #e8a9a2;
+    background: #fdecec;
+  }
+
+  .mark::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3.6px;
+    width: 6px;
+    height: 3px;
+    border-left: 1.6px solid #fff;
+    border-bottom: 1.6px solid #fff;
+    transform: rotate(-45deg) scale(0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition-delay: calc(0.62s + var(--i) * 0.34s);
+  }
+
+  .scene.is-on .card li .mark {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .scene.is-on .card li .mark::after {
+    opacity: 1;
+    transform: rotate(-45deg) scale(1);
+  }
+
+  .is-on .card li {
+    color: var(--navy);
+  }
+
+  /* ---------------- caption ---------------- */
+
+  .state {
+    position: relative;
+    max-width: 1000px;
+    margin: 1.6rem auto 0;
+    min-height: 3.2em;
+    text-align: center;
+    color: var(--slate);
+    font-size: 1.0312rem;
+    line-height: 1.6;
+  }
+
+  .state strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .s-before,
+  .s-after {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .s-after {
+    opacity: 0;
+  }
+
+  .is-on ~ .state .s-before {
+    opacity: 0;
+  }
+
+  .is-on ~ .state .s-after {
+    opacity: 1;
+    transition-delay: 1.7s;
+  }
+
+  /* ---------------- responsive ---------------- */
+
+  @media (max-width: 860px) {
+    .scene {
+      aspect-ratio: 760 / 700;
+    }
+
+    .card {
+      width: 40%;
+      min-width: 0;
+      padding: 0.7rem 0.75rem 0.8rem;
+    }
+
+    .p-m { left: 3%; top: 3%; }
+    .p-h { right: 3%; top: 3%; }
+    .p-f { left: 1%; top: 40%; }
+    .p-s { right: 1%; top: 40%; }
+    .p-o { bottom: 3%; }
+
+    .core-dot {
+      width: 66px;
+      height: 66px;
+      font-size: 1.05rem;
+    }
+
+    .r1 { width: 104px; height: 104px; }
+    .r2 { width: 142px; height: 142px; }
+
+    .wires { display: none; }
+  }
+
+  @media (max-width: 520px) {
+    .card {
+      width: 44%;
+    }
+
+    .card li {
+      font-size: 0.625rem;
+    }
+
+    .state {
+      min-height: 4.6em;
+      font-size: 0.9688rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .core,
+    .spokes path,
+    .tangle path,
+    .mark,
+    .mark::after,
+    .card li,
+    .badge-before,
+    .badge-after,
+    .s-before,
+    .s-after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

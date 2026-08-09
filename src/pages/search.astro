@@ -1,0 +1,260 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { posts, formatDate } from "../lib/posts.js";
+
+// The whole archive is small, so search runs in the browser over a JSON blob.
+// No server, no third-party search service, no request per keystroke.
+const index = posts.map((p) => ({
+  t: p.title,
+  d: p.description,
+  u: p.url,
+  c: p.cluster,
+  k: `${p.keyword} ${p.keywords}`,
+  dt: p.date,
+  r: p.readingTime,
+  i: p.image,
+}));
+---
+
+<Layout
+  title="Search | Intelligence Scope"
+  description="Search every explainer, deep dive and analysis piece published by Intelligence Scope."
+  keywords="search AI articles, find AI explainer"
+  noindex={true}
+  newsletter={false}
+>
+  <section class="shell page-head">
+    <p class="eyebrow">Search</p>
+    <h1>Search the archive</h1>
+    <p class="lede">
+      Every article on the site, searchable by title, summary and topic. Results
+      update as you type.
+    </p>
+
+    <form class="searchbox" role="search" onsubmit="return false">
+      <label class="vh" for="q">Search articles</label>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.75" stroke="currentColor" stroke-width="1.7"></circle>
+        <path d="M15.6 15.6 L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <input id="q" type="search" placeholder="Try &ldquo;attention&rdquo;, &ldquo;agents&rdquo; or &ldquo;benchmarks&rdquo;" autocomplete="off" autofocus />
+    </form>
+  </section>
+
+  <section class="shell results-wrap">
+    <p class="count" id="count">{posts.length} articles</p>
+    <ul class="results" id="results">
+      {
+        posts.map((p) => (
+          <li>
+            <a href={p.url}>
+              <span class="thumb"><img src={p.image} alt="" width="1200" height="675" loading="lazy" /></span>
+              <span class="body">
+                <span class="cat">{p.cluster}</span>
+                <span class="title">{p.title}</span>
+                <span class="sum">{p.description}</span>
+                <span class="meta">
+                  <time datetime={p.date}>{formatDate(p.date)}</time>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{p.readingTime}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="empty" id="empty" hidden>
+      Nothing matched that. Try a broader word, or browse
+      <a href="/ai-basics">AI Basics</a> and <a href="/deep-dives">Deep Dives</a>.
+    </p>
+  </section>
+
+  <script define:vars={{ index }}>
+    const input = document.getElementById("q");
+    const list = document.getElementById("results");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+    const items = Array.from(list.children);
+
+    const haystacks = index.map((p) =>
+      `${p.t} ${p.d} ${p.c} ${p.k}`.toLowerCase()
+    );
+
+    function run() {
+      const q = input.value.trim().toLowerCase();
+      const terms = q.split(/\s+/).filter(Boolean);
+      let shown = 0;
+
+      items.forEach((li, i) => {
+        const hit = terms.length === 0 || terms.every((t) => haystacks[i].includes(t));
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+
+      count.textContent =
+        q === ""
+          ? `${items.length} articles`
+          : `${shown} ${shown === 1 ? "result" : "results"} for “${input.value.trim()}”`;
+      empty.hidden = shown !== 0;
+    }
+
+    input.addEventListener("input", run);
+
+    // support /search?q=term
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) {
+      input.value = params.get("q");
+      run();
+    }
+  </script>
+</Layout>
+
+<style>
+  .searchbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+    max-width: 560px;
+  }
+
+  .searchbox svg {
+    position: absolute;
+    left: 1.05rem;
+    width: 21px;
+    height: 21px;
+    color: var(--slate);
+    pointer-events: none;
+  }
+
+  .searchbox input {
+    width: 100%;
+    height: 60px;
+    padding: 0 1.15rem 0 3.05rem;
+    border: 1px solid #d8e2ee;
+    border-radius: 11px;
+    background: #fff;
+    font-family: var(--font-ui);
+    font-size: 1.0625rem;
+    color: var(--navy);
+  }
+
+  .searchbox input::placeholder {
+    color: #9aa8b8;
+  }
+
+  .searchbox input:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+
+  .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .results-wrap {
+    padding-top: 3rem;
+  }
+
+  .count {
+    margin: 0 0 1.5rem;
+    font-size: 0.875rem;
+    color: var(--slate);
+  }
+
+  .results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .results a {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .thumb {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--navy);
+    aspect-ratio: 16 / 9;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cat {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .title {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.3125rem;
+    line-height: 1.25;
+  }
+
+  .results a:hover .title {
+    color: var(--blue);
+  }
+
+  .sum {
+    display: block;
+    margin-top: 0.45rem;
+    color: var(--slate);
+    font-size: 0.9688rem;
+    line-height: 1.6;
+    max-width: 68ch;
+  }
+
+  .meta {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .empty {
+    padding: 2.5rem 0;
+    color: var(--slate);
+  }
+
+  @media (max-width: 640px) {
+    .results a {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .title {
+      font-size: 1.125rem;
+    }
+
+    .sum {
+      display: none;
+    }
+  }
+</style>

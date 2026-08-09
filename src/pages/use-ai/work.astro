@@ -1,0 +1,149 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "email", label: "Use AI for Email" },
+  { id: "meetings", label: "Use AI for Meetings" },
+  { id: "research", label: "Use AI for Research" },
+  { id: "reports", label: "Use AI for Reports" },
+  { id: "habit", label: "Building the habit" },
+];
+---
+
+<Guide
+  title="How to Use AI at Work: Email, Meetings, Research and Reports"
+  description="A practical guide to using AI for the everyday work that fills a calendar: email, meetings, research and reports, with the prompts and checks that make it dependable."
+  keywords="how to use AI at work, AI for email, AI meeting notes, AI research assistant, AI report writing"
+  eyebrow="Work smarter"
+  heading="Work Smarter With AI"
+  lede="Most working days are made of the same four things: reading messages, sitting in meetings, looking things up, and writing them up. Each one has a version that AI handles well and a version where it makes things worse."
+  image="/img/use/work.svg"
+  sections={sections}
+  reading={["what-is-generative-ai", "what-is-a-large-language-model", "how-multimodal-ai-works"]}
+>
+  <p>
+    People usually try AI at work by asking it to do the interesting part of
+    their job, are disappointed, and stop. The gains are almost entirely in the
+    surrounding work &mdash; the reading, the re-typing, the reformatting, the
+    summarizing &mdash; which is also the part that consumes the day.
+  </p>
+
+  <h2 id="email">Use AI for Email</h2>
+  <p>
+    Email has two distinct problems and AI addresses them differently.
+  </p>
+  <p>
+    <strong>Volume in.</strong> Paste a long thread and ask what was decided,
+    who owes what, and what needs an answer from you. This is contained,
+    verifiable and consistently accurate, because everything needed is in the
+    text you supplied.
+  </p>
+  <p>
+    <strong>Effort out.</strong> Give the model the thread plus a one-line
+    instruction about your position &mdash; &ldquo;agree, but push the date to
+    the 20th and ask who owns testing&rdquo; &mdash; and let it write the
+    diplomatic version. You are not delegating the decision, only the phrasing.
+  </p>
+  <p>
+    It also helps in the awkward cases: saying no without burning the
+    relationship, chasing for the fourth time without sounding annoyed, or
+    softening a message you wrote while irritated. Reading your own draft back
+    through a model with the instruction &ldquo;how will this land?&rdquo; is a
+    cheap sanity check.
+  </p>
+  <p>
+    What to avoid: fully automated replies to anything that matters, and
+    inventing facts to fill a gap. If you do not know the answer, the email
+    should say so.
+  </p>
+
+  <h2 id="meetings">Use AI for Meetings</h2>
+  <p>
+    Meeting transcription plus summarization is the most reliably useful
+    workplace application there is, because the model never has to know anything
+    it was not given.
+  </p>
+  <p>
+    Ask for three separate outputs rather than one: decisions made, actions with
+    owners, and open questions. A single blended summary is much less useful
+    than those three lists, and the model produces them accurately because they
+    are extraction tasks.
+  </p>
+  <p>
+    Before a meeting it is equally useful. Feed in the last set of notes and the
+    agenda and ask what is unresolved from last time and what should be decided
+    today. Ten seconds of preparation that most meetings never get.
+  </p>
+  <p>
+    Two cautions. Recording people requires consent, and the rules differ by
+    country &mdash; check before you switch anything on. And transcripts are
+    unreliable with heavy accents, crosstalk and technical vocabulary, so
+    correct names and numbers before circulating.
+  </p>
+
+  <h2 id="research">Use AI for Research</h2>
+  <p>
+    The most common mistake is using a model as a search engine. It will answer
+    from a compressed impression of its training data, with no way to tell you
+    which parts it is sure about.
+  </p>
+  <p>
+    Two reliable patterns instead. <strong>Bring your own sources:</strong>
+    gather the documents yourself and ask questions about them. <strong>Use a
+    tool that searches and cites:</strong> then read the citations, because a
+    citation proves a source was found, not that it was any good.
+  </p>
+  <p>
+    Where research assistance is strongest is the shape of a subject rather than
+    its facts: what are the main schools of thought here, what would somebody
+    who disagrees with this say, what vocabulary do I need to search properly,
+    what am I not asking. Orientation, then verification.
+  </p>
+  <p>
+    <a href="/articles/ai-search-engines-explained">How AI search engines work</a>
+    explains what is happening underneath, and why citations sometimes point at
+    pages that do not support the claim.
+  </p>
+
+  <h2 id="reports">Use AI for Reports</h2>
+  <p>
+    Reports are the clearest case for drafting assistance, because the thinking
+    and the writing are genuinely separate steps.
+  </p>
+  <p>
+    Do the analysis. Write the findings as rough bullet points &mdash; badly, in
+    your own words. Then hand over the bullets, the audience and the required
+    structure, and ask for a draft. You will edit it, but you started from
+    something rather than from a blank page, and the argument is yours.
+  </p>
+  <p>
+    Also worth doing: ask for the same report at three lengths, since the
+    one-paragraph version is usually what actually gets read. And ask what a
+    critical reader would challenge, before they do.
+  </p>
+  <p>
+    Numbers are the exception. Do not let a model do the arithmetic and do not
+    let it fill in a figure you did not supply. <a href="/use-ai/finance">The
+    finance guide</a> explains why.
+  </p>
+
+  <h2 id="habit">Building the habit</h2>
+  <p>
+    The people who get the most out of this are not using more tools than
+    everyone else. They have simply noticed which of their recurring tasks are
+    text-in, text-out, and they route those through a model without thinking
+    about it.
+  </p>
+  <p>
+    A reasonable way in: pick one repeated task this week &mdash; the weekly
+    update, the meeting notes, the standard reply &mdash; and do it with AI
+    every time until you know exactly where it helps and where it does not. Then
+    add a second. That is more valuable than a subscription to five products you
+    open once.
+  </p>
+  <p>
+    When a task becomes routine enough to be worth wiring together properly,
+    <a href="/use-ai/operations">the operations guide</a> covers what that looks
+    like.
+  </p>
+</Guide>

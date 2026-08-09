@@ -1,0 +1,734 @@
+---
+import { aiNodes } from "../../data/workflow.js";
+
+const { dept } = Astro.props;
+const d = dept;
+---
+
+<article
+  class="dept"
+  data-dept={d.id}
+  data-state="idle"
+  aria-labelledby={`dept-${d.id}-name`}
+>
+  <header class="d-head">
+    <span class="d-name" id={`dept-${d.id}-name`}>{d.name}</span>
+    <span class="d-tag tag-idle">{d.tasks.length} open</span>
+    <span class="d-tag tag-on">AI enabled</span>
+  </header>
+
+  <!-- ============ BEFORE AI ============ -->
+  <div class="pane before">
+    <div class="crew" aria-hidden="true">
+      <ul class="avatars">
+        {
+          Array.from({ length: d.people }).map(() => (
+            <li>
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="9" r="3.4" fill="currentColor" />
+                <path
+                  d="M5.5 19.5c.7-3.3 3.3-5 6.5-5s5.8 1.7 6.5 5"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </li>
+          ))
+        }
+      </ul>
+      <span class="pill pill-alert">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 6.5h16v11H4v-11Zm0 0 8 5.5 8-5.5"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"></path>
+        </svg>
+        {d.inbox}
+      </span>
+    </div>
+
+    <ul class="tasklist">
+      {
+        d.tasks.map((t, i) => (
+          <li class:list={{ late: i === 1 || i === 4 }}>
+            <span class="box" aria-hidden="true" />
+            <span class="tl-name">{t}</span>
+            {(i === 1 || i === 4) && <span class="late-tag">late</span>}
+            {i === 2 && <span class="mini-bar" aria-hidden="true"><i /></span>}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="clutter" aria-hidden="true">
+      <span class="docs">
+        {
+          [0, 1, 2].map(() => (
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 3.5h7l5 5v12H6v-17Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path d="M13 3.5v5h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          ))
+        }
+        <span class="docs-n">+9</span>
+      </span>
+      <span class="spark">
+        <i style="height:38%"></i><i style="height:62%"></i><i style="height:44%"></i>
+        <i style="height:78%"></i><i style="height:52%"></i><i style="height:88%"></i>
+      </span>
+    </div>
+  </div>
+
+  <!-- ============ AI WORKING ============ -->
+  <div class="pane working" aria-hidden="true">
+    <p class="w-cap"><span class="dot"></span><span class="w-cap-name">AI</span> is taking these on</p>
+    <ul class="jobs">
+      {
+        [0, 1, 2, 3].map((i) => (
+          <li data-job={i}>
+            <span class="j-row">
+              <span class="j-label" />
+              <span class="j-status" />
+            </span>
+            <span class="bar"><i /></span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- ============ AI ENABLED ============ -->
+  <div class="pane after">
+    <div class="orbit">
+      <span class="node n-top">{aiNodes[0]}</span>
+      <span class="node n-left">{aiNodes[1]}</span>
+      <span class="person">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="9" r="3.6" fill="currentColor"></circle>
+          <path
+            d="M5.2 19.8c.8-3.5 3.5-5.3 6.8-5.3s6 1.8 6.8 5.3"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <span class="node n-right">{aiNodes[2]}</span>
+      <span class="node n-bottom">{aiNodes[3]}</span>
+    </div>
+
+    <ul class="done">
+      {
+        d.done.map((t) => (
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="m5 12.5 4.5 4.5L19 7.5"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            {t}
+          </li>
+        ))
+      }
+    </ul>
+
+    <a class="learn" href={d.hub}>
+      Learn this workflow
+      <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+        <path d="M0 6h20M15 1l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </div>
+
+  <footer class="d-foot">
+    <button class="add" type="button" data-add={d.id}>
+      <span class="add-plus" aria-hidden="true">+</span>
+      <span class="add-text">Add AI</span>
+    </button>
+    <p class="d-state" role="status"></p>
+  </footer>
+</article>
+
+<style>
+  .dept {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 372px;
+    padding: 1.1rem 1.05rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
+  }
+
+  .dept[data-state="ai-enabled"] {
+    border-color: #cfe3fa;
+    background: linear-gradient(180deg, #fbfdff 0%, #f4f9ff 100%);
+    box-shadow: 0 18px 40px -34px rgba(17, 103, 204, 0.7);
+  }
+
+  /* armed = a capability is selected and this department can receive it */
+  .dept.is-armed {
+    border-color: #b9d6f6;
+    box-shadow: 0 0 0 3px rgba(49, 174, 234, 0.14);
+  }
+
+  .dept.is-over {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(17, 103, 204, 0.2);
+  }
+
+  /* ---------- header ---------- */
+
+  .d-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    min-height: 56px;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .d-name {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .d-tag {
+    margin-top: 2px;
+    margin-left: auto;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .tag-idle {
+    background: #fdf0ef;
+    color: #b4553f;
+  }
+
+  .tag-on {
+    display: none;
+    background: #e7f2ff;
+    color: var(--blue);
+  }
+
+  .dept[data-state="ai-enabled"] .tag-idle {
+    display: none;
+  }
+
+  .dept[data-state="ai-enabled"] .tag-on {
+    display: inline-block;
+  }
+
+  /* ---------- panes ---------- */
+
+  .pane {
+    flex: 1;
+    min-height: 0;
+    padding-top: 0.95rem;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+
+  .working,
+  .after {
+    display: none;
+  }
+
+  .dept[data-state="ai-entering"] .before {
+    opacity: 0.45;
+  }
+
+  .dept[data-state="processing"] .before {
+    display: none;
+  }
+
+  .dept[data-state="processing"] .working {
+    display: block;
+  }
+
+  .dept[data-state="ai-enabled"] .before,
+  .dept[data-state="ai-enabled"] .working {
+    display: none;
+  }
+
+  .dept[data-state="ai-enabled"] .after {
+    display: flex;
+    flex-direction: column;
+    animation: rise 0.6s ease both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- before state ---------- */
+
+  .crew {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .avatars {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .avatars li {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #e7eef8;
+    border: 2px solid #fff;
+    color: #7d93ae;
+    display: grid;
+    place-items: center;
+  }
+
+  .avatars li + li {
+    margin-left: -7px;
+  }
+
+  .avatars svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tasklist {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+  }
+
+  .tasklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: #4d6076;
+  }
+
+  .tasklist li + li {
+    border-top: 1px solid #f2f6fa;
+  }
+
+  .box {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid #c8d6e6;
+    border-radius: 4px;
+  }
+
+  .tasklist li.late .box {
+    border-color: #e2a898;
+    background: #fdf2f0;
+  }
+
+  .tl-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .late-tag {
+    margin-left: auto;
+    flex: none;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: #fdf0ef;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #b4553f;
+  }
+
+  .mini-bar {
+    margin-left: auto;
+    flex: none;
+    width: 42px;
+    height: 4px;
+    border-radius: 99px;
+    background: #e8eef7;
+    overflow: hidden;
+  }
+
+  .mini-bar i {
+    display: block;
+    width: 38%;
+    height: 100%;
+    border-radius: 99px;
+    background: #b7cbe2;
+  }
+
+  .clutter {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid #f2f6fa;
+  }
+
+  .docs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    color: #b3c3d6;
+  }
+
+  .docs svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .docs-n {
+    margin-left: 0.2rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #8d9db1;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.5rem;
+    border-radius: 6px;
+    background: #f2f5f9;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #6b7c92;
+  }
+
+  .pill svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .pill-alert {
+    background: #fdf0ef;
+    color: #b4553f;
+  }
+
+  .spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 18px;
+    margin-left: auto;
+  }
+
+  .spark i {
+    width: 4px;
+    border-radius: 1px;
+    background: #dbe5f1;
+  }
+
+  /* ---------- working state ---------- */
+
+  .w-cap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--blue);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    animation: blip 1.1s ease-in-out infinite;
+  }
+
+  @keyframes blip {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.72);
+    }
+  }
+
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .jobs li {
+    opacity: 0;
+    animation: rise 0.45s ease both;
+  }
+
+  .jobs li[data-job="0"] { animation-delay: 0.05s; }
+  .jobs li[data-job="1"] { animation-delay: 0.2s; }
+  .jobs li[data-job="2"] { animation-delay: 0.35s; }
+  .jobs li[data-job="3"] { animation-delay: 0.5s; }
+
+  .j-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .j-label {
+    font-size: 0.8125rem;
+    color: #3c4f66;
+  }
+
+  .j-status {
+    margin-left: auto;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+
+  .bar {
+    display: block;
+    height: 4px;
+    margin-top: 0.35rem;
+    border-radius: 99px;
+    background: #e8eef7;
+    overflow: hidden;
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    animation: fill 1.15s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  .jobs li[data-job="0"] .bar i { animation-delay: 0.05s; }
+  .jobs li[data-job="1"] .bar i { animation-delay: 0.2s; }
+  .jobs li[data-job="2"] .bar i { animation-delay: 0.35s; }
+  .jobs li[data-job="3"] .bar i { animation-delay: 0.5s; }
+
+  @keyframes fill {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  /* ---------- after state ---------- */
+
+  .orbit {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    justify-items: center;
+    gap: 0.5rem 0.35rem;
+    padding: 0.35rem 0 0.9rem;
+  }
+
+  .node {
+    grid-column: 2;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid #cfe3fa;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--blue);
+    white-space: nowrap;
+    animation: rise 0.5s ease both;
+  }
+
+  .n-top { grid-row: 1; animation-delay: 0.15s; }
+  .n-left { grid-row: 2; grid-column: 1; justify-self: end; animation-delay: 0.25s; }
+  .n-right { grid-row: 2; grid-column: 3; justify-self: start; animation-delay: 0.35s; }
+  .n-bottom { grid-row: 3; animation-delay: 0.45s; }
+
+  .person {
+    grid-row: 2;
+    grid-column: 2;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(49, 174, 234, 0.14);
+  }
+
+  .person svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .done {
+    list-style: none;
+    margin: 0;
+    padding: 0.9rem 0 0;
+    border-top: 1px solid #e2edf9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .done li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    color: #46596f;
+  }
+
+  .done svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: #1f9d64;
+  }
+
+  .learn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--blue);
+  }
+
+  .learn svg {
+    width: 18px;
+    height: 10px;
+    transition: transform 0.2s ease;
+  }
+
+  .learn:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ---------- footer ---------- */
+
+  .d-foot {
+    margin-top: auto;
+    padding-top: 0.9rem;
+  }
+
+  .add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0 0.9rem;
+    border: 1px dashed #c4d5e8;
+    border-radius: 9px;
+    background: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #47617f;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .add:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .dept.is-armed .add {
+    border-style: solid;
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .add-plus {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .dept[data-state="ai-enabled"] .add,
+  .dept[data-state="ai-entering"] .add,
+  .dept[data-state="processing"] .add {
+    display: none;
+  }
+
+  .d-state {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--slate);
+    text-align: center;
+  }
+
+  .d-state:empty {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dept,
+    .pane,
+    .learn svg {
+      transition: none;
+    }
+
+    .dept[data-state="ai-enabled"] .after,
+    .node,
+    .jobs li {
+      animation: none;
+      opacity: 1;
+    }
+
+    .bar i {
+      animation: none;
+      width: 100%;
+    }
+
+    .dot {
+      animation: none;
+    }
+  }
+</style>

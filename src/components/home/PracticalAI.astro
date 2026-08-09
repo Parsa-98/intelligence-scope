@@ -1,0 +1,203 @@
+---
+import { practical } from "../../data/workflow.js";
+---
+
+<section class="practical" aria-labelledby="practical-heading">
+  <div class="shell">
+    <div class="head">
+      <p class="eyebrow">Put AI to work</p>
+      <h2 id="practical-heading">What Do You Want AI to Help You Do?</h2>
+      <p class="lede">
+        Start with the task, not the technology. Explore practical guides for
+        using AI in everyday work and life.
+      </p>
+    </div>
+
+    <ul class="cards">
+      {
+        practical.map((c) => (
+          <li class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d={c.icon}
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+
+            <h3>{c.title}</h3>
+            <p class="desc">{c.desc}</p>
+
+            <ul class="links">
+              {c.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+
+            <a class="cta" href={c.href}>
+              {c.cta}
+              <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+                <path
+                  d="M0 6h20M15 1l5 5-5 5"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .practical {
+    padding-top: var(--section);
+  }
+
+  .head {
+    max-width: 880px;
+  }
+
+  .head h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  }
+
+  .lede {
+    margin: 1.1rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 2.75rem 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.6rem 1.85rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: #cddcec;
+    box-shadow: 0 18px 38px -30px rgba(7, 27, 56, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: #eaf3ff;
+    color: var(--blue);
+  }
+
+  .ico svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .card h3 {
+    margin: 1.1rem 0 0;
+    font-size: 1.3125rem;
+  }
+
+  .desc {
+    margin: 0.65rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .links {
+    list-style: none;
+    margin: 1.15rem 0 1.5rem;
+    padding: 0.35rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .links li {
+    border-bottom: 1px solid #f0f4f9;
+  }
+
+  .links a {
+    display: block;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    color: #52657c;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--blue);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .cta svg {
+    width: 19px;
+    height: 11px;
+    transition: transform 0.2s ease;
+  }
+
+  .cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .cta svg {
+      transition: none;
+    }
+
+    .card:hover,
+    .cta:hover svg {
+      transform: none;
+    }
+  }
+</style>

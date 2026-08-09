@@ -1,0 +1,169 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "research", label: "How to Use AI for Research" },
+  { id: "content", label: "How to Use AI for Content Creation" },
+  { id: "planning", label: "How to Use AI for Campaign Planning" },
+  { id: "data", label: "How to Use AI to Analyze Marketing Data" },
+  { id: "judgment", label: "What stays with you" },
+];
+---
+
+<Guide
+  title="How to Use AI for Marketing: Research, Content, Planning and Data"
+  description="A practical guide to using AI in marketing work: gathering research, drafting content, planning campaigns and reading performance data, plus what still needs a marketer."
+  keywords="how to use AI for marketing, AI marketing research, AI content creation, AI campaign planning, AI marketing analytics"
+  heading="Use AI for Marketing"
+  lede="Marketing work is mostly gathering context, turning it into words, and checking whether the words worked. AI is genuinely useful at the first and second of those, and useful with supervision at the third."
+  image="/img/use/marketing.svg"
+  sections={sections}
+  reading={["what-is-generative-ai", "ai-search-engines-explained", "how-ai-agents-work"]}
+>
+  <p>
+    Marketing was one of the first functions where AI tools spread quickly, and
+    also one where the results vary most. The difference is rarely the tool. It
+    is whether the person using it gave the model enough context to produce
+    something specific, and whether anyone checked the output against reality
+    before it was published.
+  </p>
+  <p>
+    This guide walks through the four jobs marketers most often hand to AI, in
+    the order they usually happen.
+  </p>
+
+  <h2 id="research">How to Use AI for Research</h2>
+  <p>
+    Research is the strongest use case, because it plays to what language models
+    do well: reading a large amount of text quickly and reorganizing it around
+    your question.
+  </p>
+  <p>
+    A useful pattern is to give the model the raw material rather than asking it
+    to recall facts. Paste in five competitor landing pages and ask what claims
+    they all make, which ones only one of them makes, and what none of them
+    mention. The last question is usually the most valuable, and it is one a
+    model can answer well because it is a comparison task over text you supplied
+    rather than a recall task over its training data.
+  </p>
+  <p>
+    Where this goes wrong is asking for facts the model has to remember. Market
+    sizes, funding rounds, pricing and product features change constantly, and a
+    model will produce a confident, plausible, wrong number rather than saying
+    it does not know. If a figure matters, get it from the source and paste it
+    in. Tools with live search reduce this problem but do not remove it &mdash;
+    they can still summarize a weak source as though it were authoritative.
+  </p>
+  <p>
+    A reasonable research loop looks like this: collect sources yourself, ask
+    the model to summarize and compare them, ask it to list what is still
+    unknown, then go and fill those gaps. You stay responsible for what enters
+    the pile.
+  </p>
+
+  <h2 id="content">How to Use AI for Content Creation</h2>
+  <p>
+    The common mistake is asking for a finished piece. &ldquo;Write a blog post
+    about email marketing&rdquo; produces exactly what you would expect: text
+    that could have been written about any company, by anyone, at any time.
+  </p>
+  <p>
+    Better results come from treating the model as a drafting assistant that
+    needs a brief. Give it the audience, the single point the piece must land,
+    the evidence you have, the things you are not allowed to claim, and two
+    examples of your existing writing. The output is still a draft, but it is a
+    draft of <em>your</em> piece rather than a generic one.
+  </p>
+  <p>
+    Three tasks where the quality is reliably high:
+  </p>
+  <ul>
+    <li>
+      <strong>Rewriting.</strong> Give it your own paragraph and ask for it
+      shorter, plainer, or aimed at a different reader. Much easier than
+      generating from nothing, because the substance is already there.
+    </li>
+    <li>
+      <strong>Variations.</strong> Fifteen subject lines, ten ad headlines, five
+      openings for the same post. You are choosing, not accepting.
+    </li>
+    <li>
+      <strong>Format changes.</strong> Turning a long piece into an email, a
+      script, or a set of social posts. The thinking has been done; this is
+      re-packaging.
+    </li>
+  </ul>
+  <p>
+    Publishing unedited AI output is a bad idea for reasons that have nothing to
+    do with search engines. It reads as though nobody cared, which is the
+    opposite of what marketing is for.
+  </p>
+
+  <h2 id="planning">How to Use AI for Campaign Planning</h2>
+  <p>
+    Planning is where the model is most useful as a challenger rather than a
+    producer. Write your plan first, then ask the model to argue against it.
+  </p>
+  <p>
+    Prompts that produce something worth reading: what has to be true for this
+    plan to work? Which assumption is the weakest? What would a skeptical
+    customer say when they see this? What is the cheapest way to test the risky
+    assumption before we commit the budget?
+  </p>
+  <p>
+    You can also use it to expand the option space early. Ask for ten angles on
+    a launch, including three you would probably reject, and the rejects are
+    often the useful part &mdash; they show you the edges of the territory.
+  </p>
+  <p>
+    What it cannot do is know your constraints. Budget, brand rules, what your
+    sales team can actually follow up on, what your legal team will not sign
+    off, what you tried last year and why it failed. Unless you put those in the
+    prompt, you get a plan for a company that does not exist.
+  </p>
+
+  <h2 id="data">How to Use AI to Analyze Marketing Data</h2>
+  <p>
+    Two very different things get called &ldquo;AI analysis,&rdquo; and the
+    difference matters.
+  </p>
+  <p>
+    The first is asking a model to read numbers directly in a chat window. It
+    will produce an answer, and the arithmetic may be wrong. Language models
+    generate text token by token; they are not calculators, and multi-step
+    arithmetic over a large table is exactly the situation where they slip.
+  </p>
+  <p>
+    The second is a tool that writes and runs code against your data, then
+    reports what the code returned. This is far more reliable, because the
+    computation is done by the computation engine rather than predicted. Most
+    analysis features in current products work this way. If you are unsure which
+    kind you are using, ask the tool to show its working &mdash; if it can show
+    you the query or the code, the number came from somewhere real.
+  </p>
+  <p>
+    Either way, the model's best contribution is interpretation rather than
+    calculation. Give it the numbers you already trust and ask what changed,
+    what might explain it, and what you would need to look at to tell the
+    explanations apart. That is a reasoning task, and it is a good one.
+  </p>
+
+  <h2 id="judgment">What stays with you</h2>
+  <p>
+    Nothing in this guide removes a marketer. It moves the work: less time
+    producing first drafts and summaries, more time deciding what is worth
+    saying, whether a claim is true, and whether the result sounds like your
+    company.
+  </p>
+  <p>
+    Those decisions are the job. The person who understands where the model is
+    reliable and where it is confidently wrong is more valuable than before, not
+    less.
+  </p>
+  <p>
+    If you want the underlying mechanics &mdash; why models hallucinate figures,
+    why retrieval helps, why some models reason better than others &mdash; the
+    explainers below cover them. If you want to apply the same approach outside
+    marketing, start with <a href="/use-ai/work">using AI at work</a>.
+  </p>
+</Guide>

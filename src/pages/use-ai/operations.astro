@@ -1,0 +1,158 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "planning", label: "How to Use AI for Project Planning" },
+  { id: "automation", label: "How to Automate Repetitive Workflows" },
+  { id: "documentation", label: "How to Create Documentation With AI" },
+  { id: "processes", label: "How to Use AI to Improve Processes" },
+  { id: "failure", label: "Designing for the day it gets it wrong" },
+];
+---
+
+<Guide
+  title="How to Use AI for Operations: Planning, Automation and Documentation"
+  description="Using AI in operations: project planning, automating workflows, writing documentation and analyzing processes, plus where automation reliably breaks."
+  keywords="how to use AI for operations, AI workflow automation, AI project planning, AI documentation, process improvement with AI"
+  heading="Use AI for Operations"
+  lede="Operations is where using AI turns into building with it. The step from asking a model a question to wiring it into a workflow that runs without you is the step most people skip, and it is where the durable gains are."
+  image="/img/use/operations.svg"
+  sections={sections}
+  reading={["how-ai-agents-work", "how-reasoning-models-work", "retrieval-augmented-generation"]}
+>
+  <p>
+    Every other guide on this site describes a person sitting at a keyboard,
+    asking for something and reading the answer. That is a real gain and it
+    stops the moment you stop typing.
+  </p>
+  <p>
+    Operations is the function that turns a repeated manual action into a
+    process that runs whether or not anyone remembers it. Applied to AI, that is
+    the difference between a useful habit and a capability the organization
+    owns.
+  </p>
+
+  <h2 id="planning">How to Use AI for Project Planning</h2>
+  <p>
+    Models are strong at decomposition. Describe an outcome, the constraints and
+    the people available, and ask for the work broken into phases with
+    dependencies and the things that could block each one. The first pass is
+    usually generic, which is fine &mdash; it is a checklist to argue with, not
+    a plan to adopt.
+  </p>
+  <p>
+    The second pass is where it earns its place. Feed your plan back and ask
+    which task is most likely to slip, which dependency is implicit rather than
+    stated, what has to be true for the timeline to hold, and what nobody has
+    been assigned. Those are pattern-recognition questions across a large amount
+    of project text, and that is a strength.
+  </p>
+  <p>
+    A pre-mortem is the single most useful prompt in this category: <em>it is
+    three months later and this project failed &mdash; write the explanation.</em>
+    You get a list of risks in narrative form, and narrative risks are far
+    easier for a team to react to than a risk register.
+  </p>
+  <p>
+    What it cannot supply is politics, capacity and history. Who is already
+    overloaded, which team will resist, what happened the last time this was
+    attempted. That context has to come from you or the plan is fiction.
+  </p>
+
+  <h2 id="automation">How to Automate Repetitive Workflows</h2>
+  <p>
+    Not everything repetitive should be automated with AI. Deterministic steps
+    &mdash; move this file, copy this field, send when this happens &mdash;
+    belong in ordinary automation, which is cheaper, faster and predictable.
+  </p>
+  <p>
+    AI earns its place at the steps that need judgment over unstructured text:
+    reading a message and deciding what it is about, extracting fields from a
+    document that has no fixed format, summarizing, drafting, classifying.
+  </p>
+  <p>
+    A well-built workflow usually alternates. A trigger fires. A rule routes it.
+    A model reads the messy input and produces structured output. A rule checks
+    the output is within expected bounds. A person approves anything consequential.
+    A rule files the result. The AI step is one link in a chain that is otherwise
+    deterministic and inspectable.
+  </p>
+  <p>
+    Two design rules save most of the pain. Ask the model for structured output
+    &mdash; specific fields, fixed options &mdash; rather than prose you then
+    have to parse. And validate before you act: if a field is missing or a value
+    is outside the allowed set, route to a person instead of proceeding.
+  </p>
+  <p>
+    Agent frameworks that plan their own steps are the more ambitious version of
+    this, and they fail in characteristic ways.
+    <a href="/articles/how-ai-agents-work">How AI agents work</a> covers the loop
+    and where it breaks.
+  </p>
+
+  <h2 id="documentation">How to Create Documentation With AI</h2>
+  <p>
+    Documentation is unwritten because writing it is boring and the person who
+    knows the process has better things to do. That is precisely a task worth
+    handing over.
+  </p>
+  <p>
+    The best method is transcription-first. Have the person who does the job
+    talk through it for ten minutes while recording. Feed the transcript in and
+    ask for a step-by-step procedure, with the decision points marked and the
+    ambiguities listed as open questions. Then hand the open questions back to
+    the same person. Ten minutes of talking plus five minutes of answering
+    produces a document that would otherwise never have existed.
+  </p>
+  <p>
+    The same trick works on existing artifacts: a Slack thread where a problem
+    was solved becomes a troubleshooting entry, a series of tickets becomes an
+    FAQ, a spreadsheet becomes a description of what it calculates.
+  </p>
+  <p>
+    Keeping documentation current is the harder problem and it is a process
+    problem, not an AI one. What helps is making the update cheap: a monthly
+    prompt that compares the document with the last quarter's tickets and lists
+    what appears to have changed.
+  </p>
+
+  <h2 id="processes">How to Use AI to Improve Processes</h2>
+  <p>
+    Process analysis needs data you probably already have &mdash; timestamps,
+    ticket logs, project histories &mdash; and a way to reason about it. Use
+    computed analysis for the numbers, then the model for interpretation: where
+    does work wait longest, which handovers repeat, which steps get skipped when
+    people are busy.
+  </p>
+  <p>
+    The interpretation step is the valuable one. Given a bottleneck, ask for
+    several possible causes and, for each, what evidence would confirm or rule
+    it out. That converts a dashboard into an investigation.
+  </p>
+  <p>
+    Keep the arithmetic honest: a language model reading raw numbers in a chat
+    window is guessing.
+    <a href="/use-ai/finance#spreadsheets">The finance guide</a> explains how to
+    tell a computed answer from a predicted one.
+  </p>
+
+  <h2 id="failure">Designing for the day it gets it wrong</h2>
+  <p>
+    Any workflow with a model in it will produce a wrong output eventually. The
+    question is what happens next.
+  </p>
+  <p>
+    Log the input and output of every AI step, so a bad result can be traced
+    rather than argued about. Put approval gates where the cost of being wrong
+    is high, and nowhere else &mdash; gates everywhere just means nobody reads
+    them. Make sure the workflow can be run manually, because a process only one
+    system can execute is a fragile process. And review the logs periodically:
+    the errors cluster, and the clusters tell you which step needs a better
+    prompt, better retrieval, or a human.
+  </p>
+  <p>
+    Built this way, AI in operations is not a leap of faith. It is one more
+    component with known failure modes, which is how operations treats
+    everything else.
+  </p>
+</Guide>

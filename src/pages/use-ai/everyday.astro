@@ -1,0 +1,154 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "planning", label: "Plan With AI" },
+  { id: "travel", label: "Use AI for Travel" },
+  { id: "projects", label: "Organize Projects With AI" },
+  { id: "decisions", label: "Make Better Decisions With AI" },
+  { id: "care", label: "Where to be careful" },
+];
+---
+
+<Guide
+  title="How to Use AI in Everyday Life: Planning, Travel and Decisions"
+  description="Practical everyday uses for AI: planning, travel, personal projects and thinking through decisions, plus the personal subjects where it should not be your source."
+  keywords="how to use AI in everyday life, AI planning, AI travel planning, AI for personal projects, AI decision making"
+  eyebrow="Everyday AI"
+  heading="Organize Your Life With AI"
+  lede="Away from work, the useful applications are less about producing things and more about getting thoughts out of your head, structured, and back in a form you can act on."
+  image="/img/use/everyday.svg"
+  sections={sections}
+  reading={["what-is-artificial-intelligence", "ai-search-engines-explained", "what-is-agi"]}
+>
+  <p>
+    Personal use is where most people first try AI and where the results are
+    most uneven, because the tasks are vague. &ldquo;Help me get organized&rdquo;
+    is not a prompt. What follows are the shapes that reliably work.
+  </p>
+
+  <h2 id="planning">Plan With AI</h2>
+  <p>
+    The core move is turning a vague intention into a concrete sequence. Say
+    what you want, by when, and what constraints you have &mdash; hours
+    available, money, other commitments &mdash; and ask for the steps in order,
+    with the first one small enough to do today.
+  </p>
+  <p>
+    That last instruction matters more than it sounds. Most plans fail at step
+    one because step one was too large. Asking explicitly for a first action
+    that takes fifteen minutes is a small trick with a large effect.
+  </p>
+  <p>
+    It is also useful for the thing plans usually lack: what could go wrong,
+    what to do if it does, and what to drop first if you run out of time. Having
+    decided that in advance is most of what makes a plan survive contact with a
+    normal week.
+  </p>
+  <p>
+    For anything recurring &mdash; a weekly shop, a meal plan, a training block
+    &mdash; give it your actual constraints and preferences and ask for the
+    schedule. Then edit it, because you know things about your own life that you
+    did not think to mention.
+  </p>
+
+  <h2 id="travel">Use AI for Travel</h2>
+  <p>
+    Travel planning splits neatly into a part AI is good at and a part where it
+    will confidently mislead you.
+  </p>
+  <p>
+    <strong>Good:</strong> shaping an itinerary. Given where you are going, how
+    long for, what you enjoy, and how fast you like to move, a model will
+    produce a sensible day-by-day structure &mdash; grouping things
+    geographically, leaving realistic gaps, suggesting the order that avoids
+    backtracking. It is also good at the questions you did not think to ask:
+    what is closed on Mondays, what needs booking ahead, what a first-time
+    visitor usually regrets.
+  </p>
+  <p>
+    <strong>Not good:</strong> anything current. Opening hours, prices, whether
+    a restaurant still exists, visa requirements, transport schedules, what
+    events are on. These change constantly and the model will produce a specific,
+    plausible, out-of-date answer. Treat every fact as a lead to verify, not an
+    answer.
+  </p>
+  <p>
+    A practical division: let it produce the plan, then check every bookable or
+    time-sensitive item against the actual source before you rely on it.
+  </p>
+
+  <h2 id="projects">Organize Projects With AI</h2>
+  <p>
+    Personal projects &mdash; a renovation, a move, a wedding, a side business
+    &mdash; fail in a specific way: the number of small dependent tasks exceeds
+    what one person can hold in their head, and things get missed rather than
+    done badly.
+  </p>
+  <p>
+    A model is good at externalizing that. Describe the project in whatever
+    disorganized way it exists in your head and ask for a complete task list
+    grouped by phase, with dependencies marked and a note of what has to happen
+    before anything else can start. Then ask what people usually forget when
+    doing this, which is the question that earns its place &mdash; it is a
+    pattern across a great deal of text, and that is what these systems are good
+    at.
+  </p>
+  <p>
+    As the project runs, use it as the thing you dump updates into: paste your
+    scrappy notes and ask what has changed, what is now blocked, and what needs
+    a decision this week.
+  </p>
+
+  <h2 id="decisions">Make Better Decisions With AI</h2>
+  <p>
+    Not for the decision. For the thinking around it.
+  </p>
+  <p>
+    What helps: laying out the options properly, including ones you had not
+    considered. Naming the criteria you are actually deciding on, which is often
+    where the real disagreement is hiding. Arguing the case for the option you
+    like least. Asking what you would need to know to be confident, and whether
+    it is findable.
+  </p>
+  <p>
+    A model has no stake in your outcome, which makes it a useful devil's
+    advocate and a poor advisor. It does not know your risk tolerance, your
+    circumstances, or what you would regret. Asking &ldquo;what should I
+    do?&rdquo; produces a confident answer built from very little.
+  </p>
+  <p>
+    The most valuable prompt in this category is the reverse: <em>ask me the
+    questions I should be answering before I decide this.</em> That produces
+    something you can genuinely work with.
+  </p>
+
+  <h2 id="care">Where to be careful</h2>
+  <p>
+    Three areas deserve a different standard.
+  </p>
+  <p>
+    <strong>Health, legal and money.</strong> A model can help you understand
+    terminology, prepare questions for a professional, or make sense of a
+    document you have been given. It should not be the source of a diagnosis, a
+    legal position or a financial decision. Use it to walk in better informed,
+    not to skip the appointment.
+  </p>
+  <p>
+    <strong>Anything you would not put in an email.</strong> What you type is
+    processed by a company, and depending on the product and settings may be
+    retained or used to improve the service. Check the settings once; assume the
+    default is not maximum privacy.
+  </p>
+  <p>
+    <strong>Emotional weight.</strong> Some people find it genuinely useful to
+    think out loud with a model, and that is fine. It is worth noticing if it
+    starts replacing conversations with people rather than supplementing them,
+    because a system optimized to be agreeable is not the same as a friend.
+  </p>
+  <p>
+    Used with those boundaries, the everyday applications are the least
+    dramatic and among the most reliably useful. Start with one recurring
+    annoyance rather than a system for your whole life.
+  </p>
+</Guide>

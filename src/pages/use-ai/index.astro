@@ -1,0 +1,276 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Arrow from "../../components/Arrow.astro";
+import { departments, practical } from "../../data/workflow.js";
+
+const byRole = departments.map((d) => ({
+  title: d.hubTitle,
+  blurb: d.hubBlurb,
+  href: d.hub,
+  image: `/img/use/${d.id}.svg`,
+}));
+
+const byGoal = practical.map((p) => ({
+  title: p.title,
+  blurb: p.desc,
+  href: p.href,
+  image: `/img/use/${p.id}.svg`,
+}));
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const jsonld = {
+  "@type": "CollectionPage",
+  name: "How to Use AI",
+  url: new URL("/use-ai", site).href,
+  description:
+    "Practical guides for applying AI to real work, organized by role and by goal.",
+};
+---
+
+<Layout
+  title="How to Use AI: Practical Guides by Role and by Goal"
+  description="Practical, plain-language guides to using AI for real work — marketing, HR, finance, support and operations, plus everyday use at work, learning, creating and personal life."
+  keywords="how to use AI, practical AI guides, AI for work, AI use cases, applying AI"
+  activeNav="Guides"
+  jsonld={jsonld}
+>
+  <section class="shell page-head">
+    <p class="eyebrow">Guides</p>
+    <h1>Practical guides to actually using AI</h1>
+    <p class="lede">
+      Understanding how AI works is one thing. Knowing which of your tasks it
+      should touch, how to set them up, and where it will confidently get things
+      wrong is another. These guides cover the second part.
+    </p>
+  </section>
+
+  <section class="shell block">
+    <div class="sec-head">
+      <div>
+        <h2>By the work you do</h2>
+        <p>
+          Five functions, each with the four jobs most often handed to AI and
+          the limits that come with them.
+        </p>
+      </div>
+    </div>
+
+    <ul class="grid">
+      {
+        byRole.map((c) => (
+          <li>
+            <a href={c.href}>
+              <span class="thumb">
+                <img src={c.image} alt="" width="1200" height="675" loading="lazy" />
+              </span>
+              <span class="t">{c.title}</span>
+              <span class="b">{c.blurb}</span>
+              <span class="go">
+                Read the guide
+                <Arrow />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell block">
+    <div class="sec-head">
+      <div>
+        <h2>By what you want to get done</h2>
+        <p>
+          Start with the task rather than the tool. These four cover most of
+          what people actually want AI for.
+        </p>
+      </div>
+    </div>
+
+    <ul class="grid">
+      {
+        byGoal.map((c) => (
+          <li>
+            <a href={c.href}>
+              <span class="thumb">
+                <img src={c.image} alt="" width="1200" height="675" loading="lazy" />
+              </span>
+              <span class="t">{c.title}</span>
+              <span class="b">{c.blurb}</span>
+              <span class="go">
+                Read the guide
+                <Arrow />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell foot-note">
+    <div class="panel">
+      <div>
+        <h2>Start with the fundamentals</h2>
+        <p>
+          Every guide here assumes you know roughly what a model is doing. If
+          that is shaky, the beginner path takes about half an hour and makes
+          everything else easier to judge.
+        </p>
+      </div>
+      <a class="btn" href="/ai-basics">
+        Explore AI Basics
+        <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .block {
+    padding-top: var(--section);
+  }
+
+  .grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .grid a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.15rem 1.15rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .grid a:hover {
+    border-color: #cddcec;
+    box-shadow: 0 18px 38px -30px rgba(7, 27, 56, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .thumb {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--navy);
+    aspect-ratio: 16 / 9;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .t {
+    display: block;
+    margin-top: 1.15rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .grid a:hover .t {
+    color: var(--blue);
+  }
+
+  .b {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 1.35rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .foot-note {
+    padding-top: var(--section);
+  }
+
+  .panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  .panel h2 {
+    font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  }
+
+  .panel p {
+    margin: 0.8rem 0 0;
+    max-width: 58ch;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 56px;
+    padding: 0 1.7rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--blue-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grid a {
+      transition: none;
+    }
+
+    .grid a:hover {
+      transform: none;
+    }
+  }
+</style>

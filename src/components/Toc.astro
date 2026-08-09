@@ -1,0 +1,68 @@
+---
+// Contents built from the article's own H2s. Nothing to maintain by hand.
+const { headings = [], label = "In this article" } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 && h.slug);
+---
+
+{
+  items.length > 2 && (
+    <nav class="toc" aria-label={label}>
+      <span class="toc-label">{label}</span>
+      <ol>
+        {items.map((h) => (
+          <li>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .toc {
+    border-top: 2px solid var(--navy);
+    padding-top: 1.1rem;
+  }
+
+  .toc-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    counter-reset: toc;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toc a {
+    display: block;
+    padding: 0.6rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: #46596f;
+    text-decoration: none;
+  }
+
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    margin-right: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+
+  .toc a:hover {
+    color: var(--blue);
+  }
+</style>

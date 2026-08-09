@@ -1,0 +1,162 @@
+---
+import NetworkBackground from "../NetworkBackground.astro";
+import FeaturedCard from "../FeaturedCard.astro";
+import Arrow from "../Arrow.astro";
+
+const { featured } = Astro.props;
+---
+
+<section class="hero">
+  <NetworkBackground />
+
+  <div class="shell hero-grid">
+    <div class="hero-text">
+      <p class="kicker">Clear insights. Smarter future.</p>
+
+      <h1>
+        <span class="h1-line">Understand</span>
+        <span class="h1-line">Artificial Intelligence</span>
+      </h1>
+
+      <p class="lede">
+        Clear explanations, practical insights, and useful perspectives on
+        artificial intelligence and the ideas shaping our future.
+      </p>
+
+      <a class="cta" href="#ai-funnel">
+        Explore AI
+        <Arrow width={22} />
+      </a>
+    </div>
+
+    <div class="hero-card">
+      <FeaturedCard
+        label="Featured"
+        title={featured.title}
+        summary="A clear introduction to artificial intelligence, how machines learn and generate information, and why AI is changing the way we work and live."
+        href={featured.url}
+        image={featured.image}
+        imageAlt=""
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 660px;
+    display: flex;
+    align-items: center;
+    padding: 48px 0 64px;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 38fr);
+    gap: 4%;
+    align-items: center;
+  }
+
+  .hero-text {
+    max-width: 660px;
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  h1 {
+    margin: 26px 0 0;
+    font-size: clamp(2.375rem, 4.6vw, 4.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.024em;
+    font-weight: 500;
+  }
+
+  .h1-line {
+    display: block;
+  }
+
+  .lede {
+    margin: 26px 0 0;
+    max-width: 600px;
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--slate);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 38px;
+    height: 60px;
+    padding: 0 1.9rem;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+
+  .cta:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+  }
+
+  .cta :global(svg) {
+    transition: transform 0.2s ease;
+  }
+
+  .cta:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 959px) {
+    .hero {
+      min-height: 0;
+      padding: 24px 0 8px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .h1-line {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cta {
+      margin-top: 30px;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta,
+    .cta :global(svg) {
+      transition: none;
+    }
+
+    .cta:hover,
+    .cta:hover :global(svg) {
+      transform: none;
+    }
+  }
+</style>

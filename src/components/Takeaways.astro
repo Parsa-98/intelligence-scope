@@ -1,0 +1,63 @@
+---
+// "The short version" box. Driven by a `takeaways:` list in frontmatter, so a
+// writer adds three or four lines and the box appears above the article.
+const { items = [], heading = "The short version" } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <aside class="takeaways" aria-labelledby="tk-heading">
+      <h2 id="tk-heading">{heading}</h2>
+      <ul>
+        {items.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
+
+<style>
+  .takeaways {
+    margin: 0 0 2.5rem;
+    padding: 1.6rem 1.75rem 1.75rem;
+    border: 1px solid #dcebfb;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fbfdff 0%, #f3f9ff 100%);
+  }
+
+  .takeaways h2 {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .takeaways ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .takeaways li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin: 0.7rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #22364f;
+  }
+
+  .takeaways li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+</style>

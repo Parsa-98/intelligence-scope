@@ -1,40 +1,56 @@
-INTELLIGENCE SCOPE - how to install these files
-================================================
+HOW TO INSTALL THIS ZIP
+=======================
 
-1. In VS Code, open the terminal (Terminal > New Terminal).
-   Make sure `pwd` ends in my-site.
+This zip contains the whole site. Extracting it also repairs the my-site folder,
+which is currently missing its src, public and node_modules folders.
 
-2. Delete your old src folder:
-
-      Remove-Item -Recurse -Force src
-
-3. Extract this zip into your my-site folder.
-   You should end up with:
-
-      my-site/src/...
-      my-site/public/favicon.svg
-
-4. Your site should already be reloading. If not:
-
-      npm run dev
-
-   Then open http://localhost:4321
+Run these commands ONE AT A TIME in PowerShell (VS Code terminal is fine).
+Press Enter after each one and wait for it to finish before the next.
 
 
-WHAT'S INSIDE
--------------
-src/layouts/Layout.astro     Dark navy header + footer, shared by every page
-src/layouts/Article.astro    The wrapper for article pages
-src/components/Logo.astro    The node-network logo, drawn in code (SVG)
-src/pages/index.astro        Homepage
-src/pages/about.astro        About page
-src/pages/articles/index.astro   List of all articles
-src/pages/articles/*.md      Three sample articles - replace these with yours
-public/favicon.svg           The little icon in the browser tab
+STEP 1 — stop any dev server that is still running
+--------------------------------------------------
+Stop-Process -Name node -Force -ErrorAction SilentlyContinue
 
 
-TO ADD AN ARTICLE
------------------
-Copy any .md file in src/pages/articles/, rename it (lowercase, hyphens,
-no spaces), and change the block at the top between the --- lines.
-It appears on the homepage and the articles page automatically.
+STEP 2 — find the zip and extract it into the project
+------------------------------------------------------
+Copy this whole line as one line:
+
+$p="$HOME\Documents\my-site"; $z=Get-ChildItem $HOME -Recurse -Depth 3 -Filter "intelligence-scope-home*.zip" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1; if($z){"ZIP FOUND: "+$z.FullName; Expand-Archive -LiteralPath $z.FullName -DestinationPath $p -Force; "EXTRACTED"} else {"ZIP NOT FOUND"}; Get-ChildItem -Name $p
+
+When it finishes you should see "public" and "src" near the top of the list it
+prints. If it says ZIP NOT FOUND, download the zip again first.
+
+
+STEP 3 — install the dependencies (takes a minute or two)
+----------------------------------------------------------
+cd $HOME\Documents\my-site ; npm install
+
+
+STEP 4 — start the site
+------------------------
+npm run dev
+
+Then open http://localhost:4321 in your browser.
+
+
+IF YOU STILL SEE A 404
+----------------------
+That means Astro cannot find src\pages\index.astro. Check with:
+
+Get-ChildItem -Name $HOME\Documents\my-site\src\pages
+
+You should see index.astro, latest.astro, ai-basics.astro, deep-dives.astro and
+about a dozen more, plus the "articles" and "use-ai" folders.
+
+
+PUTTING IT LIVE
+---------------
+Once you are happy with it locally:
+
+git add .
+git commit -m "Rebuild homepage with interactive AI section and Use AI guides"
+git push
+
+Netlify picks the push up automatically and rebuilds the live site.

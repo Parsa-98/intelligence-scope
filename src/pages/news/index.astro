@@ -1,0 +1,395 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Arrow from "../../components/Arrow.astro";
+import { news, newsByMonth, formatDate, sinceDate } from "../../lib/posts.js";
+
+const months = newsByMonth(news);
+const lead = news[0];
+const rest = news.slice(1);
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const jsonld = {
+  "@type": "CollectionPage",
+  name: "AI News",
+  url: new URL("/news", site).href,
+  description:
+    "Developments in artificial intelligence, explained rather than announced.",
+};
+---
+
+<Layout
+  title="AI News: What Changed and What It Means | Intelligence Scope"
+  description="Developments in artificial intelligence, explained rather than announced. What actually changed, what it means in practice, and what to ignore."
+  keywords="AI news, artificial intelligence news, AI developments explained, what AI news means"
+  activeNav="AI News"
+  jsonld={jsonld}
+>
+  <section class="shell page-head">
+    <p class="eyebrow">AI News</p>
+    <h1>What changed, and what it means</h1>
+    <p class="lede">
+      This is not a feed of announcements. Something happens in AI most weeks;
+      only some of it changes anything. Here we take the developments that do
+      and explain what they actually mean for the people using this technology.
+    </p>
+  </section>
+
+  {
+    news.length === 0 ? (
+      <section class="shell empty-wrap">
+        <div class="empty">
+          <span class="e-eyebrow">Coming soon</span>
+          <h2>The first pieces are being written</h2>
+          <p>
+            Every item published here will follow the same shape: what happened,
+            what it changes in practice, what it does not change, and a link to
+            the primary source so you can check it yourself. No breathless
+            headlines and no predictions about the next five years.
+          </p>
+          <p class="e-meanwhile">
+            In the meantime, the parts of the site that explain how these
+            systems work are already here.
+          </p>
+          <div class="e-links">
+            <a class="btn" href="/ai-basics">
+              Start with AI Basics
+              <Arrow />
+            </a>
+            <a class="plain" href="/deep-dives">Or go straight to the deep dives</a>
+          </div>
+        </div>
+      </section>
+    ) : (
+      <>
+        <section class="shell lead-wrap">
+          <a class="lead" href={lead.url}>
+            <p class="l-meta">
+              <span class="topic">{lead.topic ?? "AI News"}</span>
+              <time datetime={lead.date}>{formatDate(lead.date)}</time>
+              <span class="ago">{sinceDate(lead.date)}</span>
+            </p>
+            <h2>{lead.title}</h2>
+            <p class="l-sum">{lead.description}</p>
+            <span class="l-go">
+              Read it
+              <Arrow />
+            </span>
+          </a>
+        </section>
+
+        <section class="shell feed">
+          {newsByMonth(rest).map((group) => (
+            <div class="month">
+              <h2 class="m-label">{group.label}</h2>
+              <ul class="items">
+                {group.items.map((n) => (
+                  <li>
+                    <a href={n.url}>
+                      <time datetime={n.date}>{formatDate(n.date)}</time>
+                      <span class="i-body">
+                        <span class="i-topic">{n.topic ?? "AI News"}</span>
+                        <span class="i-title">{n.title}</span>
+                        <span class="i-sum">{n.description}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      </>
+    )
+  }
+
+  <section class="shell note-wrap">
+    <div class="note">
+      <h2>How we cover news</h2>
+      <p>
+        We publish the explanation, not the announcement. That means a piece
+        usually appears a few days after the thing itself, once it is clear
+        whether it matters. Every item links to the primary source rather than
+        to somebody else's summary of it, and anything that depends on a moment
+        in time carries its date.
+      </p>
+      <a class="n-link" href="/editorial-policy">
+        Read the editorial policy
+        <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- empty state ---------- */
+
+  .empty-wrap {
+    padding-top: 3.5rem;
+  }
+
+  .empty {
+    max-width: 720px;
+    padding: 2.5rem 2.25rem 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  .e-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .empty h2 {
+    margin: 0.8rem 0 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  .empty p {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--slate);
+  }
+
+  .e-meanwhile {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    margin-top: 1.5rem !important;
+  }
+
+  .e-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 52px;
+    padding: 0 1.6rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--blue-dark);
+  }
+
+  .plain {
+    font-size: 0.9375rem;
+    color: var(--slate);
+    text-decoration: none;
+  }
+
+  .plain:hover {
+    color: var(--blue);
+  }
+
+  /* ---------- lead item ---------- */
+
+  .lead-wrap {
+    padding-top: 3rem;
+  }
+
+  .lead {
+    display: block;
+    max-width: 900px;
+    padding: 2rem 2.25rem 2.25rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .lead:hover {
+    border-color: #cddcec;
+    box-shadow: 0 20px 44px -34px rgba(7, 27, 56, 0.5);
+  }
+
+  .l-meta,
+  .i-topic {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .topic {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: #eaf3ff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .ago {
+    color: #9aa8b8;
+  }
+
+  .lead h2 {
+    margin: 1rem 0 0;
+    font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+    line-height: 1.18;
+  }
+
+  .lead:hover h2 {
+    color: var(--blue);
+  }
+
+  .l-sum {
+    margin: 0.9rem 0 0;
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .l-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.35rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  /* ---------- the feed ---------- */
+
+  .feed {
+    padding-top: 3.5rem;
+  }
+
+  .month + .month {
+    margin-top: 3rem;
+  }
+
+  .m-label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+    padding-bottom: 0.85rem;
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .items a {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @media (min-width: 800px) {
+    .items a {
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: baseline;
+    }
+  }
+
+  .items time {
+    font-size: 0.8125rem;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .i-topic {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .i-title {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.3125rem;
+    line-height: 1.28;
+  }
+
+  .items a:hover .i-title {
+    color: var(--blue);
+  }
+
+  .i-sum {
+    display: block;
+    margin-top: 0.4rem;
+    max-width: 70ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  /* ---------- how we cover news ---------- */
+
+  .note-wrap {
+    padding-top: var(--section);
+  }
+
+  .note {
+    max-width: 46rem;
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--navy);
+  }
+
+  .note h2 {
+    font-size: 1.375rem;
+  }
+
+  .note p {
+    margin: 0.9rem 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--slate);
+  }
+
+  .n-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lead {
+      transition: none;
+    }
+  }
+</style>

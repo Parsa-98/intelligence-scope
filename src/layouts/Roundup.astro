@@ -1,0 +1,681 @@
+---
+import Layout from "./Layout.astro";
+import Takeaways from "../components/Takeaways.astro";
+import Faq from "../components/Faq.astro";
+import { picks, formatDate } from "../lib/posts.js";
+
+const { frontmatter: f } = Astro.props;
+const faq = f.faq ?? [];
+const here = Astro.url.pathname.replace(/\/$/, "");
+const more = picks.filter((p) => p.url?.replace(/\/$/, "") !== here).slice(0, 3);
+
+const entries = f.entries ?? [];
+const criteria = f.criteria ?? [];
+const excluded = f.excluded ?? [];
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+
+const list = {
+  "@type": "ItemList",
+  name: f.title,
+  description: f.description,
+  numberOfItems: entries.length,
+  itemListElement: entries.map((e, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: e.name,
+    description: e.what,
+  })),
+};
+
+const jsonld = faq.length
+  ? [list, {
+      "@type": "FAQPage",
+      mainEntity: faq.map((q) => ({
+        "@type": "Question", name: q.q,
+        acceptedAnswer: { "@type": "Answer", text: q.a },
+      })),
+    }]
+  : list;
+---
+
+<Layout
+  title={`${f.title} | Intelligence Scope`}
+  description={f.description}
+  keywords={`${f.keyword ?? ""}${f.keywords ? ", " + f.keywords : ""}`}
+  image={f.image}
+  type="article"
+  jsonld={jsonld}
+  activeNav="Best AI"
+>
+  <div class="shell head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/best">Best AI</a>
+    </nav>
+
+    <p class="eyebrow">Roundup</p>
+    <h1>{f.title}</h1>
+    <p class="standfirst">{f.description}</p>
+
+    <p class="stamp">
+      <span class="checked">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 3.6a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8ZM8.5 12l2.5 2.5 4.6-5"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        Facts checked {formatDate(f.checked ?? f.date)}
+      </span>
+      {f.readingTime && <span>{f.readingTime}</span>}
+      <span class="no-aff">No affiliate links</span>
+    </p>
+  </div>
+
+  {
+    (f.takeaways ?? []).length > 0 && (
+      <section class="shell tk-wrap">
+        <Takeaways items={f.takeaways} />
+      </section>
+    )
+  }
+
+  <!-- ---------------- how we picked ---------------- -->
+  <section class="shell method-wrap" aria-labelledby="method-heading">
+    <div class="method">
+      <h2 id="method-heading">{f.methodHeading ?? "How we picked"}</h2>
+      {f.method && <p class="m-lead">{f.method}</p>}
+
+      {
+        criteria.length > 0 && (
+          <>
+            <h3>What we judged them on</h3>
+            <ul class="crit">
+              {criteria.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      <p class="m-note">
+        {
+          f.handsOn
+            ? "We used every tool on this list ourselves before writing about it."
+            : "This list is built from documentation and published pricing rather than hands-on testing. Where that limits what we can say, the entry says so."
+        }
+        {" "}Nothing here earns us a commission, and no place on this list is for sale.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------------- at a glance ---------------- -->
+  {
+    entries.length > 0 && (
+      <section class="shell table-wrap" aria-labelledby="glance-heading">
+        <h2 id="glance-heading" class="sec-title">At a glance</h2>
+        <div class="scroller">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Best for</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entries.map((e) => (
+                <tr>
+                  <th scope="row">{e.name}</th>
+                  <td>{e.bestFor}</td>
+                  <td>{e.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ---------------- the list ---------------- -->
+  {
+    entries.length > 0 && (
+      <section class="shell list-wrap" aria-labelledby="list-heading">
+        <h2 id="list-heading" class="sec-title">The list</h2>
+        <ol class="entries">
+          {entries.map((e, i) => (
+            <li>
+              <div class="e-head">
+                <span class="e-num">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{e.name}</h3>
+                  {e.bestFor && <p class="e-best">Best for {e.bestFor}</p>}
+                </div>
+                {e.price && <span class="e-price">{e.price}</span>}
+              </div>
+
+              {e.what && <p class="e-what">{e.what}</p>}
+
+              <dl class="e-facts">
+                {e.good && (
+                  <div class="good">
+                    <dt>What it is good at</dt>
+                    <dd>{e.good}</dd>
+                  </div>
+                )}
+                {e.bad && (
+                  <div class="bad">
+                    <dt>What it is bad at</dt>
+                    <dd>{e.bad}</dd>
+                  </div>
+                )}
+                {e.skip && (
+                  <div class="e-skip">
+                    <dt>Who should skip it</dt>
+                    <dd>{e.skip}</dd>
+                  </div>
+                )}
+              </dl>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  <!-- ---------------- what we left out ---------------- -->
+  {
+    excluded.length > 0 && (
+      <section class="shell out-wrap" aria-labelledby="out-heading">
+        <h2 id="out-heading" class="sec-title">
+          {f.excludedHeading ?? "What didn't make the list, and why"}
+        </h2>
+        <ul class="excluded">
+          {excluded.map((x) => (
+            <li>
+              <span class="x-name">{x.name}</span>
+              <span class="x-why">{x.why}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- ---------------- author's own words ---------------- -->
+  <section class="shell body">
+    <div class="prose">
+      <slot />
+    </div>
+    <Faq items={faq} />
+  </section>
+
+  <!-- ---------------- what would change this ---------------- -->
+  {
+    f.revisit && (
+      <section class="shell revisit-wrap">
+        <div class="revisit">
+          <h2>{f.revisitHeading ?? "What would change this list"}</h2>
+          <p>{f.revisit}</p>
+          <p class="r-date">Last checked {formatDate(f.checked ?? f.date)}.</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    more.length > 0 && (
+      <section class="shell more">
+        <div class="sec-head">
+          <div>
+            <h2>More from Best AI</h2>
+          </div>
+          <a class="sec-link" href="/best">
+            All comparisons
+            <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+              <path d="M0 6h20M15 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <ul class="more-list">
+          {more.map((p) => (
+            <li>
+              <a href={p.url}>
+                <span class="m-kind">{p.entries ? "Roundup" : "Head to head"}</span>
+                <span class="m-title">{p.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Layout>
+
+<style>
+  .head {
+    max-width: 820px;
+    padding-top: 2.25rem;
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 0.55rem;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .crumbs a {
+    color: var(--slate);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--blue);
+  }
+
+  .head .eyebrow {
+    margin-top: 2.25rem;
+  }
+
+  h1 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.12;
+  }
+
+  .standfirst {
+    margin: 1.2rem 0 0;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .stamp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 1.6rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .checked {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: #e8f5ef;
+    color: #1c7a52;
+    font-weight: 600;
+  }
+
+  .checked svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .no-aff {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: #eef3f9;
+    font-weight: 600;
+    color: #52657c;
+  }
+
+  .sec-title {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  /* ---------- method ---------- */
+
+  .method-wrap {
+    padding-top: 3rem;
+  }
+
+  .method {
+    max-width: 820px;
+    padding: 1.9rem 2rem 2.1rem;
+    border: 1px solid #dcebfb;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fbfdff 0%, #f3f9ff 100%);
+  }
+
+  .method h2 {
+    font-size: 1.375rem;
+  }
+
+  .m-lead {
+    margin: 0.85rem 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #3c4f66;
+  }
+
+  .method h3 {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .crit {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .crit li {
+    margin: 0.4rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #3c4f66;
+  }
+
+  .crit li::marker {
+    color: var(--blue);
+  }
+
+  .m-note {
+    margin: 1.4rem 0 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid #dcebfb;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  /* ---------- table ---------- */
+
+  .table-wrap,
+  .list-wrap,
+  .out-wrap {
+    padding-top: 3.5rem;
+  }
+
+  .scroller {
+    max-width: 900px;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    min-width: 520px;
+  }
+
+  .cmp th,
+  .cmp td {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .cmp thead th {
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .cmp tbody th {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .cmp td {
+    color: #46596f;
+  }
+
+  /* ---------- entries ---------- */
+
+  .entries {
+    list-style: none;
+    max-width: 900px;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .entries > li {
+    padding: 1.6rem 1.75rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .e-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .e-num {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    padding-top: 0.4rem;
+  }
+
+  .e-head h3 {
+    font-size: 1.375rem;
+  }
+
+  .e-best {
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .e-price {
+    margin-left: auto;
+    flex: none;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: #f2f5f9;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #52657c;
+    white-space: nowrap;
+  }
+
+  .e-what {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #3c4f66;
+  }
+
+  .e-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin: 1.25rem 0 0;
+  }
+
+  @media (min-width: 820px) {
+    .e-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .e-facts > div {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--line);
+  }
+
+  .e-facts .good {
+    border-left-color: #35a877;
+  }
+
+  .e-facts .bad {
+    border-left-color: #d98b6a;
+  }
+
+  .e-facts .e-skip {
+    border-left-color: #9aa8b8;
+  }
+
+  .e-facts dt {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .e-facts dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #3c4f66;
+  }
+
+  /* ---------- excluded ---------- */
+
+  .excluded {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    max-width: 46rem;
+  }
+
+  .excluded li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 700px) {
+    .excluded li {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .x-name {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .x-why {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  /* ---------- body + revisit ---------- */
+
+  .body {
+    padding-top: 3rem;
+  }
+
+  .tk-wrap {
+    padding-top: 2.5rem;
+  }
+
+  .tk-wrap :global(.takeaways) {
+    max-width: 820px;
+    margin-bottom: 0;
+  }
+
+  .prose {
+    max-width: 44rem;
+  }
+
+  .revisit-wrap {
+    padding-top: 3rem;
+  }
+
+  .revisit {
+    max-width: 46rem;
+    padding: 1.6rem 1.75rem 1.75rem;
+    border-left: 3px solid var(--blue);
+    background: #f7fafd;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .revisit h2 {
+    font-size: 1.25rem;
+  }
+
+  .revisit p {
+    margin: 0.7rem 0 0;
+    font-size: 0.9688rem;
+    line-height: 1.65;
+    color: #3c4f66;
+  }
+
+  .r-date {
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .more {
+    padding-top: var(--section);
+  }
+
+  .more-list {
+    list-style: none;
+    max-width: 900px;
+    margin: 2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .more-list a {
+    display: block;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .m-kind {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .m-title {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .more-list a:hover .m-title {
+    color: var(--blue);
+  }
+</style>

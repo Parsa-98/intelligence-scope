@@ -1,0 +1,224 @@
+---
+import Arrow from "../Arrow.astro";
+
+const { heading, blurb, items, ctaLabel, ctaHref, variant = "light" } =
+  Astro.props;
+---
+
+<section class="preview" aria-labelledby={`prev-${variant}`}>
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <h2 id={`prev-${variant}`}>{heading}</h2>
+        <p>{blurb}</p>
+      </div>
+      <a class="sec-link" href={ctaHref}>
+        {ctaLabel}
+        <Arrow />
+      </a>
+    </div>
+
+    <ul class:list={["rows", variant === "dive" ? "rows-dive" : "rows-light"]}>
+      {
+        items.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class:list={["thumb", { "thumb-dark": variant === "dive" }]}>
+                <img src={item.image} alt="" width="1200" height="675" loading="lazy" />
+              </span>
+              <span class="row-body">
+                <span class="row-title">{item.title}</span>
+                <span class="row-sum">{item.summary}</span>
+              </span>
+              <Arrow />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .preview {
+    padding-top: var(--section);
+  }
+
+  .rows {
+    list-style: none;
+    margin: 2.75rem 0 0;
+    padding: 0;
+  }
+
+  .rows a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.75rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .thumb {
+    display: block;
+    flex: none;
+    width: 132px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e9f1fc;
+    aspect-ratio: 214 / 176;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .rows a:hover .thumb img {
+    transform: scale(1.03);
+  }
+
+  .row-title {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.75vw, 1.6rem);
+    line-height: 1.22;
+    letter-spacing: -0.014em;
+    color: var(--navy);
+    transition: color 0.16s ease;
+  }
+
+  .rows a:hover .row-title {
+    color: var(--blue);
+  }
+
+  .row-sum {
+    display: block;
+    margin-top: 0.6rem;
+    max-width: 62ch;
+    color: var(--slate);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .rows :global(svg) {
+    color: var(--blue);
+    flex: none;
+    transition: transform 0.2s ease;
+  }
+
+  .rows a:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .rows-light {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .rows-light li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .rows-light a {
+    padding: 1.5rem 1.9rem;
+    transition: background 0.18s ease;
+  }
+
+  .rows-light a:hover {
+    background: #fafcff;
+  }
+
+  .rows-dive {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .rows-dive a {
+    padding: 1.15rem 1.9rem 1.15rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .rows-dive a:hover {
+    border-color: #cddcec;
+    box-shadow: 0 14px 30px -24px rgba(7, 27, 56, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .thumb-dark {
+    width: 232px;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    border-radius: 12px;
+  }
+
+  @media (max-width: 899px) {
+    .thumb {
+      width: 104px;
+    }
+
+    .thumb-dark {
+      width: 150px;
+    }
+
+    .rows a {
+      gap: 1.15rem;
+    }
+
+    .rows-light a {
+      padding: 1.25rem 1.35rem;
+    }
+
+    .rows-dive a {
+      padding: 0.9rem 1.35rem 0.9rem 0.9rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .rows a {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .rows :global(svg) {
+      display: none;
+    }
+
+    .thumb {
+      width: 84px;
+    }
+
+    .thumb-dark {
+      width: 108px;
+    }
+
+    .row-sum {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb img,
+    .rows :global(svg),
+    .rows-dive a {
+      transition: none;
+    }
+
+    .rows a:hover .thumb img,
+    .rows a:hover :global(svg),
+    .rows-dive a:hover {
+      transform: none;
+    }
+  }
+</style>

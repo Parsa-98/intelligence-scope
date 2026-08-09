@@ -1,0 +1,225 @@
+---
+// Netlify Forms. Because the site is deployed to Netlify, adding
+// `data-netlify="true"` to a form in the built HTML is enough — Netlify picks it
+// up at deploy time and collects submissions under Forms in the dashboard. No
+// server, no third-party script, no email address exposed to scrapers.
+//
+// Turn on email notifications in Netlify:
+//   Site configuration → Forms → Form notifications → Add notification
+const subjects = [
+  "A correction",
+  "A story tip",
+  "A reader question",
+  "Republishing an article",
+  "Writing for us",
+  "Something else",
+];
+---
+
+<form
+  class="cform"
+  name="contact"
+  method="POST"
+  action="/thanks"
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+>
+  <input type="hidden" name="form-name" value="contact" />
+
+  <p class="hp" aria-hidden="true">
+    <label>
+      Leave this field empty
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="row">
+    <div class="field">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" type="text" required autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label for="cf-email">Your email</label>
+      <input id="cf-email" name="email" type="email" required autocomplete="email" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="cf-subject">What is this about?</label>
+    <select id="cf-subject" name="subject">
+      {subjects.map((s) => <option value={s}>{s}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="7" required></textarea>
+    <p class="hint">
+      For a correction, please include a link to the article and the sentence you
+      are disputing.
+    </p>
+  </div>
+
+  <button type="submit">
+    Send message
+    <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+      <path
+        d="M0 6h20M15 1l5 5-5 5"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </button>
+</form>
+
+<style>
+  .cform {
+    max-width: 44rem;
+    margin-top: 2rem;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f5f8fc 100%);
+  }
+
+  @media (min-width: 700px) {
+    .cform {
+      padding: 2.25rem 2.4rem 2.5rem;
+    }
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 600px) {
+    .row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .field + .field,
+  .row + .field {
+    margin-top: 1.25rem;
+  }
+
+  /* side-by-side fields inside a row must not inherit that spacing */
+  .row .field + .field {
+    margin-top: 0;
+  }
+
+  @media (max-width: 599px) {
+    .row .field + .field {
+      margin-top: 1.25rem;
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d8e2ee;
+    border-radius: 9px;
+    background: #fff;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    color: var(--navy);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.6;
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #5c6c80 50%),
+      linear-gradient(135deg, #5c6c80 50%, transparent 50%);
+    background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.75rem;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+
+  .hint {
+    margin: 0.55rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.75rem;
+    height: 56px;
+    padding: 0 1.8rem;
+    border: 0;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  button:hover {
+    background: var(--blue-dark);
+  }
+
+  button svg {
+    width: 20px;
+    height: 11px;
+    transition: transform 0.2s ease;
+  }
+
+  button:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* honeypot: hidden from people, visible to the bots that fill everything in */
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    button svg,
+    button:hover svg {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,5 @@
+# Netlify redirects. The trailing ! forces the rule even though Astro also
+# writes a fallback HTML page at these paths, so search engines get a real 301.
+/advertise              /contact            301!
+/affiliate-disclosure   /editorial-policy   301!
+/articles               /latest             301!

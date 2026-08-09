@@ -1,0 +1,226 @@
+---
+import Logo from "./Logo.astro";
+// Netlify Forms. Submissions land in the Netlify dashboard under Forms, with no
+// server and no third-party script. To have them emailed to you, or forwarded
+// into a mailing-list tool, set that up in
+//   Site configuration -> Forms -> Form notifications
+---
+
+<section class="newsletter-wrap" aria-labelledby="newsletter-heading">
+  <div class="shell">
+    <div class="panel">
+      <div class="art">
+        <img src="/img/newsletter.svg" alt="" aria-hidden="true" width="420" height="330" loading="eager" />
+      </div>
+
+      <div class="copy">
+        <Logo width={196} />
+
+        <h2 id="newsletter-heading">AI, without the noise.</h2>
+        <p class="sub">
+          Important AI ideas, practical guides and useful developments delivered
+          weekly.
+        </p>
+
+        <form
+          class="form"
+          name="newsletter"
+          method="POST"
+          action="/thanks"
+          data-netlify="true"
+          data-netlify-honeypot="company"
+        >
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p class="visually-hidden" aria-hidden="true">
+            <label>Leave empty <input name="company" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            required
+            placeholder="Enter your email"
+            autocomplete="email"
+          />
+          <button type="submit">
+            Subscribe
+            <svg viewBox="0 0 22 12" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M0 6h20M15 1l5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p class="note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path
+              d="M12 3 4.5 6v6c0 4.4 3.1 8.2 7.5 9 4.4-.8 7.5-4.6 7.5-9V6L12 3Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"></path>
+            <path
+              d="M9 12l2 2 4-4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+          No spam. Unsubscribe anytime.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .newsletter-wrap {
+    padding-top: var(--section);
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 3rem 2rem;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  @media (min-width: 900px) {
+    .panel {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      padding: 3.5rem 3.5rem 3.75rem;
+    }
+  }
+
+  .art {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .art {
+      display: block;
+    }
+  }
+
+  .art img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  h2 {
+    margin: 1.5rem 0 0;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    line-height: 1.1;
+  }
+
+  .sub {
+    margin: 0.9rem 0 0;
+    font-size: 1.0625rem;
+    color: var(--slate);
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  input {
+    flex: 1 1 250px;
+    min-width: 0;
+    height: 58px;
+    padding: 0 1.15rem;
+    border: 1px solid #d8e2ee;
+    border-radius: 9px;
+    background: #fff;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    color: var(--navy);
+  }
+
+  input::placeholder {
+    color: #9aa8b8;
+  }
+
+  input:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+
+  button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 58px;
+    padding: 0 1.75rem;
+    border: 0;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  button:hover {
+    background: var(--blue-dark);
+  }
+
+  button svg {
+    width: 20px;
+    height: 11px;
+    transition: transform 0.2s ease;
+  }
+
+  button:hover svg {
+    transform: translateX(3px);
+  }
+
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.35rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--slate);
+  }
+
+  .note svg {
+    width: 21px;
+    height: 21px;
+    flex: none;
+    color: #8fa3ba;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button svg,
+    button:hover svg {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

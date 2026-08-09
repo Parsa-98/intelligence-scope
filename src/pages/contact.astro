@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const jsonld = {
+  "@type": "ContactPage",
+  name: "Contact Intelligence Scope",
+  url: new URL("/contact", site).href,
+};
+---
+
+<Layout
+  title="Contact Intelligence Scope | Corrections, Tips and Questions"
+  description="Send a correction, a story tip, a reader question or a republishing request to Intelligence Scope. Use the form and we will read it."
+  keywords="contact Intelligence Scope, submit a tip, request a correction, AI publication contact"
+  jsonld={jsonld}
+>
+  <section class="shell page-head">
+    <p class="eyebrow">Publication</p>
+    <h1>Contact us</h1>
+    <p class="lede">
+      Corrections come first. If we have published something wrong, tell us and
+      we will fix it in the open, with a dated note on the article saying what
+      changed.
+    </p>
+  </section>
+
+  <section class="shell body">
+    <div>
+      <ContactForm />
+
+      <p class="alt">
+        If you would rather write directly, the address is
+        <a href="mailto:intelligencescopeinfo@gmail.com">intelligencescopeinfo@gmail.com</a>.
+        The form reaches the same place and is easier to keep track of.
+      </p>
+    </div>
+
+    <aside class="side">
+      <span class="eyebrow">What to expect</span>
+
+      <div class="note">
+        <h2>Corrections</h2>
+        <p>
+          Include a link to the article and the sentence you are disputing, with
+          a source if you have one. How corrections are handled is set out in the
+          <a href="/editorial-policy">editorial policy</a>.
+        </p>
+      </div>
+
+      <div class="note">
+        <h2>Story tips</h2>
+        <p>
+          Most useful are things that can be checked: papers, model
+          documentation, evaluation methodology, and changes in how a system
+          actually behaves. Least useful are funding rumours.
+        </p>
+      </div>
+
+      <div class="note">
+        <h2>Reader questions</h2>
+        <p>
+          If a question comes up often enough it becomes an article. Several of
+          the pieces in <a href="/ai-basics">AI Basics</a> started that way.
+        </p>
+      </div>
+
+      <div class="note">
+        <h2>Republishing</h2>
+        <p>
+          Say where the article will appear. Non-commercial use with clear
+          attribution and a link back is usually fine. The details are in the
+          <a href="/terms-of-use">terms of use</a>.
+        </p>
+      </div>
+
+      <div class="note">
+        <h2>Pitching an article</h2>
+        <p>
+          Read <a href="/write-for-us">write for us</a> first, then send the
+          pitch through this form.
+        </p>
+      </div>
+    </aside>
+  </section>
+</Layout>
+
+<style>
+  .body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  @media (min-width: 1000px) {
+    .body {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .alt {
+    max-width: 44rem;
+    margin: 1.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .side {
+    border-top: 2px solid var(--navy);
+    padding-top: 1.5rem;
+  }
+
+  .note {
+    padding: 1.15rem 0 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .note h2 {
+    font-size: 1.0625rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+
+  .note p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+</style>

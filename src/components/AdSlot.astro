@@ -1,0 +1,55 @@
+---
+// Reserved advertising position. Drop your ad network's script or an <a><img>
+// creative inside .ad-frame when you have one. The frame holds its height so
+// the page does not jump when an ad loads.
+---
+
+<aside class="ad" aria-label="Advertisement">
+  <div class="shell">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <span class="ad-placeholder">970 &times; 250</span>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .ad {
+    padding: var(--section) 0 0;
+  }
+
+  .ad-label {
+    display: block;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9aa8b8;
+    margin-bottom: 0.85rem;
+  }
+
+  .ad-frame {
+    max-width: 970px;
+    margin: 0 auto;
+    aspect-ratio: 970 / 250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .ad-placeholder {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: #b6c2d0;
+  }
+
+  @media (max-width: 767px) {
+    .ad-frame {
+      aspect-ratio: 320 / 160;
+    }
+  }
+</style>

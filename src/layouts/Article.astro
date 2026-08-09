@@ -1,158 +1,252 @@
 ---
 import Layout from "./Layout.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import Arrow from "../components/Arrow.astro";
+import Toc from "../components/Toc.astro";
+import Takeaways from "../components/Takeaways.astro";
+import Faq from "../components/Faq.astro";
+import { posts, formatDate } from "../lib/posts.js";
 
-const { frontmatter } = Astro.props;
+const { frontmatter, url, headings = [] } = Astro.props;
+const f = frontmatter;
+const faq = f.faq ?? [];
+
+const clusterHref = f.cluster === "AI Basics" ? "/ai-basics" : "/deep-dives";
+
+const here = Astro.url.pathname.replace(/\/$/, "");
+const others = posts.filter((p) => p.url?.replace(/\/$/, "") !== here);
+const sameCluster = others.filter((p) => p.cluster === f.cluster);
+const readNext = [...sameCluster, ...others.filter((p) => p.cluster !== f.cluster)].slice(0, 3);
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+
+const article = {
+  "@type": "Article",
+  headline: f.title,
+  description: f.description,
+  image: new URL(f.image, site).href,
+  datePublished: f.date,
+  dateModified: f.date,
+  author: { "@type": "Organization", name: "Intelligence Scope" },
+  publisher: { "@id": new URL("/#organization", site).href },
+  mainEntityOfPage: new URL(here || "/", site).href,
+  articleSection: f.cluster,
+  keywords: f.keywords,
+};
+
+const jsonld = faq.length
+  ? [
+      article,
+      {
+        "@type": "FAQPage",
+        mainEntity: faq.map((q) => ({
+          "@type": "Question",
+          name: q.q,
+          acceptedAnswer: { "@type": "Answer", text: q.a },
+        })),
+      },
+    ]
+  : article;
 ---
 
 <Layout
-  title={`${frontmatter.title} | Intelligence Scope`}
-  description={frontmatter.description}
+  title={`${f.title} | Intelligence Scope`}
+  description={f.description}
+  keywords={`${f.keyword}, ${f.keywords}`}
+  image={f.image}
+  type="article"
+  jsonld={jsonld}
+  activeNav={f.cluster === "AI Basics" ? "AI Basics" : "Deep Dives"}
 >
   <article class="article">
-    <header class="article-head">
-      <div class="meta">
-        <span class="topic-tag">{frontmatter.topic}</span>
-        <span class="dot">&middot;</span>
-        <time>{frontmatter.date}</time>
-      </div>
-      <h1>{frontmatter.title}</h1>
-      <p class="standfirst">{frontmatter.description}</p>
-    </header>
+    <div class="shell head-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={clusterHref}>{f.cluster}</a>
+      </nav>
 
-    <div class="prose">
-      <slot />
+      <div class="head">
+        <span class="topic">{f.topic}</span>
+        <h1>{f.title}</h1>
+        <p class="standfirst">{f.description}</p>
+        <p class="meta">
+          <time datetime={f.date}>{formatDate(f.date)}</time>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span>{f.readingTime}</span>
+          {f.updated && (
+            <>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span class="upd">Updated {formatDate(f.updated)}</span>
+            </>
+          )}
+        </p>
+      </div>
+
+      <figure class="hero">
+        <img src={f.image} alt={f.title} width="1200" height="675" loading="eager" decoding="async" />
+      </figure>
     </div>
 
-    <footer class="article-foot">
-      <a href="/articles">&larr; All articles</a>
-    </footer>
+    <div class="shell body-wrap">
+      <aside class="side">
+        <Toc headings={headings} />
+      </aside>
+
+      <div class="col">
+        <Takeaways items={f.takeaways ?? []} />
+        <div class="prose">
+          <slot />
+        </div>
+        <Faq items={faq} />
+      </div>
+    </div>
   </article>
+
+  <section class="shell next">
+    <div class="sec-head">
+      <div>
+        <h2>Read next</h2>
+      </div>
+      <a class="sec-link" href={clusterHref}>
+        More in {f.cluster}
+        <Arrow />
+      </a>
+    </div>
+    <div class="next-grid">
+      {readNext.map((p) => <ArticleCard category={p.topic} title={p.title} summary={p.description} href={p.url} date={p.date} readingTime={p.readingTime} image={p.image} imageAlt="" />)}
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .article {
+  .head-wrap {
+    padding-top: 2.25rem;
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 0.55rem;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .crumbs a {
+    color: var(--slate);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--blue);
+  }
+
+  .head {
     max-width: 44rem;
-    margin: 0 auto;
-    padding: 4.5rem 2rem 0;
+    margin: 2.5rem auto 0;
+  }
+
+  .topic {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  h1 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.1rem, 4vw, 3.15rem);
+    line-height: 1.12;
+  }
+
+  .standfirst {
+    margin: 1.25rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--slate);
   }
 
   .meta {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-ui);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
+    gap: 0.55rem;
+    margin: 1.5rem 0 0;
+    font-size: 0.875rem;
+    color: var(--slate);
   }
 
-  .topic-tag {
-    color: var(--blue);
-    font-weight: 600;
+  .sep {
+    opacity: 0.55;
   }
 
-  .dot {
-    opacity: 0.5;
+  .hero {
+    max-width: 60rem;
+    margin: 3rem auto 0;
   }
 
-  .article-head h1 {
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    margin: 1rem 0 0;
+  .hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    background: var(--navy);
   }
 
-  .standfirst {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: #39414e;
-    margin: 1.2rem 0 0;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--rule);
+  /* minmax(0, 1fr) rather than 1fr: a wide table inside the column must not be
+     allowed to widen the track, or it pushes the whole page sideways. */
+  .body-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-top: 3.25rem;
   }
 
-  .article-foot {
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--rule);
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  @media (min-width: 1080px) {
+    .body-wrap {
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+      justify-content: center;
+    }
+
+    .side {
+      position: sticky;
+      top: 2rem;
+    }
   }
 
-  .article-foot a {
-    text-decoration: none;
+  .col {
+    max-width: 44rem;
   }
 
-  .article-foot a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-</style>
-
-<style is:global>
   .prose {
-    font-size: 1.14rem;
-    line-height: 1.75;
+    max-width: 44rem;
   }
 
-  .prose > p:first-of-type::first-letter {
-    float: left;
-    font-size: 3.6rem;
-    line-height: 0.82;
-    padding: 0.1em 0.09em 0 0;
-    font-weight: 500;
-    color: var(--navy);
+  .upd {
+    color: var(--blue);
   }
 
-  .prose h2 {
-    font-size: 1.7rem;
-    margin: 2.8rem 0 0;
+  .next {
+    padding-top: var(--section);
   }
 
-  .prose h3 {
-    font-size: 1.3rem;
-    margin: 2rem 0 0;
+  .next-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+    margin-top: 2.75rem;
   }
 
-  .prose p {
-    margin: 1.1rem 0 0;
+  @media (min-width: 640px) {
+    .next-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  .prose ul,
-  .prose ol {
-    margin: 1.1rem 0 0;
-    padding-left: 1.3rem;
-  }
-
-  .prose li {
-    margin: 0.45rem 0;
-  }
-
-  .prose blockquote {
-    margin: 2rem 0 0;
-    padding: 0.2rem 0 0.2rem 1.4rem;
-    border-left: 3px solid var(--blue);
-    font-size: 1.22rem;
-    color: #2c333f;
-  }
-
-  .prose strong {
-    font-weight: 600;
-  }
-
-  .prose code {
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 0.88em;
-    background: #eef1f6;
-    padding: 0.12em 0.38em;
-    border-radius: 3px;
-  }
-
-  .prose hr {
-    border: 0;
-    border-top: 1px solid var(--rule);
-    margin: 2.6rem 0 0;
+  @media (min-width: 1000px) {
+    .next-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

@@ -1,0 +1,162 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "spreadsheets", label: "How to Analyze Spreadsheets With AI" },
+  { id: "research", label: "How to Use AI for Financial Research" },
+  { id: "documents", label: "How to Summarize Financial Documents" },
+  { id: "forecasting", label: "How to Use AI for Forecasting" },
+  { id: "checks", label: "The checks that make it safe" },
+];
+---
+
+<Guide
+  title="How to Use AI in Finance: Spreadsheets, Research and Forecasting"
+  description="How to use AI for spreadsheet analysis, financial research, document summaries and forecasting, including why language models get arithmetic wrong and how to work around it."
+  keywords="how to use AI in finance, analyze spreadsheets with AI, AI financial research, AI document summary, AI forecasting"
+  heading="Use AI for Finance"
+  lede="Finance is the function where AI's single biggest weakness &mdash; producing confident numbers that are not correct &mdash; matters most. It is also a function full of document work where it helps a great deal. The trick is knowing which is which."
+  image="/img/use/finance.svg"
+  sections={sections}
+  reading={["how-language-models-work", "how-reasoning-models-work", "how-ai-models-are-evaluated"]}
+>
+  <p>
+    Start with the thing that causes the most trouble. A language model does not
+    calculate. It predicts text. When you ask one to add a column of figures, it
+    is producing the most probable-looking answer rather than performing
+    arithmetic, and on anything longer than a few steps it will sometimes be
+    wrong in a way that looks entirely normal.
+  </p>
+  <p>
+    That single fact determines how every use below should be set up.
+  </p>
+
+  <h2 id="spreadsheets">How to Analyze Spreadsheets With AI</h2>
+  <p>
+    There are two distinct ways a product can answer a question about your
+    spreadsheet, and they have very different reliability.
+  </p>
+  <p>
+    <strong>Predicted answers.</strong> You paste a table into a chat window and
+    ask for the total. The model reads the numbers as text and generates a
+    plausible result. Sometimes right, sometimes not, with no signal telling
+    them apart.
+  </p>
+  <p>
+    <strong>Computed answers.</strong> The model writes code or a formula, a
+    real engine runs it against the real data, and you are shown what came back.
+    The model is doing the part it is good at &mdash; translating your question
+    into an operation &mdash; and the machine is doing the arithmetic. Most
+    dedicated data-analysis features work this way.
+  </p>
+  <p>
+    Prefer the second. A practical test: ask the tool to show its working. If it
+    can show you the formula, the query or the code, you can check the logic and
+    the number came from a calculation. If it cannot, treat the figure as a
+    guess.
+  </p>
+  <p>
+    Good questions for the computed mode: which line items moved most against
+    budget, which customers account for the majority of the variance, which
+    entries look inconsistent with the rest of the column. Then have the model
+    explain the result in prose you can put in front of someone. Explanation is
+    where it excels.
+  </p>
+
+  <h2 id="research">How to Use AI for Financial Research</h2>
+  <p>
+    Never ask a model to recall a financial figure. Share prices, revenue,
+    multiples, rates and filings all change, and the model's training data has a
+    cut-off it will not warn you about.
+  </p>
+  <p>
+    Instead, supply the source. Paste in the filing, the report, the rate table,
+    and ask questions about the text in front of it. This turns a recall problem
+    into a reading problem, and reading is the strength.
+  </p>
+  <p>
+    Where research assistance is genuinely strong: comparing several documents
+    to find where they disagree, extracting a consistent set of fields from
+    twenty inconsistent PDFs, explaining an unfamiliar instrument or accounting
+    treatment in plain terms, and listing what a document conspicuously does not
+    say.
+  </p>
+  <p>
+    Tools that search the web as they answer reduce the staleness problem but
+    introduce a sourcing one: a summary is only as good as the page it happened
+    to find. Always follow the citation before the number leaves your desk.
+  </p>
+
+  <h2 id="documents">How to Summarize Financial Documents</h2>
+  <p>
+    summarization is the most dependable use in this guide, with one
+    qualification: a summary is a lossy compression, and which parts get lost is
+    not under your control unless you specify it.
+  </p>
+  <p>
+    So specify it. Rather than &ldquo;summarize this contract,&rdquo; ask for
+    the payment terms, the termination rights, the liability cap, the notice
+    periods and anything unusual compared with a standard agreement of this
+    type. Structured extraction against a checklist you wrote is far more useful
+    than a free-form précis, and far easier to verify.
+  </p>
+  <p>
+    For long documents, ask for the summary with references &mdash; section
+    numbers or short quotations &mdash; so each claim can be traced back. A
+    summary you cannot trace is a summary you have to re-read the document to
+    trust, which defeats the purpose.
+  </p>
+
+  <h2 id="forecasting">How to Use AI for Forecasting</h2>
+  <p>
+    A language model is not a forecasting model. It has no view of your business
+    and cannot extrapolate a time series in any statistically meaningful sense.
+    Asking one for next quarter's revenue produces a number-shaped opinion.
+  </p>
+  <p>
+    What it does well is everything around the forecast:
+  </p>
+  <ul>
+    <li>
+      Building the model structure. Describe the business and ask what drivers
+      the forecast should be decomposed into, and what the sheet should look
+      like.
+    </li>
+    <li>
+      Generating scenarios. Ask for the assumptions that would have to be true
+      for a downside case, and which of them you could check today.
+    </li>
+    <li>
+      Stress-testing yours. Give it your assumptions and ask which is doing the
+      most work, and what happens if that one is wrong by twenty percent.
+    </li>
+    <li>
+      Writing the commentary. Once the numbers exist and are computed properly,
+      turning variance into readable narrative is quick and reliable.
+    </li>
+  </ul>
+  <p>
+    Statistical forecasting is a different branch of machine learning entirely
+    &mdash; useful, well established, and not what a chat interface is doing.
+    <a href="/articles/what-is-machine-learning">What machine learning actually
+    is</a> covers the distinction.
+  </p>
+
+  <h2 id="checks">The checks that make it safe</h2>
+  <p>
+    Four habits make the difference between a useful assistant and an
+    embarrassing error in a board pack.
+  </p>
+  <p>
+    Insist on computed rather than predicted numbers. Verify anything that will
+    be quoted, against the source, every time. Keep confidential material inside
+    whatever tenancy your organization has actually approved for it. And record
+    where AI was involved in a piece of work, because when a number is
+    questioned six months later, knowing how it was produced is the whole
+    answer.
+  </p>
+  <p>
+    None of this is exotic. It is the same skepticism finance already applies to
+    a spreadsheet somebody else built.
+  </p>
+</Guide>

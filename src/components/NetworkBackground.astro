@@ -1,0 +1,39 @@
+---
+import network from "../assets/network.svg?raw";
+---
+
+<div class="network" aria-hidden="true" set:html={network} />
+
+<style>
+  .network {
+    position: absolute;
+    top: 0;
+    left: 22%;
+    width: 51%;
+    z-index: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .network :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 1279px) {
+    .network {
+      left: 28%;
+      width: 60%;
+      opacity: 0.42;
+    }
+  }
+
+  /* hero stacks below this width; keep the artwork out of the way */
+  @media (max-width: 959px) {
+    .network {
+      display: none;
+    }
+  }
+</style>

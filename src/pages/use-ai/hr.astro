@@ -1,0 +1,163 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "job-descriptions", label: "How to Use AI for Job Descriptions" },
+  { id: "candidates", label: "How to Use AI for Candidate Research" },
+  { id: "communications", label: "How to Use AI for Employee Communications" },
+  { id: "administration", label: "How to Use AI for HR Administration" },
+  { id: "limits", label: "The limits that are not optional" },
+];
+---
+
+<Guide
+  title="How to Use AI in HR: Job Descriptions, Candidates and Communication"
+  description="How to use AI for job descriptions, candidate research, employee communication and HR admin, plus the fairness and privacy limits you cannot ignore."
+  keywords="how to use AI in HR, AI job descriptions, AI candidate screening, AI employee communications, HR automation"
+  heading="Use AI for HR"
+  lede="HR runs on writing, reading and record-keeping, which is why AI fits it well. It is also the function where getting it wrong has the most direct consequences for individual people, so the limits deserve as much attention as the uses."
+  image="/img/use/hr.svg"
+  sections={sections}
+  reading={["what-is-a-large-language-model", "retrieval-augmented-generation", "what-is-machine-learning"]}
+>
+  <p>
+    Almost every HR task is a document task: describing a role, comparing
+    applications, explaining a policy, recording what was agreed. Language
+    models are good at document tasks. That makes HR one of the most immediately
+    useful places to apply them &mdash; and one where a careless application can
+    affect somebody's job.
+  </p>
+  <p>
+    This guide covers four practical uses and then the constraints that are not
+    negotiable.
+  </p>
+
+  <h2 id="job-descriptions">How to Use AI for Job Descriptions</h2>
+  <p>
+    Most job descriptions are bad in a predictable way: a list of everything
+    anybody could imagine the role touching, written to protect the company
+    rather than to attract the right person.
+  </p>
+  <p>
+    A model helps most when you give it the raw truth and ask it to shape it.
+    Start by writing, in plain notes, what the person will actually do in their
+    first ninety days, who they work with, what the hard part of the job is, and
+    what genuinely cannot be taught. Hand that over and ask for a description
+    that leads with the work rather than the company boilerplate.
+  </p>
+  <p>
+    Then use it as an editor. Ask which requirements would exclude a capable
+    candidate without improving the hire &mdash; degree requirements for roles
+    that do not need one, arbitrary year counts, tool names that could be
+    learned in a week. Ask it to flag language that skews the applicant pool.
+    This is a text-pattern task and models are reasonably good at it, though
+    they are a prompt for your judgment rather than a substitute for it.
+  </p>
+  <p>
+    Finally, ask for the description rewritten at two lengths: a full version
+    and a short one for job boards. That is a formatting job, and the model does
+    it instantly.
+  </p>
+
+  <h2 id="candidates">How to Use AI for Candidate Research</h2>
+  <p>
+    There is a safe version of this and an unsafe version, and the line is
+    sharp.
+  </p>
+  <p>
+    The safe version is summarization for your own reading. Paste in an
+    application and ask for a factual summary against the criteria you defined
+    in advance: which requirements are evidenced, which are not mentioned, what
+    questions you should ask at interview. You still read the application. The
+    summary is a reading aid.
+  </p>
+  <p>
+    It is also useful after the fact: turning your own messy interview notes
+    into a structured record, or drafting the questions for a competency you
+    have not interviewed for before.
+  </p>
+  <p>
+    The unsafe version is asking a model to rank, score or reject candidates.
+    Models learn patterns from historical text, and historical hiring text
+    carries historical bias. A system that scores applications can reproduce
+    that bias at a scale no individual interviewer could, while looking
+    objective. In several jurisdictions automated decision-making in employment
+    is directly regulated; assume that anything touching a hiring outcome needs
+    a legal review before it goes anywhere near production.
+  </p>
+  <p>
+    A workable rule: AI can help you read faster. It should not decide who you
+    read.
+  </p>
+
+  <h2 id="communications">How to Use AI for Employee Communications</h2>
+  <p>
+    Internal communication has a specific failure mode &mdash; the writer knows
+    the context so well that the message assumes things the reader does not
+    know. Models are useful precisely because they do not have that context.
+  </p>
+  <p>
+    Draft the announcement, then ask: what would somebody who has not been in
+    these meetings misunderstand here? What question will people ask that this
+    does not answer? Where does this sound like it is avoiding something?
+  </p>
+  <p>
+    For policy questions, the reliable pattern is retrieval rather than recall.
+    Paste the relevant policy text into the prompt and ask the model to answer
+    the employee's question <em>from that text</em>, saying explicitly if the
+    text does not cover it. Without the document, it will answer from a general
+    impression of how policies usually work, which is not the same as your
+    policy.
+  </p>
+  <p>
+    Tone changes are also easy wins: the same message written for a whole
+    company, for one team, and as an FAQ.
+  </p>
+
+  <h2 id="administration">How to Use AI for HR Administration</h2>
+  <p>
+    Administration is the least glamorous and probably the highest-value
+    category, because it is where the hours actually go.
+  </p>
+  <p>
+    Realistic uses: summarizing a long email thread into a decision and its
+    owner; turning a recorded meeting transcript into notes and actions;
+    drafting the twelve slightly different onboarding emails a new joiner needs;
+    converting a process somebody explained verbally into a written checklist;
+    keeping a running list of what is outstanding across several cases.
+  </p>
+  <p>
+    Where a workflow is genuinely repeatable and the steps are stable, this is
+    the part worth automating properly rather than doing by hand in a chat
+    window. That is the difference between using AI and building with it, and it
+    is covered in <a href="/use-ai/operations">using AI for operations</a>.
+  </p>
+
+  <h2 id="limits">The limits that are not optional</h2>
+  <p>
+    Three constraints apply to every use above.
+  </p>
+  <p>
+    <strong>Personal data.</strong> Applications, performance notes and health
+    information are personal data under most privacy regimes. Whether they may
+    be pasted into a given tool depends on your contract with that vendor and
+    on where the data is processed. This is a question for whoever owns data
+    protection at your organization, and the answer is often
+    &ldquo;only in the enterprise tenancy, not the consumer app.&rdquo;
+  </p>
+  <p>
+    <strong>Decisions about people.</strong> Hiring, promotion, discipline and
+    termination should have a human decision-maker who can explain the reasoning
+    without referring to a model. If the explanation is &ldquo;the system said
+    so,&rdquo; the process is not defensible.
+  </p>
+  <p>
+    <strong>Accuracy.</strong> A confident summary of a document you did not
+    read is a risk, not a shortcut. Spot-check against the source, especially
+    for anything that will be quoted back to an employee.
+  </p>
+  <p>
+    Used within those limits, AI removes a large amount of drafting and
+    reading from HR work and leaves the judgment where it belongs.
+  </p>
+</Guide>

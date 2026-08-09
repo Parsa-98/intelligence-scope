@@ -1,0 +1,58 @@
+---
+// FAQ block plus the matching FAQPage markup. Driven by a `faq:` list of
+// { q, a } pairs in frontmatter.
+const { items = [], heading = "Frequently asked questions" } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">{heading}</h2>
+      <dl>
+        {items.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+<style>
+  .faq {
+    max-width: 44rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--navy);
+  }
+
+  .faq h2 {
+    font-size: 1.625rem;
+  }
+
+  .faq dl {
+    margin: 1.5rem 0 0;
+  }
+
+  .faq dl > div {
+    padding: 1.15rem 0 1.3rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq dt {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--navy);
+  }
+
+  .faq dd {
+    margin: 0.6rem 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #33465e;
+  }
+</style>

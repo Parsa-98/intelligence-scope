@@ -1,91 +1,149 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Arrow from "../components/Arrow.astro";
+import { posts } from "../lib/posts.js";
 
 const principles = [
   {
-    title: "Explain the mechanism",
-    body: "Anyone can restate a fact. We aim to show why it is true, so the explanation holds up when the details change.",
+    title: "Mechanism before metaphor",
+    body: "Analogies are useful for a first pass and misleading if you stop there. We explain what a system is actually doing, then offer the shortcut.",
   },
   {
-    title: "Say when it is uncertain",
-    body: "Where evidence is thin or contested, that gets said plainly rather than smoothed over into false confidence.",
+    title: "Uncertainty stated as uncertainty",
+    body: "AI has genuine open questions. Where evidence is thin or researchers disagree, we say so instead of picking the tidier answer.",
   },
   {
-    title: "No padding",
-    body: "An article ends when the point is made. Length is not a measure of effort.",
+    title: "Dates on anything perishable",
+    body: "Benchmark scores, prices and capabilities expire fast. Any claim that depends on a moment in time carries that moment.",
   },
   {
-    title: "Plain words first",
-    body: "Technical terms get introduced only after the idea behind them is already clear.",
+    title: "Useful, not long",
+    body: "An article ends when the point is made. Length is not a measure of effort, and word count is not a strategy we are interested in.",
   },
 ];
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const jsonld = {
+  "@type": "AboutPage",
+  name: "About Intelligence Scope",
+  url: new URL("/about", site).href,
+};
 ---
 
 <Layout
-  title="About | Intelligence Scope"
-  description="What Intelligence Scope is, who writes it, and the standards it holds itself to."
+  title="About Intelligence Scope | Why This Site Exists"
+  description="Intelligence Scope exists to help people understand artificial intelligence and use it well in their own work. Here is what we publish and the standards we hold ourselves to."
+  keywords="about Intelligence Scope, why Intelligence Scope, AI education site, understand AI, learn to use AI"
+  jsonld={jsonld}
 >
-  <section class="wrap head">
-    <span class="eyebrow">About</span>
-    <h1>A general knowledge hub,<br />built for people who ask why.</h1>
-    <p class="standfirst">
-      Intelligence Scope exists for a specific frustration: most explanations
-      online either assume you already know the subject, or flatten it so far
-      that you learn nothing you could use.
+  <section class="shell page-head">
+    <p class="eyebrow">About</p>
+    <h1>Helping people keep up with the AI era</h1>
+    <p class="lede">
+      Intelligence Scope was created for a simple reason. Artificial
+      intelligence is changing how ordinary work gets done, and most people have
+      had no fair chance to understand it. This site exists to close that gap:
+      to raise what people actually know about AI, and to help them use it well
+      in their own work and daily life.
     </p>
   </section>
 
-  <section class="wrap body">
-    <div class="prose-col">
+  <section class="shell body">
+    <div class="prose-col prose">
       <p>
-        Every article here starts from the same question. What would someone
-        need to understand for this to make sense, and in what order? That
-        constraint shapes the writing more than any style guide could.
+        Most writing about AI fails in one of two directions. It either assumes
+        you already work in the field, or it flattens the subject so far that
+        you finish the article knowing nothing you could use. Both leave the
+        reader exactly where they started.
       </p>
       <p>
-        Subjects range across science, technology, history, economics and
-        health. The through-line is not the topic but the treatment: work out
-        the mechanism, lay out the reasoning, and stop.
+        Every article here starts from the same question: what would somebody
+        need to understand for this to make sense, and in what order? That
+        constraint shapes the writing more than any style guide could. It is why
+        the pieces in <a href="/ai-basics">AI Basics</a> build on each other,
+        why the <a href="/deep-dives">deep dives</a> state plainly which idea
+        they assume you already have, and why the
+        <a href="/use-ai">Guides</a> are organised around tasks rather
+        than tools.
       </p>
 
-      <h2>How articles get made</h2>
+      <h2>What we publish</h2>
       <p>
-        Each piece begins with primary sources where they exist, and with the
-        clearest available secondary summaries where they do not. Claims that
-        rest on a single study are labelled as such. Numbers carry their date,
-        because most of them expire.
+        Explainers, technical deep dives, practical guides to applying AI to
+        real work, dated news with the primary source attached, and comparisons
+        in <a href="/best">Best AI</a>. Every comparison carries the date its
+        facts were checked, says where its figures came from, and states plainly
+        where we have relied on a vendor's own numbers rather than testing
+        something ourselves. What we do not publish is funding rumours,
+        predictions about the next five years, or a ranked list of companies we
+        have no way to verify. Those age badly, or were never true to begin
+        with.
       </p>
       <p>
-        Corrections are made in place, with a note at the foot of the article
-        saying what changed and when.
+        The aim is that somebody who reads this site for an hour comes away able
+        to judge for themselves: what a system is doing, where it is reliable,
+        where it will confidently be wrong, and which of their own tasks it
+        should touch.
+      </p>
+
+      <h2>How an article gets made</h2>
+      <p>
+        Research starts from primary sources where they exist: papers, model
+        documentation, published evaluation code. Press releases are treated as
+        claims by an interested party, not as evidence. Where a claim rests on a
+        single study, the article says so.
+      </p>
+      <p>
+        AI tools are used in producing this site, which would be an odd thing to
+        hide on a site about AI. How they are used, and what a person is
+        responsible for before anything is published, is set out in the
+        <a href="/editorial-policy">editorial policy</a> — along with how
+        corrections are handled.
+      </p>
+
+      <h2>Independence</h2>
+      <p>
+        Intelligence Scope is independently owned and published. It carries no
+        advertising and no sponsored content, and nothing on the site is written
+        to promote a product. If that ever changes, it will be disclosed here
+        and on the article itself before you read a word of it.
+      </p>
+
+      <h2>Get in touch</h2>
+      <p>
+        Corrections take priority over everything else. Story tips, reader
+        questions and pitches all go through the same form on the
+        <a href="/contact">contact page</a>. If you want to write for us, start
+        with the <a href="/write-for-us">pitching guidelines</a>.
       </p>
     </div>
 
     <aside class="side">
       <span class="eyebrow">In brief</span>
       <dl class="facts">
-        <div>
-          <dt>Founded</dt>
-          <dd>2026</dd>
-        </div>
+        <div><dt>Started</dt><dd>2026</dd></div>
+        <div><dt>Published</dt><dd>{posts.length} articles and 10 guides</dd></div>
         <div>
           <dt>Covers</dt>
-          <dd>Science, technology, history, economics, health</dd>
+          <dd>Explainers, deep dives, analysis and practical guides</dd>
         </div>
-        <div>
-          <dt>Published</dt>
-          <dd>As pieces are finished, not on a schedule</dd>
-        </div>
+        <div><dt>Schedule</dt><dd>As pieces are finished, not to a calendar</dd></div>
+        <div><dt>Advertising</dt><dd>None</dd></div>
         <div>
           <dt>Contact</dt>
-          <dd><a href="mailto:hello@example.com">hello@example.com</a></dd>
+          <dd><a href="/contact">Send a message</a></dd>
         </div>
       </dl>
     </aside>
   </section>
 
-  <section class="wrap principles">
-    <span class="eyebrow">Standards</span>
+  <section class="shell principles">
+    <div class="sec-head">
+      <div>
+        <h2>The standards we hold ourselves to</h2>
+        <p>Four rules that decide what gets published and what gets cut.</p>
+      </div>
+    </div>
     <ul class="principle-grid">
       {
         principles.map((p, i) => (
@@ -98,26 +156,25 @@ const principles = [
       }
     </ul>
   </section>
+
+  <section class="shell start">
+    <div class="start-panel">
+      <div>
+        <h2>Start reading</h2>
+        <p>
+          If you are new to the subject, the beginner path takes about half an
+          hour and sets up everything else on the site.
+        </p>
+      </div>
+      <a class="btn" href="/ai-basics">
+        Explore AI Basics
+        <Arrow />
+      </a>
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .head {
-    padding-top: 4.5rem;
-  }
-
-  .head h1 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    margin: 1rem 0 0;
-  }
-
-  .standfirst {
-    max-width: 56ch;
-    margin: 1.4rem 0 0;
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: #39414e;
-  }
-
   .body {
     display: grid;
     grid-template-columns: 1fr;
@@ -125,105 +182,138 @@ const principles = [
     padding-top: 3.5rem;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 940px) {
     .body {
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
       gap: 4.5rem;
     }
   }
 
   .prose-col {
-    max-width: 62ch;
-    border-top: 3px solid var(--navy);
-    padding-top: 1.6rem;
-  }
-
-  .prose-col p {
-    margin: 1.1rem 0 0;
-  }
-
-  .prose-col h2 {
-    font-size: 1.6rem;
-    margin: 2.4rem 0 0;
+    max-width: 44rem;
+    border-top: 2px solid var(--navy);
+    padding-top: 2rem;
   }
 
   .side {
-    border-top: 1px solid var(--rule);
-    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
   }
 
   .facts {
-    margin: 1rem 0 0;
+    margin: 1.2rem 0 0;
   }
 
   .facts > div {
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .facts dt {
-    font-family: var(--font-ui);
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--slate);
   }
 
   .facts dd {
-    margin: 0.3rem 0 0;
+    margin: 0.35rem 0 0;
     font-size: 1rem;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
-  .principles {
-    padding-top: 4.5rem;
+  .principles,
+  .start {
+    padding-top: var(--section);
   }
 
   .principle-grid {
     list-style: none;
-    margin: 1.4rem 0 0;
+    margin: 2.5rem 0 0;
     padding: 0;
     display: grid;
     gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
   }
 
-  @media (min-width: 700px) {
+  @media (min-width: 680px) {
     .principle-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 1040px) {
     .principle-grid {
       grid-template-columns: repeat(4, 1fr);
     }
   }
 
   .principle-grid li {
-    background: var(--paper);
-    padding: 1.6rem 1.3rem 1.9rem;
+    background: #fff;
+    padding: 1.9rem 1.5rem 2.1rem;
   }
 
   .pnum {
-    font-family: var(--font-ui);
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--blue-bright);
+    letter-spacing: 0.11em;
+    color: var(--cyan);
   }
 
   .principle-grid h3 {
-    font-size: 1.18rem;
-    margin: 0.5rem 0 0;
+    font-size: 1.1875rem;
+    margin: 0.7rem 0 0;
   }
 
   .principle-grid p {
-    margin: 0.5rem 0 0;
-    font-size: 0.94rem;
-    line-height: 1.55;
-    color: var(--muted);
+    margin: 0.6rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .start-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  .start-panel h2 {
+    font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  }
+
+  .start-panel p {
+    margin: 0.8rem 0 0;
+    max-width: 56ch;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 56px;
+    padding: 0 1.7rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--blue-dark);
   }
 </style>

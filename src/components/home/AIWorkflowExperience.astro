@@ -1,0 +1,962 @@
+---
+import Department from "./Department.astro";
+import { capabilities, departments } from "../../data/workflow.js";
+
+// Only the parts the browser needs, so the inlined JSON stays small.
+const capData = capabilities.map((c) => ({ id: c.id, name: c.name, progress: c.progress }));
+const jobData = Object.fromEntries(departments.map((d) => [d.id, d.handled]));
+const deptNames = Object.fromEntries(departments.map((d) => [d.id, d.name]));
+---
+
+<section class="wf" id="ai-workplace" aria-labelledby="wf-heading">
+  <div class="shell">
+    <!-- ---------- intro ---------- -->
+    <div class="intro">
+      <p class="eyebrow">From busywork to AI-powered work</p>
+      <h2 id="wf-heading">See What AI Changes</h2>
+      <p class="lede">
+        Discover how one person can use AI to handle tasks that once required
+        far more time, tools, and coordination.
+      </p>
+      <p class="hint">
+        Choose an AI capability, place it into a workflow, and watch how the
+        work changes.
+      </p>
+    </div>
+
+    <!-- ---------- before / after legend ---------- -->
+    <div class="legend">
+      <div class="leg leg-before">
+        <span class="leg-tag">Without AI</span>
+        <p>Many manual steps. Multiple disconnected tasks. Limited time.</p>
+      </div>
+      <div class="leg leg-after">
+        <span class="leg-tag">With AI</span>
+        <p>
+          One person orchestrating research, writing, analysis and automation.
+        </p>
+      </div>
+    </div>
+
+    <!-- ---------- capability tray ---------- -->
+    <div class="tray" role="group" aria-labelledby="wf-tray-label">
+      <p class="tray-label" id="wf-tray-label">What do you want AI to help with?</p>
+
+      <ul class="caps">
+        {
+          capabilities.map((c) => (
+            <li>
+              <button
+                type="button"
+                class="cap"
+                data-cap={c.id}
+                draggable="true"
+                aria-pressed="false"
+              >
+                <span class="cap-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d={c.icon}
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="cap-name">{c.name}</span>
+                <span class="cap-desc">{c.desc}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="tray-help">
+        Drag a capability onto a team &mdash; or select it, then choose a team.
+      </p>
+    </div>
+
+    <!-- ---------- progress tracker ---------- -->
+    <ol class="tracker" aria-label="Teams using AI">
+      {
+        departments.map((d) => (
+          <li data-track={d.id}>
+            <span class="t-mark" aria-hidden="true" />
+            <span class="t-name">{d.name}</span>
+            <span class="t-status">Add AI</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- ---------- the workplace ---------- -->
+    <div class="workplace">
+      <svg class="mesh" viewBox="0 0 1200 620" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <g stroke="#1167cc" stroke-width="1.1" opacity="0.5">
+          <path d="M600 310 190 150M600 310 1010 150M600 310 150 470M600 310 1050 470M600 310 600 40M600 310 600 580" />
+          <path d="M190 150C380 90 820 90 1010 150M150 470c220 90 880 90 900 0" opacity="0.55" />
+        </g>
+        <g fill="#31aeea">
+          <circle cx="190" cy="150" r="5" />
+          <circle cx="1010" cy="150" r="5" />
+          <circle cx="150" cy="470" r="5" />
+          <circle cx="1050" cy="470" r="5" />
+          <circle cx="600" cy="40" r="5" />
+        </g>
+        <circle cx="600" cy="310" r="9" fill="#1167cc" />
+      </svg>
+
+      <div class="depts">
+        {departments.map((d) => <Department dept={d} />)}
+      </div>
+    </div>
+
+    <!-- ---------- what to read next ---------- -->
+    <div class="guide" hidden>
+      {
+        departments.map((d) => (
+          <div class="guide-card" data-guide={d.id} hidden>
+            <div class="g-head">
+              <p class="eyebrow">Learn this workflow</p>
+              <h3>{d.hubTitle}</h3>
+              <p class="g-blurb">{d.hubBlurb}</p>
+            </div>
+            <ul class="g-links">
+              {d.articles.map((a) => (
+                <li>
+                  <a href={a.href}>
+                    {a.label}
+                    <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+                      <path
+                        d="M0 6h20M15 1l5 5-5 5"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="g-cta" href={d.hub}>
+              Explore {d.hubTitle.replace("Use ", "")}
+              <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+                <path
+                  d="M0 6h20M15 1l5 5-5 5"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- ---------- finale ---------- -->
+    <div class="finale" hidden>
+      <h3>
+        AI Doesn&rsquo;t Just Change the Tools.<br />It Changes What One Person
+        Can Do.
+      </h3>
+      <p>
+        The advantage comes from knowing where AI fits, what it should handle,
+        and where human judgment still matters.
+      </p>
+      <div class="fin-actions">
+        <a class="fin-cta" href="/ai-basics">
+          Learn how to become AI-ready
+          <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
+            <path d="M0 6h20M15 1l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <button type="button" class="replay">Replay experience</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ capData, jobData, deptNames }}>
+  const root = document.getElementById("ai-workplace");
+
+  if (root) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const caps = Array.from(root.querySelectorAll(".cap"));
+    const depts = Array.from(root.querySelectorAll(".dept"));
+    const trayLabel = root.querySelector("#wf-tray-label");
+    const trayHelp = root.querySelector(".tray-help");
+    const guide = root.querySelector(".guide");
+    const guideCards = Array.from(root.querySelectorAll(".guide-card"));
+    const finale = root.querySelector(".finale");
+    const replayBtn = root.querySelector(".replay");
+
+    const ENTER_MS = 620;
+    const WORK_MS = 1450;
+    const DONE_MS = 420;
+
+    let selected = null;
+    let timers = [];
+
+    const capById = (id) => capData.find((c) => c.id === id);
+    const deptEl = (id) => depts.find((d) => d.dataset.dept === id);
+
+    /* ---------- selection ---------- */
+
+    function setSelected(id) {
+      selected = id;
+      const cap = id ? capById(id) : null;
+
+      caps.forEach((c) =>
+        c.setAttribute("aria-pressed", String(c.dataset.cap === id))
+      );
+      depts.forEach((d) =>
+        d.classList.toggle("is-armed", Boolean(cap) && d.dataset.state === "idle")
+      );
+      root.classList.toggle("armed", Boolean(cap));
+
+      trayLabel.textContent = cap
+        ? "Where do you want to use it?"
+        : "What do you want AI to help with?";
+      trayHelp.textContent = cap
+        ? `${cap.name} is ready. Choose a team below.`
+        : "Drag a capability onto a team — or select it, then choose a team.";
+
+      depts.forEach((d) => {
+        const btn = d.querySelector(".add-text");
+        if (!btn) return;
+        btn.textContent =
+          cap && d.dataset.state === "idle" ? `Apply ${cap.name}` : "Add AI";
+      });
+    }
+
+    /* ---------- applying a capability ---------- */
+
+    function apply(dept, capId) {
+      if (!dept || dept.dataset.state !== "idle") return;
+      const cap = capById(capId);
+      if (!cap) return;
+
+      const jobs = (jobData[dept.dataset.dept] || {})[capId] || [];
+      dept.querySelectorAll(".jobs li").forEach((li, i) => {
+        li.querySelector(".j-label").textContent = jobs[i] || "";
+        li.querySelector(".j-status").textContent = cap.progress[i] || "";
+      });
+      const capName = dept.querySelector(".w-cap-name");
+      if (capName) capName.textContent = cap.name;
+
+      setSelected(null);
+      dept.classList.remove("is-over", "is-armed");
+
+      const status = dept.querySelector(".d-state");
+
+      if (reduce) {
+        finish(dept, cap);
+        return;
+      }
+
+      dept.dataset.state = "ai-entering";
+      if (status) status.textContent = `${cap.name} joining…`;
+
+      timers.push(
+        setTimeout(() => {
+          dept.dataset.state = "processing";
+        }, ENTER_MS)
+      );
+
+      timers.push(
+        setTimeout(() => {
+          dept
+            .querySelectorAll(".jobs .j-status")
+            .forEach((s) => (s.textContent = "Completed ✓"));
+        }, ENTER_MS + WORK_MS)
+      );
+
+      timers.push(
+        setTimeout(() => finish(dept, cap), ENTER_MS + WORK_MS + DONE_MS)
+      );
+    }
+
+    function finish(dept, cap) {
+      dept.dataset.state = "ai-enabled";
+      const id = dept.dataset.dept;
+
+      const status = dept.querySelector(".d-state");
+      if (status) status.textContent = `${cap.name} in place`;
+
+      const track = root.querySelector(`[data-track="${id}"]`);
+      if (track) {
+        track.classList.add("on");
+        track.querySelector(".t-status").textContent = "AI enabled";
+      }
+
+      showGuide(id);
+      checkComplete();
+    }
+
+    function showGuide(id) {
+      guideCards.forEach((c) => (c.hidden = c.dataset.guide !== id));
+      guide.hidden = false;
+    }
+
+    function checkComplete() {
+      const all = depts.every((d) => d.dataset.state === "ai-enabled");
+      root.classList.toggle("all-on", all);
+      finale.hidden = !all;
+    }
+
+    /* ---------- replay ---------- */
+
+    function replay() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      depts.forEach((d) => {
+        d.dataset.state = "idle";
+        d.classList.remove("is-armed", "is-over");
+        const s = d.querySelector(".d-state");
+        if (s) s.textContent = "";
+      });
+      root.querySelectorAll("[data-track]").forEach((t) => {
+        t.classList.remove("on");
+        t.querySelector(".t-status").textContent = "Add AI";
+      });
+      guide.hidden = true;
+      guideCards.forEach((c) => (c.hidden = true));
+      finale.hidden = true;
+      root.classList.remove("all-on");
+      setSelected(null);
+      caps[0]?.focus();
+    }
+
+    replayBtn?.addEventListener("click", replay);
+
+    /* ---------- pointer + keyboard ---------- */
+
+    caps.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSelected(selected === btn.dataset.cap ? null : btn.dataset.cap);
+      });
+
+      btn.addEventListener("dragstart", (e) => {
+        setSelected(btn.dataset.cap);
+        e.dataTransfer.setData("text/plain", btn.dataset.cap);
+        e.dataTransfer.effectAllowed = "copy";
+        root.classList.add("dragging");
+      });
+
+      btn.addEventListener("dragend", () => root.classList.remove("dragging"));
+    });
+
+    depts.forEach((dept) => {
+      dept.addEventListener("dragover", (e) => {
+        if (dept.dataset.state !== "idle") return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "copy";
+        dept.classList.add("is-over");
+      });
+
+      dept.addEventListener("dragleave", () => dept.classList.remove("is-over"));
+
+      dept.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dept.classList.remove("is-over");
+        apply(dept, e.dataTransfer.getData("text/plain"));
+      });
+
+      dept.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        if (dept.dataset.state !== "idle") return;
+        if (selected) {
+          apply(dept, selected);
+        } else if (e.target.closest(".add")) {
+          trayLabel.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+          root.querySelector(".tray")?.classList.add("nudge");
+          setTimeout(() => root.querySelector(".tray")?.classList.remove("nudge"), 900);
+          caps[0]?.focus();
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && selected) setSelected(null);
+    });
+  }
+</script>
+
+<style>
+  .wf {
+    padding-top: var(--section);
+  }
+
+  .intro {
+    max-width: 720px;
+  }
+
+  .intro h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+  }
+
+  .lede {
+    margin: 1.15rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .hint {
+    margin: 0.85rem 0 0;
+    font-size: 1rem;
+    color: #7c8ca0;
+  }
+
+  /* ---------- legend ---------- */
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.75rem;
+  }
+
+  @media (min-width: 760px) {
+    .legend {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .leg {
+    padding: 1.15rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    transition: border-color 0.4s ease, background 0.4s ease;
+  }
+
+  .leg p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  .leg-tag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #97a6b8;
+  }
+
+  .leg-after {
+    background: #fbfdff;
+  }
+
+  .wf.all-on .leg-after {
+    border-color: #bcdcfb;
+    background: linear-gradient(180deg, #f6fbff 0%, #eef6ff 100%);
+  }
+
+  .wf.all-on .leg-after .leg-tag {
+    color: var(--blue);
+  }
+
+  .wf.all-on .leg-before {
+    opacity: 0.55;
+  }
+
+  /* ---------- tray ---------- */
+
+  .tray {
+    margin-top: 2.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f5f8fc 100%);
+    transition: box-shadow 0.3s ease;
+  }
+
+  @media (min-width: 900px) {
+    .tray {
+      padding: 1.75rem 1.9rem 1.6rem;
+    }
+  }
+
+  .tray.nudge {
+    box-shadow: 0 0 0 3px rgba(17, 103, 204, 0.22);
+  }
+
+  .tray-label {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .caps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+    gap: 0.75rem;
+    margin: 1.15rem 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 700px) {
+    .caps {
+      grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .tray {
+      padding: 1.2rem 1rem 1.15rem;
+    }
+
+    .cap {
+      padding: 0.8rem 0.8rem 0.9rem;
+    }
+
+    .cap-desc {
+      font-size: 0.75rem;
+    }
+  }
+
+  .cap {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    padding: 0.9rem 0.95rem 1rem;
+    border: 1px solid #dee7f2;
+    border-radius: 13px;
+    background: #fff;
+    font-family: var(--font-ui);
+    cursor: grab;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .cap:hover {
+    border-color: #b9d3ef;
+    box-shadow: 0 12px 26px -22px rgba(7, 27, 56, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .cap:active {
+    cursor: grabbing;
+  }
+
+  .cap[aria-pressed="true"] {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(17, 103, 204, 0.15);
+  }
+
+  .cap-ico {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #eaf3ff;
+    color: var(--blue);
+  }
+
+  .cap[aria-pressed="true"] .cap-ico {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .cap-ico svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .cap-name {
+    display: block;
+    margin-top: 0.65rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .cap-desc {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--slate);
+  }
+
+  .tray-help {
+    margin: 1.1rem 0 0;
+    font-size: 0.8125rem;
+    color: #7f8fa3;
+  }
+
+  /* ---------- tracker ---------- */
+
+  .tracker {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    counter-reset: none;
+  }
+
+  .tracker li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.8125rem;
+    color: var(--slate);
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+
+  .t-mark {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #cdd9e7;
+    flex: none;
+    position: relative;
+  }
+
+  .tracker li.on {
+    border-color: #bcdcfb;
+    background: #f2f8ff;
+    color: var(--blue);
+  }
+
+  .tracker li.on .t-mark {
+    border-color: var(--blue);
+    background: var(--blue);
+  }
+
+  .tracker li.on .t-mark::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1.5px;
+    width: 5px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .t-name {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .tracker li.on .t-name {
+    color: var(--blue);
+  }
+
+  .t-status {
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  /* ---------- workplace ---------- */
+
+  .workplace {
+    position: relative;
+    margin-top: 1.75rem;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wf.all-on .workplace {
+    transform: scale(0.975);
+  }
+
+  .mesh {
+    position: absolute;
+    inset: -6% -4%;
+    width: 108%;
+    height: 112%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+  }
+
+  .wf.all-on .mesh {
+    opacity: 0.55;
+  }
+
+  .depts {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 620px) {
+    .depts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* 3 + 2, with the second row centred */
+  @media (min-width: 900px) {
+    .depts {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .depts > :global(.dept) {
+      grid-column: span 2;
+    }
+
+    .depts > :global(.dept:nth-child(4)) {
+      grid-column: 2 / span 2;
+    }
+
+    .depts > :global(.dept:nth-child(5)) {
+      grid-column: 4 / span 2;
+    }
+  }
+
+  /* all five in one row once there is room */
+  @media (min-width: 1240px) {
+    .depts {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .depts > :global(.dept),
+    .depts > :global(.dept:nth-child(4)),
+    .depts > :global(.dept:nth-child(5)) {
+      grid-column: auto;
+    }
+  }
+
+  /* ---------- guide ---------- */
+
+  .guide {
+    margin-top: 1.75rem;
+  }
+
+  /* the hidden attribute has to win over the display rule below */
+  .guide-card[hidden],
+  .guide[hidden],
+  .finale[hidden] {
+    display: none;
+  }
+
+  .guide-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.85rem;
+    border: 1px solid #dcebfb;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fbfdff 0%, #f3f9ff 100%);
+    animation: fade 0.5s ease both;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .guide-card {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 3rem;
+      padding: 2.25rem 2.4rem;
+      align-items: start;
+    }
+  }
+
+  .guide-card h3 {
+    margin: 0.7rem 0 0;
+    font-size: 1.5rem;
+  }
+
+  .g-blurb {
+    margin: 0.7rem 0 0;
+    font-size: 0.9688rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .g-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #dcebfb;
+  }
+
+  .g-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #dcebfb;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .g-links a:hover {
+    color: var(--blue);
+  }
+
+  .g-links svg {
+    width: 18px;
+    height: 10px;
+    flex: none;
+    color: var(--blue);
+    transition: transform 0.2s ease;
+  }
+
+  .g-links a:hover svg {
+    transform: translateX(3px);
+  }
+
+  .g-cta {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-self: start;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .g-cta:hover {
+    background: var(--blue-dark);
+  }
+
+  .g-cta svg {
+    width: 19px;
+    height: 11px;
+  }
+
+  /* ---------- finale ---------- */
+
+  .finale {
+    margin-top: 2rem;
+    padding: 2.75rem 2rem 3rem;
+    border-radius: 22px;
+    background: linear-gradient(160deg, #0a2242 0%, #071b38 60%, #06182f 100%);
+    color: #cfdcec;
+    text-align: center;
+    animation: fade 0.7s ease both;
+  }
+
+  .finale h3 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.18;
+  }
+
+  .finale p {
+    margin: 1.15rem auto 0;
+    max-width: 62ch;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #a9bcd4;
+  }
+
+  .fin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .fin-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 54px;
+    padding: 0 1.7rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .fin-cta:hover {
+    background: #1a76dd;
+  }
+
+  .fin-cta svg {
+    width: 20px;
+    height: 11px;
+  }
+
+  .replay {
+    min-height: 54px;
+    padding: 0 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 9px;
+    background: transparent;
+    color: #cfdcec;
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .replay:hover {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workplace,
+    .mesh,
+    .leg,
+    .cap,
+    .tracker li,
+    .g-links svg {
+      transition: none;
+    }
+
+    .guide-card,
+    .finale {
+      animation: none;
+    }
+
+    .cap:hover {
+      transform: none;
+    }
+
+    .wf.all-on .workplace {
+      transform: none;
+    }
+  }
+</style>

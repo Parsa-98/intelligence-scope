@@ -1,0 +1,215 @@
+---
+import Logo from "./Logo.astro";
+import { mainNav } from "../data/site.js";
+
+const { active = "" } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="shell">
+    <a href="/" class="logo-link" aria-label="Intelligence Scope, home">
+      <Logo />
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      {
+        mainNav.map((item) => (
+          <a
+            href={item.href}
+            class:list={["nav-link", { active: item.label === active }]}
+            aria-current={item.label === active ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="tools">
+      <a class="icon-btn" href="/search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.75" stroke="currentColor" stroke-width="1.7"></circle>
+          <path
+            d="M15.6 15.6 L21 21"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"></path>
+        </svg>
+      </a>
+
+      <button
+        class="icon-btn menu"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path
+            d="M3 6.5h18M3 12h18M3 17.5h18"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector(".icon-btn.menu");
+  const nav = document.getElementById("primary-nav");
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    nav?.classList.toggle("open", !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 5;
+    background: transparent;
+  }
+
+  .shell {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 14px var(--gutter);
+    min-height: 108px;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* the link sets the size; the logo clamps to it, so one rule covers
+     every breakpoint */
+  .logo-link {
+    flex: none;
+    width: 224px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    margin-left: auto;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .nav-link {
+    position: relative;
+    color: var(--navy);
+    text-decoration: none;
+    padding-bottom: 3px;
+    transition: color 0.16s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--blue);
+  }
+
+  .nav-link.active {
+    color: var(--blue);
+  }
+
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 2px;
+    background: var(--blue);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: 40px;
+    flex: none;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.16s ease;
+  }
+
+  .icon-btn:hover {
+    color: var(--blue);
+  }
+
+  .icon-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon-btn.menu {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .shell {
+      min-height: 84px;
+      padding: 12px var(--gutter);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .logo-link {
+      width: 186px;
+    }
+
+    .icon-btn.menu {
+      display: inline-flex;
+    }
+
+    .tools {
+      margin-left: auto;
+    }
+
+    .nav {
+      display: none;
+      order: 3;
+      width: 100%;
+      margin: 0 0 1rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav.open {
+      display: flex;
+    }
+
+    .nav-link {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.05rem;
+    }
+
+    .nav-link.active::after {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,444 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Arrow from "../../components/Arrow.astro";
+import { roundups, comparisons, formatDate } from "../../lib/posts.js";
+
+const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const jsonld = {
+  "@type": "CollectionPage",
+  name: "Best AI",
+  url: new URL("/best", site).href,
+  description:
+    "Roundups and head-to-head comparisons of AI tools, models and companies, with the method stated and no affiliate links.",
+};
+
+const empty = roundups.length === 0 && comparisons.length === 0;
+---
+
+<Layout
+  title="Best AI Tools, Models and Companies, Compared | Intelligence Scope"
+  description="Roundups and head-to-head comparisons of AI tools, models and companies. Every list states how it was made, what was left out, and when the facts were checked."
+  keywords="best AI tools, top LLMs, AI comparisons, best AI companies, AI tool roundup"
+  activeNav="Best AI"
+  jsonld={jsonld}
+>
+  <section class="shell page-head">
+    <p class="eyebrow">Best AI</p>
+    <h1>Which one should you actually use?</h1>
+    <p class="lede">
+      Roundups and head-to-head comparisons of AI tools, models and the
+      companies building with them. Every piece here says how it was made, what
+      was left out and why, and the date the facts were checked.
+    </p>
+  </section>
+
+  <!-- what this section promises, since that is the whole value of it -->
+  <section class="shell promise-wrap">
+    <ul class="promise">
+      <li>
+        <span class="p-num">01</span>
+        <h2>The method is on the page</h2>
+        <p>
+          Every list opens with what it was judged on. If you disagree with the
+          criteria, you can stop reading and save yourself the time.
+        </p>
+      </li>
+      <li>
+        <span class="p-num">02</span>
+        <h2>Every entry has a downside</h2>
+        <p>
+          What it is bad at, and who should skip it. A recommendation with no
+          drawbacks is an advert with the label filed off.
+        </p>
+      </li>
+      <li>
+        <span class="p-num">03</span>
+        <h2>Nothing here is paid</h2>
+        <p>
+          No affiliate links, no sponsored placements, no paid entries. If that
+          ever changes it will be at the top of the page, not the bottom.
+        </p>
+      </li>
+      <li>
+        <span class="p-num">04</span>
+        <h2>Facts carry a date</h2>
+        <p>
+          Prices and capabilities expire fast. Each piece shows when it was last
+          checked, so you know how much to trust it.
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  {
+    empty ? (
+      <section class="shell empty-wrap">
+        <div class="empty">
+          <span class="e-eyebrow">Coming soon</span>
+          <h2>The first comparisons are in progress</h2>
+          <p>
+            Two formats will appear here. <strong>Roundups</strong> — best AI
+            tools for a specific job, top language models, and the companies
+            worth knowing about — where every entry carries the same fields so
+            you can compare like with like. And <strong>head-to-heads</strong>,
+            where two or three options are put against each other on one task.
+          </p>
+          <p class="e-meanwhile">
+            Until then, the guides cover how to use these tools well, which
+            matters more than which one you pick.
+          </p>
+          <div class="e-links">
+            <a class="btn" href="/use-ai">
+              Browse the guides
+              <Arrow />
+            </a>
+            <a class="plain" href="/ai-basics">Or start with the basics</a>
+          </div>
+        </div>
+      </section>
+    ) : (
+      <>
+        {roundups.length > 0 && (
+          <section class="shell group">
+            <div class="sec-head">
+              <div>
+                <h2>Roundups</h2>
+                <p>
+                  Several options for one job, each scored on the same criteria.
+                </p>
+              </div>
+            </div>
+            <ul class="cards">
+              {roundups.map((r) => (
+                <li>
+                  <a href={r.url}>
+                    <span class="c-kind">Roundup</span>
+                    <span class="c-title">{r.title}</span>
+                    <span class="c-sum">{r.description}</span>
+                    <span class="c-foot">
+                      <span class="c-count">
+                        {(r.entries ?? []).length} compared
+                      </span>
+                      <span class="c-date">
+                        Checked {formatDate(r.checked ?? r.date)}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {comparisons.length > 0 && (
+          <section class="shell group">
+            <div class="sec-head">
+              <div>
+                <h2>Head to head</h2>
+                <p>Two or three options, one task, a straight answer first.</p>
+              </div>
+            </div>
+            <ul class="cards">
+              {comparisons.map((c) => (
+                <li>
+                  <a href={c.url}>
+                    <span class="c-kind">Head to head</span>
+                    <span class="c-title">{c.title}</span>
+                    <span class="c-sum">{c.description}</span>
+                    <span class="c-foot">
+                      <span class="c-count">
+                        {(c.contenders ?? []).map((x) => x.name).join(" vs ")}
+                      </span>
+                      <span class="c-date">
+                        Checked {formatDate(c.checked ?? c.date)}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    )
+  }
+
+  <section class="shell foot-note">
+    <div class="panel">
+      <div>
+        <h2>Knowing how to use it beats picking the right one</h2>
+        <p>
+          Most of the difference between people getting value out of these tools
+          and people giving up is not the tool. The guides cover the part that
+          actually decides it.
+        </p>
+      </div>
+      <a class="btn" href="/use-ai">
+        Read the guides
+        <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- the promise ---------- */
+
+  .promise-wrap {
+    padding-top: 3rem;
+  }
+
+  .promise {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 680px) {
+    .promise {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .promise {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .promise li {
+    background: #fff;
+    padding: 1.7rem 1.5rem 1.9rem;
+  }
+
+  .p-num {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    color: var(--cyan);
+  }
+
+  .promise h2 {
+    margin: 0.65rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  .promise p {
+    margin: 0.55rem 0 0;
+    font-size: 0.9063rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  /* ---------- empty state ---------- */
+
+  .empty-wrap {
+    padding-top: 3.5rem;
+  }
+
+  .empty {
+    max-width: 760px;
+    padding: 2.5rem 2.25rem 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  .e-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .empty h2 {
+    margin: 0.8rem 0 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  .empty p {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--slate);
+  }
+
+  .empty strong {
+    color: var(--navy);
+  }
+
+  .e-meanwhile {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    margin-top: 1.5rem !important;
+  }
+
+  .e-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .plain {
+    font-size: 0.9375rem;
+    color: var(--slate);
+    text-decoration: none;
+  }
+
+  .plain:hover {
+    color: var(--blue);
+  }
+
+  /* ---------- listings ---------- */
+
+  .group {
+    padding-top: var(--section);
+  }
+
+  .cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 760px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem 1.6rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .cards a:hover {
+    border-color: #cddcec;
+    box-shadow: 0 18px 38px -30px rgba(7, 27, 56, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .c-kind {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .c-title {
+    display: block;
+    margin-top: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .cards a:hover .c-title {
+    color: var(--blue);
+  }
+
+  .c-sum {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .c-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: auto;
+    padding-top: 1.35rem;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .c-count {
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  /* ---------- footer panel ---------- */
+
+  .foot-note {
+    padding-top: var(--section);
+  }
+
+  .panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  .panel h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    max-width: 22ch;
+  }
+
+  .panel p {
+    margin: 0.8rem 0 0;
+    max-width: 56ch;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 54px;
+    padding: 0 1.7rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--blue-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cards a {
+      transition: none;
+    }
+
+    .cards a:hover {
+      transform: none;
+    }
+  }
+</style>

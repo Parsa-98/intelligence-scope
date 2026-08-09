@@ -1,0 +1,383 @@
+INTELLIGENCE SCOPE — SIMPLIFIED HOMEPAGE + ROTATING AI SECTION
+==============================================================
+
+1. NEW LOGO
+   Your supplied logo is now the site logo, lifted off its background so it sits
+   cleanly on any colour.
+
+     public/logo.png          980 x 353, for light backgrounds
+     public/logo-on-dark.png  same artwork, white wordmark, for the navy footer
+     public/favicon.png       the network mark on its own, 256 x 256
+
+   The old 380px file is gone, so the logo is now sharp on high-DPI screens.
+   Nothing else needs changing if you later replace these files.
+
+2. SIMPLIFIED HOMEPAGE
+   The homepage is now only:
+
+     Header  →  Hero  →  Rotating AI section  →  Your AI Learning Path
+             →  Content overview (Latest / AI Basics / Deep Dives)
+             →  Newsletter  →  Footer
+
+   Removed: the interactive drag-and-drop workplace, the Practical AI card grid,
+   the separate AI Basics and Deep Dives preview blocks and the closing
+   statement. Those four sections are now one content overview, which is what
+   made the page feel heavy.
+
+3. THE ROTATING SECTION — "AI turns marketing complexity into clarity."
+   Built to match your reference image.
+
+   Stable: the glowing AI node in the middle, the three output cards on the
+   right (Create, Analyze, Decide), the headline structure.
+
+   Rotating every 5.2 seconds: the category word in the headline, the sub-line,
+   the category chip, all eight input cards on the left, and the accent colour.
+
+     Marketing          soft purple    #7B5FD6
+     Programming        teal           #0E97A6
+     Sales              warm gold      #BE7C17
+     Customer Support   soft green     #2C9166
+
+   The headline word is set in italic serif with a coloured rule under it, so it
+   reads as a deliberate editorial device rather than a highlighted link. Its
+   width animates between words, so the rest of the line does not jump.
+
+   The eight input cards drift gently, and the wires into the node have a slow
+   dash flow toward the centre. Nothing blinks or bounces.
+
+   Under the stage there are four small tabs. They are there so a visitor can
+   jump straight to the category they care about, and so the section is usable
+   with a keyboard (arrow keys move between them). Rotation pauses while the
+   pointer or keyboard focus is inside the section, and while the browser tab is
+   in the background.
+
+   With prefers-reduced-motion enabled: no drifting, no dash flow, no ripple,
+   and categories change with a plain fade.
+
+   The whole thing is driven by src/data/funnel.js. Add a category, change a
+   colour, or swap the eight task names there and the section follows — the
+   wires are generated from the same numbers the cards are positioned with, so
+   they stay aligned automatically.
+
+3b. REVISION TO THE ROTATING SECTION
+   - The four industries now sit directly under the headline, above the funnel,
+     so you see the industries and the funnel in one screen. The old row of tabs
+     at the bottom is gone.
+   - Each industry pill carries a thin countdown bar. It fills over the 5.2
+     seconds the category is on screen, which is what tells a visitor the
+     section is running by itself rather than waiting for a click.
+   - It no longer pauses when the mouse is over it. It only pauses while
+     somebody is tabbing through the pills with a keyboard, and while the
+     browser tab is in the background.
+   - The category word is capitalised properly now: Marketing, Programming,
+     Sales, Customer Support.
+   - The rule under that word sits below the descenders instead of cutting
+     through the g and the p.
+   - The headline breaks in a fixed place, so a long category name like
+     Customer Support does not reshuffle the second line.
+   - New card transition: the outgoing cards lose their fill and shadow, blur
+     back to hollow outlines and drift left as they fade, while the incoming set
+     arrives solid, staggered 55ms apart. The connector lines dim through the
+     swap and come back with the new set.
+
+3c. SPACING AND MOVEMENT
+   - The header now has 14px of clear space above and below the logo. The new
+     artwork is taller than the old one, so at the previous header height it was
+     sitting flush against the top of the page.
+   - The logo size is now set by its link rather than baked into the image, so
+     one rule handles desktop (224px) and mobile (186px). Nothing needs a
+     duplicate width any more.
+   - The eight input cards drift on three different paths at three different
+     speeds, offset per card, so they read as floating rather than pinned. About
+     6-7px of travel on each axis over 6-8 seconds. Only the left-hand cards
+     move; the AI node and the output cards stay put.
+
+4. LEARNING PATH
+   Understand → Use → Build → Improve, now with each step linked:
+   /ai-basics, /use-ai, /use-ai/operations, /deep-dives.
+
+5. CONTENT OVERVIEW
+   One clean three-column section. Each column has a description, three article
+   links and a CTA into its section. Latest shows the three newest pieces, and
+   the other two columns skip anything already listed, so no article is linked
+   twice on the page.
+
+6. FOOTER
+   Explore now includes Use AI, so the ten guide pages stay reachable from every
+   page on the site. Advertise is still out of the nav and footer; the page
+   itself remains, linked from Contact.
+
+WHAT IS STILL THERE
+-------------------
+The ten Use AI guides (/use-ai and the nine guides under it) are untouched and
+still linked from the footer and the learning path. Latest, AI Basics, Deep
+Dives, the fourteen articles and every legal page are unchanged.
+
+STILL TO DO BEFORE LAUNCH
+-------------------------
+- Replace every example.com address (Contact, Advertise, Write for Us, legal).
+- Point the newsletter form action at your email provider.
+- Real social URLs in src/data/site.js.
+- Your real domain in astro.config.mjs and public/robots.txt.
+- Have a lawyer read the legal pages. They are plain-language templates.
+
+
+================================================================
+PUBLISH PASS — CONTACT FORM, ABOUT, AND A HONEST-CLAIMS SWEEP
+================================================================
+
+CONTACT
+  /contact is now a working form rather than a list of addresses. It runs on
+  Netlify Forms: no server, no third-party script, and no address for scrapers
+  to harvest. Submissions appear in your Netlify dashboard under Forms.
+
+  ONE THING TO SWITCH ON AFTER THE FIRST DEPLOY:
+    Netlify -> Site configuration -> Forms -> Form notifications -> Add
+    notification -> Email notification. Point it at your inbox. Until you do,
+    submissions are collected but nothing tells you they arrived.
+
+  Both forms redirect to /thanks, a new page that is noindex and kept out of the
+  sitemap.
+
+  The newsletter box was posting to "#" and losing every signup. It is now a
+  Netlify form too, so subscribers are actually captured.
+
+  intelligencescopeinfo@gmail.com appears once on the whole site, on the contact
+  page, as an alternative for people who prefer email. Every example.com address
+  is gone.
+
+ABOUT
+  Rewritten around why the site exists: artificial intelligence is changing how
+  ordinary work gets done and most people have had no fair chance to understand
+  it, so the site exists to raise what people know and help them use it well.
+  The old claim that the site is "funded by advertising, sponsorship and reader
+  support" is gone, because none of that is true.
+
+CLAIMS THAT WERE NOT TRUE, NOW FIXED
+  - Cookie policy declared analytics and advertising cookies. The site sets no
+    cookies at all. The page now says so, and names the only two third parties
+    involved in loading a page (Netlify and Google Fonts).
+  - Privacy policy listed an analytics provider and an email provider that do
+    not exist. It now describes what actually happens: nothing is collected if
+    you only read.
+  - The advertise page sold advertising the site does not sell. Removed, with a
+    301 to /contact.
+  - The affiliate disclosure described affiliate links the site does not use.
+    Removed, with a 301 to /editorial-policy, and the editorial policy now
+    states plainly that no link on the site earns a commission.
+  - Four footer social icons pointed at "#". Removed until the accounts exist.
+    Add them back in src/data/site.js and the row reappears on its own.
+  - Write for Us promised a fee per piece and a five-working-day reply. Both
+    softened to what you can actually commit to.
+  - Six pages carried visible "Before launch:" notes meant for you, not for
+    readers. All removed.
+
+  The editorial policy now says how AI is used in producing the site, and that
+  nothing is published without a person reading it and taking responsibility for
+  it. That sentence is a commitment you are making to readers. Read each article
+  before it goes live.
+
+TWO BUGS FOUND WHILE CHECKING
+  - Astro's HTML compressor was deleting the space between a word and a link
+    that followed it, so twelve places across the site read like
+    "the address isintelligencescopeinfo@gmail.com". Compression is now off.
+  - /thanks and /search are noindex but were still listed in the sitemap. The
+    sitemap now filters them out.
+
+STILL TO DO BEFORE LAUNCH
+  - Switch on the Netlify form notification (above).
+  - Put your real domain in astro.config.mjs and public/robots.txt.
+  - Add your social profiles to src/data/site.js when you have them.
+  - Have a lawyer read the three legal pages. They are plain-language templates
+    written to match what the site actually does, not legal advice, and they do
+    not name a governing jurisdiction.
+
+
+================================================================
+RESTRUCTURE — FIVE SECTIONS
+================================================================
+
+NAVIGATION
+  Home - AI Basics - Deep Dives - Best AI - Guides - AI News - search
+
+  The order runs from most evergreen to most perishable: understand it, go
+  deeper, choose a tool, apply it, keep up.
+
+LATEST IS GONE
+  It listed everything newest first, which duplicated the cluster pages and
+  answered no question a reader actually has. /latest and /articles now
+  redirect to /news.
+
+  Two articles were only reachable from Latest, because they sat in an
+  "Analysis" cluster that had no hub of its own. Both moved into Deep Dives, so
+  nothing is orphaned. Deep Dives now has eight articles, AI Basics six.
+
+USE AI IS NOW CALLED GUIDES
+  Same ten pages, same URLs. Only the label changed, in the nav, the footer and
+  the breadcrumbs. The URLs keep /use-ai because that is the phrase people
+  search for, and there was nothing to gain from breaking ten working links.
+
+NEW: AI NEWS  (/news)
+  A dated hub with its own layout. The newest piece leads, the rest are grouped
+  by month. Each article carries a topic label, a prominent date, and an
+  optional primary-source box at the foot linking the thing itself rather than
+  somebody's summary of it.
+
+NEW: BEST AI  (/best)
+  One hub, two article types.
+
+  Roundups (/best/<slug>) are built from fields rather than markup. You fill in
+  the entries and the page builds the at-a-glance table, the numbered list and
+  the schema markup itself. Every entry has the same four fields, including
+  "what it is bad at" and "who should skip it", so a list where nothing has a
+  downside is not possible to publish by accident.
+
+  Head-to-heads (/compare/<slug>) open with a verdict box — the answer before
+  the detail — then the method, then a side-by-side table built from the
+  frontmatter.
+
+  Both carry a visible "facts checked" date and a "no affiliate links" badge.
+  The hub itself opens with the four things the section promises, because that
+  promise is the only reason to read a roundup here rather than anywhere else.
+
+  /compare on its own redirects to /best.
+
+EMPTY STATES
+  Both new hubs have no articles yet, so both have a proper empty state that
+  explains what will appear and points at the sections that do have content.
+  They read as deliberate rather than broken. As soon as you add the first
+  file, the listing replaces it automatically.
+
+HOMEPAGE
+  The content overview is now AI Basics, Deep Dives and Guides in three
+  columns, with Best AI and AI News as two wider cards beneath. Every section
+  has a route in from the homepage without crowding it.
+
+ONE BUG FOUND WHILE BUILDING
+  The roundup layout used a CSS class called "skip" for the "who should skip
+  it" field. That collides with the site-wide skip-to-content link, which is
+  positioned off-screen at -9999px — so the third field of every entry was
+  invisible. Renamed.
+
+PUBLISHING
+  See PUBLISHING.md. It has a copy-paste template for each of the four content
+  types, what every field does, and the mistakes that break a page.
+
+
+================================================================
+ARTICLE STYLE PASS — SIX NEW PIECES, AND ONE HOUSE FORMAT
+================================================================
+
+WHAT CHANGED, IN ONE LINE
+  Every article on the site now carries the same four pieces of furniture, and
+  six new articles were written in that format: four in AI News and two in
+  Best AI.
+
+THE HOUSE ARTICLE FORMAT
+  Four things now appear on every published piece, in every section.
+
+  1. A contents list, built automatically from the article's own headings. It
+     appears once a piece has more than two sections. Nothing to maintain.
+  2. "The short version" box above the article, from a takeaways: list in the
+     file. Four or five sentences that stand on their own.
+  3. At least one table, in the body, where a comparison does work that prose
+     does badly. On a phone the table scrolls sideways instead of squashing.
+  4. A frequently asked questions block at the foot, from an faq: list. These
+     also become FAQ structured data, which is how they can show up directly
+     in a search result.
+
+  All twenty pieces on the site now have all four. That is 14 explainers, 4
+  news pieces and 2 roundups.
+
+CHARTS
+  There is now a chart system. Charts live in public/img/charts as SVG, are
+  generated from one script so they all look like the same publication, and
+  carry their source line inside the image so the chart is still honest if
+  somebody screenshots it.
+
+  Nine pieces carry a chart. Every figure in every chart was read at its source
+  before it was drawn. Where a bar is our own calculation rather than a
+  published number, the caption says so.
+
+FOUR NEWS ARTICLES  (/news)
+  - The EU Just Moved Its Biggest AI Deadline
+  - What Claude Opus 5 Changes For Developers
+  - Prompt Injection Still Breaks AI Agents
+  - The Numbers Behind The 2026 AI Index
+
+  Each links its primary source rather than somebody's summary of it, and each
+  links down into the evergreen explainer that outlives it.
+
+TWO ROUNDUPS  (/best)
+  - Best Large Language Models For Real Work
+    Eight models, with prices read off Anthropic's, OpenAI's, Google's and
+    DeepSeek's own pricing pages on 9 August 2026 rather than off an
+    aggregator. Three charts. The spine of the piece is a point almost nobody
+    makes: a price per token is not a price per word, and Anthropic's own
+    documentation says its newer models produce about 30% more tokens for the
+    same text.
+
+  - Best Ways To Hire AI Development Help
+    Seven kinds of partner, from a large consultancy to hiring in house, each
+    with what it is good at, what it is bad at and who should skip it.
+
+A DECISION YOU SHOULD KNOW ABOUT
+  You asked for listicles in the style of Azumo's "top Python development
+  companies" piece. That piece ranks named companies with their headquarters,
+  team size, hourly rate and Clutch rating in a table.
+
+  I did not write that version, and here is why. I cannot verify a private
+  company's team size, rates, client list or review score from outside it.
+  Every named list of AI development companies I examined was built either from
+  the companies' own marketing or from a directory those companies pay to
+  appear in. Publishing one would have meant asserting facts I had not checked,
+  against your instruction not to add any wrong details.
+
+  So the article ranks the seven kinds of partner instead, and says on the page
+  why there are no company names on it. That section is one of the strongest
+  parts of the piece, because it is the thing every competing article will not
+  say.
+
+  If you want a named version later, it can be done honestly, but it needs
+  sourcing you supply or approve: firms you have worked with, references you
+  can reach, or a directory that publishes an auditable methodology.
+
+TWO BUGS FOUND WHILE CHECKING
+  - Tables pushed the whole page sideways on a phone. The table had a minimum
+    width that stayed in force inside its own scroll area, so instead of the
+    table scrolling, the page did. Every article page overflowed at 390px.
+    Fixed, and the audit now checks for it on every piece.
+  - The article grid used a 1fr column, which lets a wide child stretch the
+    track. Three articles still overflowed by about 25px after the first fix.
+    Now minmax(0, 1fr), which caps it.
+
+SMALLER THINGS
+  - Em dashes are gone from every article. The house style uses commas and full
+    stops, and the audit fails the build if one comes back.
+  - About said the site does not publish "roundups of tools nobody has actually
+    used", which contradicted the new Best AI section. Rewritten to describe
+    what the section actually promises, including that it says plainly when it
+    is relying on a vendor's own numbers.
+  - About still called the guides "Use AI guides" after the nav was renamed.
+  - PUBLISHING.md documents the furniture, the chart rules and the two new
+    house rules. SEO-MAP.md has the keyword map for the six new pieces and the
+    cannibalisation check against the existing ones.
+
+WHAT WAS CHECKED BEFORE THIS SHIPPED
+  Three audit scripts, all passing with zero failures:
+  - 20 pieces each have 4+ takeaways, 4+ FAQ answers, a table, valid JSON-LD
+    with FAQPage, working charts with real alt text and captions, no em dashes,
+    no placeholder text, no overflow at 390px, and every internal link live.
+  - 26 pages: unique titles and descriptions, one h1, canonical present, the
+    email appearing exactly once on the whole site, forms wired, redirects
+    working, no orphaned articles, sitemap correct.
+  - The homepage: section order, nav order, the rotating section, auto
+    rotation, reduced motion, and no overflow at six widths.
+
+STILL TO DO BEFORE LAUNCH
+  - Switch on the Netlify form notification.
+  - Your real domain in astro.config.mjs and public/robots.txt.
+  - Social URLs in src/data/site.js when the accounts exist.
+  - A lawyer on the three legal pages.
+  - Diary 1 September 2026. The Best AI roundup names a price change on that
+    date, and the page needs rechecking when it happens.

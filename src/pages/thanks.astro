@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Arrow from "../components/Arrow.astro";
+---
+
+<Layout
+  title="Thank You | Intelligence Scope"
+  description="Your message has been received."
+  noindex={true}
+  newsletter={false}
+>
+  <section class="shell wrap">
+    <span class="tick" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="m5 12.5 4.5 4.5L19 7.5"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </span>
+
+    <h1>Thank you</h1>
+    <p class="lede">
+      That has come through. If it was a correction, it goes to the top of the
+      pile.
+    </p>
+
+    <div class="links">
+      <a class="btn" href="/">
+        Back to the homepage
+        <Arrow />
+      </a>
+      <a class="plain" href="/ai-basics">Read something instead</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 620px;
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+
+  .tick {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #e8f5ef;
+    color: #1f9d64;
+  }
+
+  .tick svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .lede {
+    margin: 1.15rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 54px;
+    padding: 0 1.7rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--blue-dark);
+  }
+
+  .plain {
+    font-size: 0.9375rem;
+    color: var(--slate);
+    text-decoration: none;
+  }
+
+  .plain:hover {
+    color: var(--blue);
+  }
+</style>

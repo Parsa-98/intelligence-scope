@@ -1,0 +1,149 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const sections = [
+  { id: "tutor", label: "Use AI as a Tutor" },
+  { id: "research", label: "Research With AI" },
+  { id: "summaries", label: "Summarize With AI" },
+  { id: "skills", label: "Learn New Skills With AI" },
+  { id: "trap", label: "The comprehension trap" },
+];
+---
+
+<Guide
+  title="How to Use AI to Learn Faster: Tutoring, Research and Real Skills"
+  description="How to use AI as a tutor, research partner and summarizer without undermining your own understanding, and the fluency trap to watch out for."
+  keywords="how to use AI to learn, AI tutor, learning with AI, AI study help, summarize with AI"
+  eyebrow="Learn faster"
+  heading="Learn Faster With AI"
+  lede="An explainer that never runs out of patience and will answer the same question five different ways is a real advance in learning. It also makes it very easy to feel like you understand something you do not."
+  image="/img/use/learn.svg"
+  sections={sections}
+  reading={["what-is-artificial-intelligence", "how-language-models-work", "what-is-machine-learning"]}
+>
+  <p>
+    The best thing about learning with a model is that you can ask the stupid
+    question. Not the question you would ask a colleague after rehearsing it,
+    but the one that reveals you missed something three steps back. There is no
+    social cost, so you ask it, and that is where most learning stalls.
+  </p>
+  <p>
+    The worst thing is that a clear explanation feels like understanding, and it
+    is not. This guide covers both.
+  </p>
+
+  <h2 id="tutor">Use AI as a Tutor</h2>
+  <p>
+    A tutor is not a lecturer. If you only ask for explanations, you are getting
+    a very patient textbook. The value comes from the two things a textbook
+    cannot do: adapt to what you already know, and test you.
+  </p>
+  <p>
+    Adaptation is a matter of telling it where you are. &ldquo;Explain gradient
+    descent&rdquo; gets a generic answer. &ldquo;I understand functions and
+    basic calculus but have never studied optimization &mdash; explain gradient
+    descent and tell me which part usually confuses people&rdquo; gets something
+    aimed at you.
+  </p>
+  <p>
+    Testing is the part people skip. Ask it to quiz you before it explains
+    anything more. Ask it to give you a problem, wait for your answer, and tell
+    you what your mistake reveals about your model of the subject. Explain the
+    idea back in your own words and ask what you got wrong &mdash; this is the
+    single highest-value prompt in learning, because attempting the explanation
+    is what shows you the hole.
+  </p>
+  <p>
+    Also useful: ask for the same concept three ways &mdash; formally, by
+    analogy, and by worked example. Different explanations fail for different
+    people, and you can cycle until one lands.
+  </p>
+
+  <h2 id="research">Research With AI</h2>
+  <p>
+    For learning, the goal is a map before the details: what are the main ideas
+    in this field, how do they relate, what is settled and what is contested,
+    what should I read first and what should wait.
+  </p>
+  <p>
+    Models are good at that shape, and the reason is worth knowing &mdash; the
+    structure of a well-established field is repeated across a huge amount of
+    text, so it is well represented. Specific facts, dates, figures and
+    attributions are not, and that is where errors appear.
+  </p>
+  <p>
+    So use it for orientation and named sources for detail. Ask what to read,
+    then read it. Ask what a critic of this view argues, then find the critic.
+    A model is an excellent guide to the terrain and an unreliable citation.
+  </p>
+  <p>
+    One habit worth forming: when it states something surprising, ask how
+    confident it is and what would change the answer. The response is not a
+    calibrated probability, but the reasoning it produces usually reveals
+    whether the claim is well-supported or improvised.
+  </p>
+
+  <h2 id="summaries">Summarize With AI</h2>
+  <p>
+    Summarising is reliable when the source is in the prompt and unreliable when
+    the model is recalling something it read during training. Paste the text.
+  </p>
+  <p>
+    For learning specifically, the useful summary is not the shortest one. Ask
+    for the argument the author is making and the evidence given for it; the
+    three claims a critical reader should check; the terms assumed but not
+    defined; and what the piece does not address.
+  </p>
+  <p>
+    That last question is the one that turns a summary into thinking. A
+    conventional précis flattens a text into its most agreeable form; asking
+    what is missing keeps it in view as an argument someone made.
+  </p>
+  <p>
+    And a summary is not a substitute for the source when the source is what you
+    are trying to learn from. Use it to decide what to read closely, and to
+    check your reading afterwards.
+  </p>
+
+  <h2 id="skills">Learn New Skills With AI</h2>
+  <p>
+    Skills are different from knowledge: you cannot acquire them by reading a
+    good explanation. The model's role is scaffolding around your own practice.
+  </p>
+  <p>
+    What works well: producing a sequence &mdash; what to learn in what order,
+    and how to tell when you are ready to move on. Generating exercises at your
+    level, endlessly, which is usually the constraint. Reviewing what you
+    produced and pointing at the specific weakness rather than praising it.
+    Being the thing you explain your work to, which forces you to articulate it.
+  </p>
+  <p>
+    What does not work is letting it produce the artifact. If you want to learn
+    to write, having it write is exactly the wrong use. If you want to learn to
+    code, reading generated code teaches you far less than writing broken code
+    and fixing it. The friction is not an obstacle to the learning; in a lot of
+    cases it <em>is</em> the learning.
+  </p>
+  <p>
+    A reasonable rule: use it before and after the effort, not instead of it.
+  </p>
+
+  <h2 id="trap">The comprehension trap</h2>
+  <p>
+    This is the thing to watch for. Language models produce fluent, confident,
+    well-organized prose, and reading fluent prose about a difficult subject
+    creates a strong feeling of understanding. The feeling is not evidence.
+  </p>
+  <p>
+    The test is straightforward and slightly uncomfortable: close the window and
+    explain it. If you cannot, you read an explanation rather than learned
+    something. Do that check often enough and the tool becomes genuinely
+    powerful, because you find the gaps immediately instead of at the point
+    where somebody asks you a question.
+  </p>
+  <p>
+    Start with <a href="/ai-basics">AI Basics</a> if you want to apply this to
+    understanding AI itself &mdash; the fundamentals are ordered so each piece
+    builds on the last.
+  </p>
+</Guide>
