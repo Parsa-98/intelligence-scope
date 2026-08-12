@@ -1,6 +1,30 @@
 # Intelligence Scope — command sheet
 
-Run everything below in a VS Code terminal opened inside your `my-site` folder.
+Run everything below in a terminal opened inside your `my-site` folder. On
+Windows that is PowerShell in VS Code. On a Mac it is Terminal. The commands
+themselves are the same on both.
+
+**On a Mac**, use `studio.command` and `dev.command` where this sheet says
+`studio.bat`. Everything else is identical. Moving between machines is covered
+in `MOVING-TO-A-MAC.md`.
+
+---
+
+## 0. The easy way, Studio
+
+Double-click `studio.bat` in this folder, or `studio.command` on a Mac. A window opens and your browser goes
+to `localhost:4400`.
+
+From there, **Add articles** takes both the zip packages and loose `.md` files,
+in any mix, as many at once as you like. It files each one where it belongs and
+tells you what it did. You can also edit any article's title, description,
+takeaways, questions or body in a form, see the house checks on what you wrote,
+and publish with one button. You never need to extract a zip by hand again.
+
+It edits the real files, so keep `npm run dev` running in a terminal and
+`localhost:4321` updates as you save.
+
+Everything below still works and is what Studio runs underneath.
 
 ---
 

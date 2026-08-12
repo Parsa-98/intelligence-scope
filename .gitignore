@@ -1,24 +1,20 @@
-# build output
-dist/
-
-# generated types
-.astro/
-
-# dependencies
+# Installed packages. Hundreds of megabytes, and npm install rebuilds them
+# from package-lock.json on any machine, so they never belong in git.
 node_modules/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# The built site. Netlify builds this itself from the source, so a copy in
+# git is just noise that makes every change look bigger than it is.
+dist/
+.astro/
 
-# environment variables
-.env
-.env.production
+# Articles taken off the site with the Remove button. They stay on the
+# machine that removed them.
+_removed/
 
-# macOS-specific files
+# Operating system clutter
 .DS_Store
+Thumbs.db
 
-# jetbrains setting folder
-.idea/
+# Local settings, if you ever add any
+.env
+.env.local
