@@ -1,0 +1,73 @@
+THE PREVIEW NOW STARTS ITSELF
+=============================
+
+You were missing a second program, not a setting.
+
+There are two addresses, and neither is a real website. Both run on your own
+laptop, and both only exist while their program is running.
+
+  localhost:4400   Studio, the editor.      This was working.
+  localhost:4321   the preview of your site. This was not running, so the
+                   browser said it could not be reached. There was nothing
+                   there to answer it.
+
+Rather than have you remember to start a second thing, Studio now does it.
+
+  Look at the top right of Studio. Next to Publish there is now PREVIEW with a
+  small dot beside it.
+
+    green   your site is running. Click it to open the site.
+    grey    it is not running. Click it, then press Start the preview.
+
+  Give it a few seconds. The dot turns green, and localhost:4321 works.
+
+If it ever refuses to start, the Preview screen shows exactly what it printed,
+in a black panel on the page. You do not have to go hunting in a window.
+
+
+PUTTING IT IN
+=============
+
+  1. Right-click the zip, Extract All, Extract.
+  2. Open the folder it made. You should see studio.bat, dev.bat and a tools
+     folder.
+  3. Select everything in there and copy it.
+  4. Open C:\Users\parsa\Documents\my-site and paste.
+  5. When Windows asks, choose Replace the files in the destination.
+  6. Close the black Studio window if one is open, then double-click
+     studio.bat again so it picks up the new version.
+
+Your browser opens by itself. Click Preview, press Start, and you are done.
+
+
+WHAT ELSE CHANGED
+=================
+
+  studio.bat         Checks Node is installed and that it is in the right
+                     folder before starting, and says in plain words if either
+                     is wrong. It no longer opens the browser before the
+                     program is ready, which is what made the browser claim
+                     nothing was there while Studio was actually fine.
+
+  dev.bat            NEW. Starts the preview on its own, if you ever want it in
+                     its own window instead of through Studio. You should not
+                     need it now.
+
+  CHECK-STUDIO.bat   Only if something refuses to start at all. It looks at
+                     your setup, writes studio-check.txt to your Desktop, and
+                     changes nothing.
+
+  The guide inside Studio now explains the two addresses properly, and the
+  troubleshooting table covers "cannot be reached".
+
+
+ONE THING WORTH KNOWING
+=======================
+
+Closing Studio does not stop the preview. Astro keeps it running in the
+background on purpose, and Studio finds it again the next time it starts, which
+is why the dot may already be green. If you want it genuinely stopped, use
+Stop it on the Preview screen.
+
+Your live site at intelligence-scope.netlify.app is a separate thing and none
+of this affects it. It stays up whether your laptop is on or off.

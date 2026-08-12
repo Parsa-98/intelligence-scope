@@ -13,9 +13,10 @@
  */
 
 import http from "node:http";
+import net from "node:net";
 import fs from "node:fs";
 import path from "node:path";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -408,6 +409,99 @@ function buildNew({ section, title, markdown, slug, replace }) {
   return { rel, url: cfg.urlBase + name, replaced: existed };
 }
 
+/* ------------------------------------------------------------------ preview
+   The preview at 4321 is a second program, npm run dev, and forgetting to
+   start it is the single most confusing thing about this setup: Studio works,
+   the site does not, and nothing says why. So Studio starts it, watches it,
+   and shows what it printed. */
+const DEV_PORT = 4321;
+let devProc = null;          // set only when this Studio started it
+let devLog = [];             // what npm printed, newest last
+const note = (s) => {
+  for (let line of String(s).split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    line = line.replace(/\u001b\[[0-9;]*m/g, "");        // colour codes
+    // Astro reports some things as a line of JSON. Show the sentence in it,
+    // not the wrapper, because this pane is read by a person.
+    const t = line.trim();
+    if (t.startsWith("{") && t.endsWith("}")) {
+      try { const o = JSON.parse(t); if (o && o.message) line = o.message; } catch { /* leave it as it came */ }
+    }
+    for (const part of line.split(/\r?\n/)) if (part.trim()) devLog.push(part.replace(/\s+$/, ""));
+  }
+  if (devLog.length > 300) devLog = devLog.slice(-300);
+};
+
+/* Ask the port, not the page. Fetching / would make Astro compile the homepage
+   on the spot, which on a cold start takes longer than any sensible timeout and
+   made a perfectly healthy preview look dead. A socket that opens is proof
+   enough that something is listening. */
+function probeDev() {
+  return new Promise((resolve) => {
+    const s = net.connect({ host: "127.0.0.1", port: DEV_PORT });
+    const done = (v) => { s.destroy(); resolve(v); };
+    s.setTimeout(800);
+    s.on("connect", () => done(true));
+    s.on("timeout", () => done(false));
+    s.on("error", () => done(false));
+  });
+}
+
+function startDev() {
+  if (devProc) return { already: true };
+  devLog = [];
+  note("Starting the preview. The first run installs packages and takes a minute.");
+  try {
+    devProc = spawn("npm", ["run", "dev"], {
+      cwd: SITE,
+      shell: process.platform === "win32",   // npm is npm.cmd on Windows
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch (e) {
+    note("Could not start it: " + (e.message || e));
+    note("That normally means Node is not installed. nodejs.org, the LTS button.");
+    devProc = null;
+    return { error: true };
+  }
+  devProc.stdout.on("data", (b) => note(b.toString()));
+  devProc.stderr.on("data", (b) => note(b.toString()));
+  devProc.on("error", (e) => {
+    note("Could not start it: " + (e.message || e));
+    note("That normally means Node is not installed. nodejs.org, the LTS button.");
+    devProc = null;
+  });
+  /* Astro hands the dev server off to a background process and then exits, so
+     the command finishing is not the server stopping. Ask the port before
+     saying anything, or a working preview gets reported as dead. */
+  devProc.on("exit", async (code) => {
+    devProc = null;
+    const up = await probeDev();
+    if (up) note("Ready. The preview is running at http://localhost:" + DEV_PORT);
+    else if (code) note(`It did not start. Error code ${code}. The lines above say why.`);
+    else note("The preview stopped.");
+  });
+  return { started: true };
+}
+
+function stopDev() {
+  if (devProc) {
+    const pid = devProc.pid;
+    if (process.platform === "win32") execFile("taskkill", ["/pid", String(pid), "/t", "/f"], () => {});
+    else { try { devProc.kill(); } catch {} }
+    devProc = null;
+  }
+  // and the background one Astro left behind
+  execFile(process.platform === "win32" ? "npx.cmd" : "npx", ["astro", "dev", "stop"],
+    { cwd: SITE, shell: process.platform === "win32" }, () => {});
+  note("Stopping.");
+  return { stopped: true };
+}
+
+/* Closing Studio deliberately does not stop the preview. Astro's dev server is
+   built to keep running on its own, Studio notices it on the next start and
+   shows it as green, and killing something the user may have started by hand
+   would be worse than leaving it. Stop it from the Preview screen. */
+
 /* ------------------------------------------------------------------ git */
 const git = (args) =>
   new Promise((resolve) => {
@@ -571,6 +665,20 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, site: domain });
     }
 
+    if (url.pathname === "/api/dev") {
+      if (req.method === "GET") {
+        const up = await probeDev();
+        return send(res, 200, { running: up, ours: !!devProc, port: DEV_PORT, log: devLog.slice(-60) });
+      }
+      const d = await readBody(req);
+      if (d.action === "stop") { stopDev(); return send(res, 200, { ok: true, running: false, log: devLog.slice(-60) }); }
+      // Something may already be on 4321 from an earlier window. Do not start a
+      // second one, it would only fail on the port and confuse things further.
+      if (await probeDev()) return send(res, 200, { ok: true, running: true, ours: !!devProc, log: devLog.slice(-60) });
+      const r = startDev();
+      return send(res, 200, { ok: !r.error, ...r, log: devLog.slice(-60) });
+    }
+
     if (url.pathname === "/api/git") {
       if (req.method === "GET") {
         const s = await git(["status", "--porcelain"]);
@@ -594,11 +702,62 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+/* ------------------------------------------------------------------ startup
+   The browser is opened by the server, not by the launcher, and only once the
+   server is actually listening. Opening it first was the cause of the browser
+   saying the site could not be reached: the page loaded before, or instead of,
+   anything being there to answer it. */
+const ADDRESS = "http://localhost:" + PORT;
+
+function openBrowser(u) {
+  if (process.env.STUDIO_NO_OPEN) return;
+  const [cmd, args] =
+    process.platform === "win32" ? ["cmd", ["/c", "start", "", u]] :
+    process.platform === "darwin" ? ["open", [u]] :
+    ["xdg-open", [u]];
+  try { execFile(cmd, args, () => {}); } catch { /* no browser, no problem */ }
+}
+
+/* A missing src/pages means the launcher was run from somewhere that is not the
+   site folder. Saying so now is kinder than an empty article list later. */
+if (!fs.existsSync(PAGES)) {
+  console.log("");
+  console.log("  Studio cannot find the site.");
+  console.log("  ---------------------------------------------");
+  console.log("  It looked for:  " + PAGES);
+  console.log("");
+  console.log("  This usually means studio.bat is sitting somewhere other than");
+  console.log("  your my-site folder, or the update was extracted into a folder");
+  console.log("  inside it. Move it next to package.json and try again.");
+  console.log("");
+  process.exit(1);
+}
+
+server.on("error", (e) => {
+  console.log("");
+  if (e.code === "EADDRINUSE") {
+    console.log("  Studio is already running.");
+    console.log("  ---------------------------------------------");
+    console.log("  Something is already using port " + PORT + ", which is almost");
+    console.log("  always another Studio window you left open.");
+    console.log("");
+    console.log("  Opening the one that is already running.");
+    console.log("  If that is not it, close every black window and start again.");
+    openBrowser(ADDRESS);
+  } else if (e.code === "EACCES") {
+    console.log("  Windows blocked Studio from using port " + PORT + ".");
+    console.log("  Allow it when the firewall box appears, and start again.");
+  } else {
+    console.log("  Studio could not start: " + (e.message || e));
+  }
+  console.log("");
+});
+
+server.listen(PORT, "127.0.0.1", () => {
   console.log("");
   console.log("  Intelligence Scope Studio");
   console.log("  ---------------------------------------------");
-  console.log("  Open this in your browser:  http://localhost:" + PORT);
+  console.log("  Open this in your browser:  " + ADDRESS);
   console.log("");
   console.log("  Editing here changes the real files, so keep");
   console.log("  npm run dev running in another terminal and");
@@ -606,4 +765,5 @@ server.listen(PORT, () => {
   console.log("");
   console.log("  Press Ctrl + C to stop.");
   console.log("");
+  openBrowser(ADDRESS);
 });

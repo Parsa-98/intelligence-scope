@@ -64,6 +64,17 @@ WHAT IT DOES
                       choose one already in the site, or clear it. A preview
                       shows underneath so a broken address is obvious.
 
+  Preview             Top right, with a dot beside it. Green means your site is
+                      running at localhost:4321. Grey means it is not, and
+                      clicking it opens a screen with a Start button. Studio
+                      runs npm run dev for you and shows what it printed, so a
+                      failure appears on screen rather than in a black window
+                      you have to know to read.
+
+                      Closing Studio does not stop the preview. Astro's dev
+                      server keeps running on its own, and Studio finds it again
+                      next time it starts. Stop it from the Preview screen.
+
   Refresh             Re-reads the folder. Studio loads the article list once
                       when it starts, so if you change a file in VS Code or in
                       File Explorer, press this. It only reads, never writes.
@@ -85,3 +96,31 @@ SAFETY
 IF SOMETHING LOOKS WRONG
   Press Reload in the top left of the list. If the article list is empty,
   check that the window you started it from is still open.
+
+IF THE BROWSER SAYS THE SITE CANNOT BE REACHED
+  localhost:4400 is not a website. It is this program, running on your own
+  machine. If the program is not running, there is nothing at that address and
+  the browser says it cannot be reached. That is the whole of it.
+
+  So the fix is always the same: start it again, and read the black window.
+
+  Double-click studio.bat on Windows, or studio.command on a Mac. The window
+  now checks things before it starts and says in plain words what is wrong,
+  rather than failing quietly. The browser opens by itself once the program is
+  actually ready, so if the window is up and the browser is not, wait a second
+  and go to http://localhost:4400 yourself.
+
+  The four things that go wrong, in the order they happen:
+
+    You closed the black window          Studio stops with it. Start it again.
+    The window opened and shut instantly Node is missing. Get it from
+                                         nodejs.org, the button marked LTS,
+                                         then open a NEW window.
+    "cannot find the site"               studio.bat is not in my-site, or the
+                                         update landed in a folder inside it.
+    "already running"                    An older window is still holding the
+                                         port. It opens that one for you.
+
+  If none of that lands, double-click CHECK-STUDIO.bat. It writes a file called
+  studio-check.txt to your Desktop with the answer in it. It only looks, it
+  changes nothing.

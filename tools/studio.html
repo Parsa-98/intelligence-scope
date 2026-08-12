@@ -17,6 +17,11 @@
   header .sp{flex:1}
   header a{color:#9FC7EE;text-decoration:none;font-size:13px}
   header a:hover{color:#fff}
+  header .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;
+              background:#7C8DA6;vertical-align:middle;transition:background .2s}
+  header .dot.on{background:#39C07C}
+  header .dot.busy{background:#E9A23B;animation:pulse 1.1s infinite}
+  @keyframes pulse{50%{opacity:.35}}
   .wrap{display:grid;grid-template-columns:330px 1fr;gap:0;height:calc(100vh - 52px)}
   .side{border-right:1px solid var(--line);background:#fff;overflow-y:auto}
   .main{overflow-y:auto;padding:24px 28px 80px}
@@ -76,7 +81,7 @@
   <span class="sp"></span>
   <a href="#" id="guideTop">Guide</a>
   <a href="#" id="liveTop">Going live</a>
-  <a href="http://localhost:4321" target="_blank">Open the site</a>
+  <a href="#" id="previewTop" title="The preview of your site at localhost:4321"><span class="dot" id="previewDot"></span><span id="previewLabel">Preview</span></a>
   <a href="#" id="publishTop">Publish</a>
 </header>
 
@@ -528,11 +533,18 @@ function guideScreen() {
   + '<p class="muted" style="margin-top:2px">Everything you need, in the order you will need it. Nothing here can break your live site.</p>'
 
   + '<div class="card">'
-  + "<h3 style='font-size:16px;margin:0 0 8px'>The two windows</h3>"
-  + "<p>Studio changes the files. The preview shows you the result. You want both open.</p>"
-  + "<ul><li><b>This window</b>, at localhost:4400. Where you edit.</li>"
+  + "<h3 style='font-size:16px;margin:0 0 8px'>The two addresses</h3>"
+  + "<p>Studio changes the files. The preview shows you the result. They are two separate "
+  + "programs, which is why one can be working while the other is not.</p>"
+  + "<ul><li><b>Studio</b>, at localhost:4400. This window. Where you edit.</li>"
   + "<li><b>The preview</b>, at <a href='http://localhost:4321' target='_blank'>localhost:4321</a>. "
-  + "If it does not load, open a terminal in your my-site folder and type <code>npm run dev</code>, then leave it running.</li></ul>"
+  + "Your site as it will look.</li></ul>"
+  + "<p>You do not have to start the preview yourself. The dot beside <b>Preview</b> at the top "
+  + "of this window says whether it is running: <b>green</b> for yes, <b>grey</b> for no. Click it "
+  + "when it is grey and Studio starts it, then click it again to open the site.</p>"
+  + "<p>If the browser ever says localhost:4321 cannot be reached, that grey dot is the reason. "
+  + "The address is not a website out on the internet, it is a program on this laptop, and when the "
+  + "program is not running there is nothing there to answer.</p>"
   + "<p>Save in Studio and the preview updates about a second later. You do not need to refresh it.</p>"
   + "</div>"
 
@@ -643,7 +655,8 @@ function guideScreen() {
   + g("When something looks wrong")
   + "<table><tr><th>What you see</th><th>What to do</th></tr>"
   + "<tr><td>The list is empty</td><td>The window Studio started from was closed. Start it again.</td></tr>"
-  + "<tr><td>The preview will not load</td><td>Open a terminal in my-site and type npm run dev.</td></tr>"
+  + "<tr><td>localhost:4321 cannot be reached</td><td>The preview is not running. Click Preview at the top, then Start the preview.</td></tr>"
+  + "<tr><td>The preview says it will not start</td><td>Read the black panel on the Preview screen. The reason is in it.</td></tr>"
   + "<tr><td>You changed a file elsewhere and Studio has not noticed</td><td>Press Refresh.</td></tr>"
   + "<tr><td>The page is blank on the preview</td><td>Something in the settings is broken. Open the Checks tab.</td></tr>"
   + "<tr><td>Publish says something went wrong</td><td>Nothing was published. Send me the message.</td></tr></table>"
@@ -738,6 +751,80 @@ window.addEventListener("drop", (e) => {
     setTimeout(() => $("#zdrop").dispatchEvent(new DragEvent("drop", { dataTransfer: e.dataTransfer, bubbles: true })), 60);
   }
 });
+/* ---------------------------------------------------------------- preview
+   localhost:4321 is a second program, and when it is not running the browser
+   only ever says the site cannot be reached, which explains nothing. The dot
+   in the header is the honest answer, and the button starts it. */
+const PREVIEW = { running: false, starting: false };
+
+function paintPreview() {
+  const dot = $("#previewDot"), lab = $("#previewLabel");
+  if (!dot) return;
+  dot.className = "dot" + (PREVIEW.running ? " on" : PREVIEW.starting ? " busy" : "");
+  lab.textContent = PREVIEW.running ? "Preview is on" : PREVIEW.starting ? "Starting" : "Preview is off";
+}
+
+async function pollPreview() {
+  let r;
+  try { r = await api("/api/dev"); } catch { return; }
+  const was = PREVIEW.running;
+  PREVIEW.running = r.running;
+  if (r.running) PREVIEW.starting = false;
+  paintPreview();
+  const log = $("#devlog");
+  if (log) log.textContent = (r.log || []).join("\n") || "Nothing printed yet.";
+  if ($("#devstate") && PREVIEW.running !== was) previewScreen(true);
+}
+
+async function previewScreen(keep) {
+  if (!keep) { PREVIEW.running = (await api("/api/dev")).running; paintPreview(); }
+  const on = PREVIEW.running;
+  $("#main").innerHTML =
+    "<h2>The preview</h2>"
+    + '<div class="card"><p>This is your site as it will look, running on this laptop at '
+    + '<b>localhost:4321</b>. It is a separate program from Studio, which is why Studio can be '
+    + "working while the preview is not. Nothing here touches your live site.</p>"
+    + '<div id="devstate" class="chk ' + (on ? "ok" : "warn") + '">'
+    + (on ? "It is running. Changes you save appear a second later."
+          : "It is not running, so localhost:4321 will say it cannot be reached.")
+    + "</div>"
+    + '<div class="row" style="margin-top:14px">'
+    + (on
+        ? '<button class="primary" id="devopen">Open the site</button><button id="devstop">Stop it</button>'
+        : '<button class="primary" id="devstart">Start the preview</button>')
+    + "</div>"
+    + (on ? "" : "<p class='muted' style='margin-top:12px'>The first start of the day takes a few seconds. "
+                 + "The very first one ever takes a minute or two, because it installs what the site needs.</p>")
+    + "</div>"
+    + '<div class="card"><h3 style="margin-top:0">What it printed</h3>'
+    + '<pre id="devlog">Nothing printed yet.</pre>'
+    + "<p class='muted'>You do not need to read this. It is here so that when something "
+    + "goes wrong, the reason is on screen instead of hidden in a black window.</p></div>";
+
+  if ($("#devopen")) $("#devopen").onclick = () => window.open("http://localhost:4321", "_blank");
+  if ($("#devstop")) $("#devstop").onclick = async () => {
+    await api("/api/dev", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "stop" }) });
+    PREVIEW.running = false; paintPreview(); previewScreen(true);
+  };
+  if ($("#devstart")) $("#devstart").onclick = async () => {
+    PREVIEW.starting = true; paintPreview();
+    $("#devstate").className = "chk warn";
+    $("#devstate").textContent = "Starting. This can take a minute the first time.";
+    $("#devstart").disabled = true;
+    await api("/api/dev", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "start" }) });
+    pollPreview();
+  };
+  pollPreview();
+}
+
+$("#previewTop").onclick = (e) => {
+  e.preventDefault();
+  if (PREVIEW.running) window.open("http://localhost:4321", "_blank");
+  else previewScreen();
+};
+setInterval(pollPreview, 3000);
+pollPreview();
+
 $("#publishTop").onclick = (e) => { e.preventDefault(); publish(); };
 $("#guideTop").onclick = (e) => { e.preventDefault(); guideScreen(); };
 $("#liveTop").onclick = (e) => { e.preventDefault(); liveScreen(); };
@@ -749,10 +836,13 @@ load().then(() => {
     + '<div class="card"><p>This edits the real files in your project. Anything you save here shows up on '
     + '<a href="http://localhost:4321" target="_blank">localhost:4321</a> a second later, and gets published '
     + "by the same three git commands as always. The Publish button at the top runs them for you.</p>"
-    + "<p class='muted'>Keep <b>npm run dev</b> running in a terminal so the preview stays live. "
+    + "<p class='muted'>The dot next to <b>Preview</b> at the top says whether localhost:4321 is "
+    + "running. Green means yes. Grey means click it and Studio will start it for you. "
     + "Ctrl and S saves whatever you are editing.</p>"
-    + '<div class="row"><button id="openGuide" class="primary">Read the guide</button>'
+    + '<div class="row"><button id="openPrev" class="primary">The preview</button>'
+    + '<button id="openGuide">Read the guide</button>'
     + '<button id="openLive">Going live on your own domain</button></div></div>';
+  $("#openPrev").onclick = () => previewScreen();
   $("#openGuide").onclick = guideScreen;
   $("#openLive").onclick = liveScreen;
 });
