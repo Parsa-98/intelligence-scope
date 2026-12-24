@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title Intelligence Scope Studio
+title Thinking Gravity Studio
 cd /d "%~dp0"
 
 echo.
-echo   Intelligence Scope Studio
+echo   Thinking Gravity Studio
 echo   ---------------------------------------------
 echo.
 

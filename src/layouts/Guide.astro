@@ -17,7 +17,7 @@ const {
   faq = [],
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const here = Astro.url.pathname.replace(/\/$/, "");
 
 const readingItems = reading
@@ -31,7 +31,7 @@ const graph = {
   image: new URL(image, site).href,
   datePublished: updated,
   dateModified: updated,
-  author: { "@type": "Organization", name: "Intelligence Scope" },
+  author: { "@type": "Organization", name: "Thinking Gravity" },
   publisher: { "@id": new URL("/#organization", site).href },
   mainEntityOfPage: new URL(here || "/", site).href,
   articleSection: "Guides",

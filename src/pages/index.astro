@@ -56,11 +56,11 @@ const extras = [
   },
 ];
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "WebPage",
   "@id": new URL("/", site).href,
-  name: "Intelligence Scope",
+  name: "Thinking Gravity",
   description:
     "Understand what AI is, see what it changes in real work, and learn how to use it.",
   isPartOf: { "@id": new URL("/#website", site).href },
@@ -68,7 +68,7 @@ const jsonld = {
 ---
 
 <Layout
-  title="Intelligence Scope | Understand Artificial Intelligence"
+  title="Thinking Gravity | Understand Artificial Intelligence"
   description="Clear explanations, practical insights and useful perspectives on artificial intelligence — what it is, how it works, and how to use it in real work."
   keywords="understand artificial intelligence, AI explained, learn AI, how to use AI, AI publication"
   image={featured?.image}

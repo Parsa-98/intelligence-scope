@@ -3,8 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Change this to your real domain when you have one.
-  site: 'https://intelligence-scope.netlify.app',
+  site: 'https://thinkinggravity.com',
   integrations: [
     sitemap({
       // keep noindex pages out of the sitemap

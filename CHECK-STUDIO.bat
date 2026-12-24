@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Intelligence Scope check
+title Thinking Gravity check
 cd /d "%~dp0"
 set OUT=%USERPROFILE%\Desktop\studio-check.txt
 
@@ -8,7 +8,7 @@ echo.
 echo   Checking your setup. This changes nothing, it only looks.
 echo.
 
-> "%OUT%" echo Intelligence Scope check
+> "%OUT%" echo Thinking Gravity check
 >> "%OUT%" echo ==================================================
 >> "%OUT%" echo Run from: %cd%
 >> "%OUT%" echo.

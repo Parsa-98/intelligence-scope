@@ -1,4 +1,4 @@
-# Publishing on Intelligence Scope
+# Publishing on Thinking Gravity
 
 Everything on the site is a file. Drop a file in the right folder and the hub
 pages, previews and sitemap update themselves. There is no list to maintain.

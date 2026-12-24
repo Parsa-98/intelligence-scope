@@ -1,4 +1,16 @@
-# Netlify redirects. The trailing ! forces the rule even though Astro also
+# Netlify redirects. Rules are read from the top, and the first match wins.
+
+# Old address -> new domain. Every page on the old netlify.app address is sent
+# to the same page on thinkinggravity.com, so links and search results carry over.
+# :splat keeps the rest of the path, e.g. /about -> https://thinkinggravity.com/about
+https://intelligence-scope.netlify.app/*   https://thinkinggravity.com/:splat   301!
+http://intelligence-scope.netlify.app/*    https://thinkinggravity.com/:splat   301!
+
+# www -> bare domain
+https://www.thinkinggravity.com/*          https://thinkinggravity.com/:splat   301!
+http://www.thinkinggravity.com/*           https://thinkinggravity.com/:splat   301!
+
+# Removed or moved pages. The trailing ! forces the rule even though Astro also
 # writes a fallback HTML page at these paths, so search engines get a real 301.
 /advertise              /contact            301!
 /affiliate-disclosure   /editorial-policy   301!

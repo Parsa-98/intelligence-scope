@@ -1,4 +1,4 @@
-# Intelligence Scope - apply an update zip
+# Thinking Gravity - apply an update zip
 #
 # Put this file and update-site.bat inside your my-site folder.
 # Then, whenever you get a new zip, just double-click update-site.bat.
@@ -14,7 +14,7 @@ function Fail($msg) {
 
 $site = $PSScriptRoot
 Write-Host ""
-Write-Host "Intelligence Scope updater" -ForegroundColor Cyan
+Write-Host "Thinking Gravity updater" -ForegroundColor Cyan
 Write-Host "Site folder: $site"
 Write-Host ""
 

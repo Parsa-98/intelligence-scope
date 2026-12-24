@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://intelligence-scope.netlify.app/sitemap-index.xml
+Sitemap: https://thinkinggravity.com/sitemap-index.xml

@@ -1,4 +1,4 @@
-# Intelligence Scope — keyword map and search intent
+# Thinking Gravity — keyword map and search intent
 
 One page, one intent, one primary keyword. No two pages target the same query,
 so nothing on the site competes with itself.

@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title Intelligence Scope preview
+title Thinking Gravity preview
 cd /d "%~dp0"
 
 echo.
-echo   Intelligence Scope preview
+echo   Thinking Gravity preview
 echo   ---------------------------------------------
 echo.
 

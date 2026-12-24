@@ -2,18 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.astro";
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "ContactPage",
-  name: "Contact Intelligence Scope",
+  name: "Contact Thinking Gravity",
   url: new URL("/contact", site).href,
 };
 ---
 
 <Layout
-  title="Contact Intelligence Scope | Corrections, Tips and Questions"
-  description="Send a correction, a story tip, a reader question or a republishing request to Intelligence Scope. Use the form and we will read it."
-  keywords="contact Intelligence Scope, submit a tip, request a correction, AI publication contact"
+  title="Contact Thinking Gravity | Corrections, Tips and Questions"
+  description="Send a correction, a story tip, a reader question or a republishing request to Thinking Gravity. Use the form and we will read it."
+  keywords="contact Thinking Gravity, submit a tip, request a correction, AI publication contact"
   jsonld={jsonld}
 >
   <section class="shell page-head">
@@ -32,7 +32,7 @@ const jsonld = {
 
       <p class="alt">
         If you would rather write directly, the address is
-        <a href="mailto:intelligencescopeinfo@gmail.com">intelligencescopeinfo@gmail.com</a>.
+        <a href="mailto:info@thinkinggravity.com">info@thinkinggravity.com</a>.
         The form reaches the same place and is easier to keep track of.
       </p>
     </div>

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Intelligence Scope Studio, for macOS.
+# Thinking Gravity Studio, for macOS.
 # Double-click this file. Leave the window open while you work.
 cd "$(dirname "$0")"
 echo ""

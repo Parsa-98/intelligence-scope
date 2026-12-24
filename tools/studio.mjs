@@ -1,5 +1,5 @@
 /**
- * Intelligence Scope Studio
+ * Thinking Gravity Studio
  *
  * A small local editor for the site. It reads and writes the same markdown
  * files Astro reads, so anything saved here shows up on localhost:4321 a second
@@ -755,7 +755,7 @@ server.on("error", (e) => {
 
 server.listen(PORT, "127.0.0.1", () => {
   console.log("");
-  console.log("  Intelligence Scope Studio");
+  console.log("  Thinking Gravity Studio");
   console.log("  ---------------------------------------------");
   console.log("  Open this in your browser:  " + ADDRESS);
   console.log("");

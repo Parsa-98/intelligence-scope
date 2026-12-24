@@ -69,5 +69,5 @@ background on purpose, and Studio finds it again the next time it starts, which
 is why the dot may already be green. If you want it genuinely stopped, use
 Stop it on the Preview screen.
 
-Your live site at intelligence-scope.netlify.app is a separate thing and none
+Your live site at thinkinggravity.com is a separate thing and none
 of this affects it. It stays up whether your laptop is on or off.

@@ -4,7 +4,7 @@ import Newsletter from "../components/Newsletter.astro";
 import Footer from "../components/Footer.astro";
 
 const {
-  title = "Intelligence Scope",
+  title = "Thinking Gravity",
   description = "Clear explanations, in-depth analysis, and practical insights into artificial intelligence and the ideas shaping our future.",
   keywords = "",
   activeNav = "",
@@ -15,14 +15,14 @@ const {
   noindex = false,
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", site).href;
 const ogImage = new URL(image, site).href;
 
 const org = {
   "@type": "Organization",
   "@id": new URL("/#organization", site).href,
-  name: "Intelligence Scope",
+  name: "Thinking Gravity",
   url: site.href,
   logo: new URL("/logo.png", site).href,
   description:
@@ -35,7 +35,7 @@ const baseGraph = [
     "@type": "WebSite",
     "@id": new URL("/#website", site).href,
     url: site.href,
-    name: "Intelligence Scope",
+    name: "Thinking Gravity",
     publisher: { "@id": org["@id"] },
   },
 ];
@@ -56,7 +56,7 @@ const graph = [...baseGraph, ...extra];
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <meta property="og:site_name" content="Intelligence Scope" />
+    <meta property="og:site_name" content="Thinking Gravity" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

@@ -1,4 +1,4 @@
-INTELLIGENCE SCOPE — full site build
+THINKING GRAVITY — full site build
 =====================================
 
 INSTALL

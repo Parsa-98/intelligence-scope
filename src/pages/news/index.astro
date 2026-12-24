@@ -7,7 +7,7 @@ const months = newsByMonth(news);
 const lead = news[0];
 const rest = news.slice(1);
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "CollectionPage",
   name: "AI News",
@@ -18,7 +18,7 @@ const jsonld = {
 ---
 
 <Layout
-  title="AI News: What Changed and What It Means | Intelligence Scope"
+  title="AI News: What Changed and What It Means | Thinking Gravity"
   description="Developments in artificial intelligence, explained rather than announced. What actually changed, what it means in practice, and what to ignore."
   keywords="AI news, artificial intelligence news, AI developments explained, what AI news means"
   activeNav="AI News"

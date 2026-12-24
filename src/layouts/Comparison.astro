@@ -11,7 +11,7 @@ const more = picks.filter((p) => p.url?.replace(/\/$/, "") !== here).slice(0, 3)
 const contenders = f.contenders ?? [];
 const rows = f.rows ?? [];
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 
 const article = {
   "@type": "Article",
@@ -19,7 +19,7 @@ const article = {
   description: f.description,
   datePublished: f.date,
   dateModified: f.checked ?? f.date,
-  author: { "@type": "Organization", name: "Intelligence Scope" },
+  author: { "@type": "Organization", name: "Thinking Gravity" },
   publisher: { "@id": new URL("/#organization", site).href },
   mainEntityOfPage: new URL(here || "/", site).href,
   articleSection: "Best AI",
@@ -38,7 +38,7 @@ const jsonld = faq.length
 ---
 
 <Layout
-  title={`${f.title} | Intelligence Scope`}
+  title={`${f.title} | Thinking Gravity`}
   description={f.description}
   keywords={`${f.keyword ?? ""}${f.keywords ? ", " + f.keywords : ""}`}
   image={f.image}

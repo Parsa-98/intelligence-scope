@@ -1,4 +1,4 @@
-# Intelligence Scope — command sheet
+# Thinking Gravity — command sheet
 
 Run everything below in a terminal opened inside your `my-site` folder. On
 Windows that is PowerShell in VS Code. On a Mac it is Terminal. The commands

@@ -7,12 +7,12 @@ import { posts, formatDate } from "../lib/posts.js";
 const [lead, ...rest] = posts;
 const clusters = [...new Set(posts.map((p) => p.cluster))];
 
-const site = Astro.site ?? new URL("https://intelligence-scope.netlify.app");
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "CollectionPage",
   name: "Latest AI Articles",
   description:
-    "Every explainer, deep dive and piece of analysis published by Intelligence Scope, newest first.",
+    "Every explainer, deep dive and piece of analysis published by Thinking Gravity, newest first.",
   url: new URL("/latest", site).href,
   hasPart: posts.slice(0, 10).map((p) => ({
     "@type": "Article",
@@ -24,8 +24,8 @@ const jsonld = {
 ---
 
 <Layout
-  title="Latest AI Articles: Explainers, Deep Dives and Analysis | Intelligence Scope"
-  description="The newest AI articles from Intelligence Scope. Plain-language explainers, technical deep dives and analysis of how artificial intelligence actually works."
+  title="Latest AI Articles: Explainers, Deep Dives and Analysis | Thinking Gravity"
+  description="The newest AI articles from Thinking Gravity. Plain-language explainers, technical deep dives and analysis of how artificial intelligence actually works."
   keywords="latest AI articles, AI explainers, AI analysis, artificial intelligence guides, new AI writing"
   activeNav="Latest"
   image={posts[0]?.image}
