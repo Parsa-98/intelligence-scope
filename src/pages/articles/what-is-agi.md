@@ -7,7 +7,7 @@ topic: "AI Basics"
 date: "2026-07-22"
 updated: "2026-08-09"
 readingTime: "9 min read"
-image: "/img/art/what-is-agi.svg"
+image: "/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp"
 keyword: "what is AGI"
 keywords: "artificial general intelligence, AGI definition, narrow AI vs AGI, AGI timeline debate"
 takeaways:
@@ -40,7 +40,7 @@ The vagueness is not sloppiness on the part of whoever wrote the sentence. There
 Before getting into definitions, it helps to see how differently this technology looks depending on where you stand.
 
 <figure class="chart">
-  <img src="/img/charts/experts-vs-public.svg" alt="Grouped bar chart comparing AI experts and the US public on excitement, expected personal benefit and expected effect on jobs, with experts far more positive on all three" width="680" height="338" loading="lazy" />
+  <img src="/img/illustrations/charts/experts-vs-public.svg" alt="Grouped bar chart comparing AI experts and the US public on excitement, expected personal benefit and expected effect on jobs, with experts far more positive on all three" width="680" height="338" loading="lazy" />
   <figcaption>The same three questions, asked of people who build these systems and of everybody else. The gap is not small.</figcaption>
 </figure>
 

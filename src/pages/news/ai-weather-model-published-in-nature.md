@@ -5,7 +5,7 @@ description: "A Nature paper with the US National Hurricane Center reports over 
 topic: "Research"
 date: "2026-08-06"
 readingTime: "7 min read"
-image: "/img/news/weathernext.svg"
+image: "/img/illustrations/news/ai-weather-model-storm-over-the-sea.webp"
 keyword: "AI cyclone forecasting"
 keywords: "AI weather model Nature, tropical cyclone lead time, 1000 member ensemble, open source weather model, WeatherNext"
 source: "https://www.nature.com/articles/s41586-026-10953-2"
@@ -71,7 +71,7 @@ The headline is the extra day. The mechanism is a number further down.
 The paper reports [up to 1,000-member ensembles, which better capture rare events over conventional 50-member ensembles](https://www.nature.com/articles/s41586-026-10953-2). Twenty times as many runs of the same forecast.
 
 <figure class="chart">
-  <img src="/img/charts/weathernext-ensembles.svg" alt="Bar chart comparing 50 ensemble members in conventional operational models with up to 1,000 members in the AI cyclone system" width="680" height="164" loading="lazy" />
+  <img src="/img/illustrations/charts/weathernext-ensembles.svg" alt="Bar chart comparing 50 ensemble members in conventional operational models with up to 1,000 members in the AI cyclone system" width="680" height="164" loading="lazy" />
   <figcaption>The jump on the right is only possible because each individual run became cheap. Twenty times the scenarios is a budget decision before it is a scientific one.</figcaption>
 </figure>
 

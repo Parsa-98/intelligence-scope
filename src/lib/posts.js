@@ -1,7 +1,7 @@
 // One place that knows about every piece of content on the site.
 //
 // Four kinds of content live in four folders. Publishing means dropping a .md
-// file into the right folder — every hub, listing and preview reads from here,
+// file into the right folder; every hub, listing and preview reads from here,
 // so there is no index to update by hand.
 //
 //   src/pages/articles/   explainers   -> AI Basics, Deep Dives

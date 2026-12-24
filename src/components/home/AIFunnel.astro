@@ -5,12 +5,19 @@ import { categories, slots, outputs, icons } from "../../data/funnel.js";
 // so they line up at any width. The SVG uses a 0-100 box with
 // preserveAspectRatio="none", and the strokes opt out of that scaling.
 const inWires = slots.map((s, i) => ({
-  d: `M ${s.x + 16} ${s.y} C ${s.x + 26} ${s.y}, 36 ${(s.y + 50) / 2}, 47.4 50`,
-  dash: i % 2 === 1,
+  d: `M ${s.x + 17.4} ${s.y} H 32 C 39 ${s.y}, 41 50, 46.5 50`,
+  // each pulse sets off at its own moment, so the flow never looks mechanical
+  delay: ((i * 0.83) % 3.4).toFixed(2),
 }));
 
 const outY = [20, 50, 80];
-const outWires = outY.map((y) => `M 56.6 50 C 60.2 50, 61.6 ${y}, 65.2 ${y}`);
+const outWires = outY.map((y, i) => ({
+  d: `M 57.5 50 C 60.4 50, 61.6 ${y}, 65.2 ${y}`,
+  delay: (1.2 + i * 0.55).toFixed(2),
+}));
+
+// each card floats on its own slow rhythm
+const float = (i) => `--fd:${(6.2 + ((i * 1.37) % 2.6)).toFixed(2)}s;--fp:${(-(i * 0.91) % 5).toFixed(2)}s;--fx:${i % 2 ? 2 : -2}px;--fr:${i % 3 === 0 ? -0.6 : 0.5}deg`;
 
 const first = categories[0];
 
@@ -29,17 +36,15 @@ const catData = categories.map((c) => ({
   class="funnel"
   id="ai-funnel"
   aria-labelledby="funnel-heading"
+  data-walker-says="Pick a team and watch the loose jobs turn into something you can use."
   style={`--cat:${first.accent};--cat-tint:${first.tint}`}
 >
   <div class="shell">
-    <div class="intro">
-      <h2 id="funnel-heading">
-        AI turns <span class="rot"><span class="rot-word swap">{first.word}</span></span> complexity<br
-        />into clarity.
-      </h2>
-      <p class="sub"><span class="sub-text swap">{first.sub}</span></p>
-      <span class="rot-measure" aria-hidden="true"></span>
-    </div>
+    <h2 id="funnel-heading">Where can AI <em>lend a hand?</em></h2>
+    <p class="sub">
+      Pick a team. On the left are the jobs that pile up every week. On the
+      right is what comes back when AI takes the first pass.
+    </p>
 
     <!-- the four industries, always visible above the funnel -->
     <div class="rail" role="tablist" aria-label="Kind of work">
@@ -68,18 +73,14 @@ const catData = categories.map((c) => ({
       }
     </div>
 
-    <div class="stage" data-cat={first.id}>
+    <div class="map-stage" data-cat={first.id}>
+      <!-- paths are written in a 0-100 box; the script redraws them at the
+           stage's real pixel size so strokes and pulses keep their shape -->
       <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {
-          inWires.map((w) => (
-            <path
-              d={w.d}
-              class:list={["wire", { flow: w.dash }]}
-              vector-effect="non-scaling-stroke"
-            />
-          ))
-        }
-        {outWires.map((d) => <path d={d} class="wire out" vector-effect="non-scaling-stroke" />)}
+        {inWires.map((w) => <path d={w.d} data-d={w.d} class="wire" />)}
+        {outWires.map((w) => <path d={w.d} data-d={w.d} class="wire out" />)}
+        {inWires.map((w) => <path d={w.d} data-d={w.d} class="pulse" pathLength="100" style={`--pd:${w.delay}s`} />)}
+        {outWires.map((w) => <path d={w.d} data-d={w.d} class="pulse out" pathLength="100" style={`--pd:${w.delay}s`} />)}
       </svg>
 
       <div class="inputs">
@@ -95,30 +96,41 @@ const catData = categories.map((c) => ({
               {c.cards.map((card, i) => (
                 <span
                   class="card"
-                  style={`--x:${slots[i].x}%;--y:${slots[i].y}%;--i:${i}`}
+                  style={`--x:${slots[i].x}%;--y:${slots[i].y}%;--i:${i};${float(i)}`}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d={icons[card.i]}
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  {card.t}
+                  <span class="card-in">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d={icons[card.i]}
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    {card.t}
+                  </span>
                 </span>
               ))}
             </div>
           ))
         }
+        {slots.map((s) => <span class="tie" style={`--x:${s.x + 17.4}%;--y:${s.y}%`} aria-hidden="true" />)}
       </div>
 
       <div class="core" aria-hidden="true">
-        <span class="ring r1"></span>
-        <span class="ring r2"></span>
-        <span class="ring r3"></span>
-        <span class="orb">AI</span>
+        <svg class="orbits" viewBox="0 0 200 200">
+          <g transform="rotate(-14 100 100)">
+            <ellipse class="track" cx="100" cy="100" rx="92" ry="26" />
+            <ellipse class="comet c1" cx="100" cy="100" rx="92" ry="26" pathLength="100" />
+          </g>
+          <g transform="rotate(18 100 100)">
+            <ellipse class="track" cx="100" cy="100" rx="84" ry="20" />
+            <ellipse class="comet c2" cx="100" cy="100" rx="84" ry="20" pathLength="100" />
+          </g>
+        </svg>
+        <span class="halo"></span>
+        <span class="sphere"><span class="ai">AI</span></span>
       </div>
 
       <ul class="outputs">
@@ -155,22 +167,18 @@ const catData = categories.map((c) => ({
 
   if (root) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const HOLD = 5200;
-    const FADE = reduce ? 0 : 260;
+    const HOLD = 6400;
+    const FADE = reduce ? 0 : 320;
 
-    const stage = root.querySelector(".stage");
+    const stage = root.querySelector(".map-stage");
     const sets = Array.from(root.querySelectorAll(".set"));
     const tabs = Array.from(root.querySelectorAll(".tab"));
-    const rot = root.querySelector(".rot");
-    const rotWord = root.querySelector(".rot-word");
-    const measure = root.querySelector(".rot-measure");
-    const subText = root.querySelector(".sub-text");
     const outEls = Array.from(root.querySelectorAll(".o-desc"));
 
     let index = 0;
     let hold = null;
     let swap = null;
-    let paused = false;
+    let paused = document.hidden;
 
     function apply(i, instant) {
       const c = catData[i];
@@ -183,12 +191,16 @@ const catData = categories.map((c) => ({
 
       sets.forEach((s) => {
         const on = s.dataset.set === c.id;
+        const was = s.classList.contains("is-on");
         s.classList.toggle("is-on", on);
+        // the set that was showing is pulled in toward the centre as it goes
+        s.classList.toggle("is-out", was && !on && !instant);
         s.setAttribute("aria-hidden", String(!on));
       });
 
       tabs.forEach((t) => {
         const on = t.dataset.tab === c.id;
+        t.tabIndex = on ? 0 : -1;
         t.classList.toggle("on", on);
         t.setAttribute("aria-selected", String(on));
         // restart the countdown bar on whichever tab is now active
@@ -200,22 +212,10 @@ const catData = categories.map((c) => ({
         }
       });
 
-      // morph the headline word: measure first, then let the width transition
-      measure.textContent = c.word;
-      const w = measure.getBoundingClientRect().width;
-      if (instant) rot.style.transition = "none";
-      rot.style.width = w.toFixed(1) + "px";
-      if (instant) {
-        void rot.offsetWidth;
-        rot.style.transition = "";
-      }
-
       clearTimeout(swap);
       root.classList.add("swapping");
       swap = setTimeout(
         () => {
-          rotWord.textContent = c.word;
-          subText.textContent = c.sub;
           outEls.forEach((el) => (el.textContent = c.out[el.dataset.out] || ""));
           root.classList.remove("swapping");
         },
@@ -230,7 +230,7 @@ const catData = categories.map((c) => ({
 
     function schedule() {
       clearTimeout(hold);
-      if (paused) return;
+      if (paused || reduce) return;
       hold = setTimeout(next, HOLD);
     }
 
@@ -252,7 +252,7 @@ const catData = categories.map((c) => ({
     // It keeps rotating on its own. It only stops while somebody is tabbing
     // through the controls, or while the browser tab is in the background.
     function setPaused(v) {
-      paused = v;
+      paused = v || document.hidden || root.contains(document.activeElement);
       root.classList.toggle("paused", v);
       if (v) clearTimeout(hold);
       else schedule();
@@ -262,582 +262,147 @@ const catData = categories.map((c) => ({
     root.addEventListener("focusout", () => setPaused(false));
     document.addEventListener("visibilitychange", () => setPaused(document.hidden));
 
+    // redraw the wires at the stage's pixel size (see the note in the markup)
+    const svg = root.querySelector(".wires");
+    const wirePaths = Array.from(svg.querySelectorAll("path"));
+    function scaleD(d, w, h) {
+      let axis = 0;
+      return d.replace(/([A-Za-z])|(-?\d*\.?\d+)/g, (m, cmd, num) => {
+        if (cmd) {
+          axis = cmd === "H" ? 2 : cmd === "V" ? 3 : 0;
+          return cmd;
+        }
+        const v = parseFloat(num);
+        if (axis === 2) return (v * w / 100).toFixed(1);
+        if (axis === 3) return (v * h / 100).toFixed(1);
+        const out = axis % 2 === 0 ? v * w / 100 : v * h / 100;
+        axis = axis === 0 ? 1 : 0;
+        return out.toFixed(1);
+      });
+    }
+    function layoutWires() {
+      const w = svg.clientWidth;
+      const h = svg.clientHeight;
+      if (!w || !h) return;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.removeAttribute("preserveAspectRatio");
+      wirePaths.forEach((p) => p.setAttribute("d", scaleD(p.dataset.d, w, h)));
+    }
+    layoutWires();
+    if ("ResizeObserver" in window) new ResizeObserver(layoutWires).observe(svg);
+
+    // nothing needs to move while the section is off screen
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => root.classList.toggle("is-off", !e.isIntersecting), {
+        rootMargin: "120px 0px",
+      }).observe(root);
+    }
+
     apply(0, true);
     schedule();
   }
 </script>
-
 <style>
-  .funnel {
-    --hold: 5.2s;
-    padding-top: var(--section);
-  }
-
-  /* ---------- headline ---------- */
-
-  .intro {
-    text-align: center;
-    max-width: 940px;
-    margin: 0 auto;
-  }
-
-  /* Roomy enough for the italic word plus its rule to sit inside its own line
-     box. At 1.18 the underline collided with the line beneath it. */
-  .intro h2 {
-    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
-    line-height: 1.34;
-  }
-
-  .rot {
-    display: inline-block;
-    vertical-align: bottom;
-    white-space: nowrap;
-    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    /* The width animates, so this has to clip horizontally. Plain hidden also
-       cut the italic S, which leans left of its own box, so clip with a margin
-       lets the overhang show while the morph still works. */
-    overflow: hidden;
-    overflow: clip;
-    overflow-clip-margin: 0.24em;
-  }
-
-  .rot-word {
-    display: inline-block;
-    font-style: italic;
-    color: var(--cat);
-    /* matched by .rot-measure, so the measured width includes it */
-    padding-left: 0.07em;
-    /* the rule sits below the descenders, not through them */
-    padding-bottom: 0.16em;
-    border-bottom: 3px solid var(--cat);
-    transition: color 0.5s ease, border-color 0.5s ease, opacity 0.26s ease;
-  }
-
-  .sub {
-    margin: 1.15rem 0 0;
-    min-height: 1.7em;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--slate);
-  }
-
-  .swap {
-    transition: opacity 0.26s ease;
-  }
-
-  .funnel.swapping .swap {
-    opacity: 0;
-  }
-
-  .rot-measure {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    white-space: nowrap;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
-    letter-spacing: -0.016em;
-    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
-    /* must match .rot-word, or every word is measured a fraction too narrow */
-    padding-left: 0.07em;
-  }
-
-  /* ---------- industry rail ---------- */
-
-  .rail {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 2rem;
-  }
-
-  .tab {
-    position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 1.05rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: #fff;
-    font-family: var(--font-ui);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--slate);
-    cursor: pointer;
-    transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease;
-  }
-
-  .tab-ico {
-    width: 16px;
-    height: 16px;
-    opacity: 0.55;
-    transition: opacity 0.35s ease;
-  }
-
-  .tab:hover {
-    border-color: #cddcec;
-    color: var(--navy);
-  }
-
-  .tab.on {
-    border-color: var(--cat);
-    background: var(--cat-tint);
-    color: var(--navy);
-    font-weight: 600;
-  }
-
-  .tab.on .tab-ico {
-    opacity: 1;
-    color: var(--cat);
-  }
-
-  /* the countdown bar doubles as the signal that this rotates on its own */
-  .prog {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 5px;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--cat);
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
-  .tab.on .prog {
-    animation: countdown var(--hold) linear forwards;
-  }
-
-  .funnel.paused .tab.on .prog {
-    animation-play-state: paused;
-  }
-
-  @keyframes countdown {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  /* ---------- stage ---------- */
-
-  .stage {
-    position: relative;
-    height: 500px;
-    margin-top: 1.5rem;
-  }
-
-  .wires {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-  }
-
-  .funnel.swapping .wires {
-    opacity: 0.3;
-  }
-
-  .wire {
-    fill: none;
-    stroke: #cfe0f4;
-    stroke-width: 1.3;
-    stroke-linecap: round;
-  }
-
-  .wire.flow {
-    stroke-dasharray: 4 7;
-    animation: drift 2.4s linear infinite;
-  }
-
-  .wire.out {
-    stroke: var(--cat);
-    opacity: 0.42;
-    transition: stroke 0.5s ease;
-  }
-
-  @keyframes drift {
-    to {
-      stroke-dashoffset: -22;
-    }
-  }
-
-  /* ---------- input cards ---------- */
-
-  .inputs {
-    position: absolute;
-    inset: 0;
-  }
-
-  .set {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .card {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: 190px;
-    padding: 0.62rem 0.85rem;
-    border: 1px solid #e7edf5;
-    border-radius: 11px;
-    font-size: 0.8125rem;
-    color: #3f5470;
-    white-space: nowrap;
-    transition:
-      opacity 0.55s ease,
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      background 0.55s ease,
-      border-color 0.55s ease,
-      box-shadow 0.55s ease,
-      filter 0.55s ease;
-    transition-delay: calc(var(--i) * 55ms);
-  }
-
-  /* off: hollow, weightless, slightly blurred — it fades back to an outline */
-  .set .card {
-    opacity: 0;
-    background: rgba(255, 255, 255, 0);
-    border-color: rgba(207, 224, 244, 0.55);
-    box-shadow: none;
-    filter: blur(2px);
-    transform: translateY(-50%) translateX(-16px) scale(0.965);
-  }
-
-  /* on: solid card with its shadow back */
-  .set.is-on .card {
-    opacity: 1;
-    background: #fff;
-    border-color: #e7edf5;
-    box-shadow: 0 12px 26px -20px rgba(7, 27, 56, 0.5);
-    filter: none;
-    transform: translateY(-50%);
-  }
-
-  /* Three drift patterns at different speeds, handed out round-robin, so the
-     eight cards never move as one block. `translate` composes with
-     `transform`, so the drift and the entrance animation never fight. */
-  .set.is-on .card:nth-child(3n + 1) {
-    animation: driftA 6.4s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -0.8s);
-  }
-
-  .set.is-on .card:nth-child(3n + 2) {
-    animation: driftB 7.9s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -0.8s);
-  }
-
-  .set.is-on .card:nth-child(3n) {
-    animation: driftC 5.6s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -0.8s);
-  }
-
-  @keyframes driftA {
-    from {
-      translate: -3px -7px;
-    }
-    to {
-      translate: 4px 6px;
-    }
-  }
-
-  @keyframes driftB {
-    from {
-      translate: 3px 6px;
-    }
-    to {
-      translate: -4px -6px;
-    }
-  }
-
-  @keyframes driftC {
-    from {
-      translate: -4px 4px;
-    }
-    to {
-      translate: 5px -7px;
-    }
-  }
-
-  .card svg {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    color: var(--cat);
-    transition: color 0.5s ease;
-  }
-
-  /* ---------- core ---------- */
-
-  .core {
-    position: absolute;
-    left: 52%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    display: grid;
-    place-items: center;
-  }
-
-  .ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid var(--cat);
-    opacity: 0.2;
-    transition: border-color 0.5s ease;
-  }
-
-  .r1 {
-    width: 172px;
-    height: 172px;
-    animation: pulse 4.2s ease-out infinite;
-  }
-
-  .r2 {
-    width: 224px;
-    height: 224px;
-    opacity: 0.14;
-    animation: pulse 4.2s ease-out 1.4s infinite;
-  }
-
-  .r3 {
-    width: 280px;
-    height: 280px;
-    opacity: 0.09;
-    animation: pulse 4.2s ease-out 2.8s infinite;
-  }
-
-  @keyframes pulse {
-    0% {
-      transform: scale(0.86);
-      opacity: 0.26;
-    }
-    70% {
-      opacity: 0.05;
-    }
-    100% {
-      transform: scale(1.1);
-      opacity: 0;
-    }
-  }
-
-  .orb {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px #e6eefa,
-      0 26px 60px -26px rgba(17, 103, 204, 0.55),
-      0 0 46px rgba(49, 174, 234, 0.14);
-    font-family: var(--font-ui);
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--blue);
-  }
-
-  /* ---------- outputs ---------- */
-
-  .outputs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .outputs li {
-    position: absolute;
-    left: 65.2%;
-    top: var(--y);
-    transform: translateY(-50%);
-    display: flex;
-    align-items: flex-start;
-    gap: 0.9rem;
-    width: 268px;
-    padding: 1.05rem 1.15rem;
-    border: 1px solid #e7edf5;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 16px 34px -26px rgba(7, 27, 56, 0.5);
-  }
-
-  .o-ico {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: var(--cat-tint);
-    color: var(--cat);
-    transition: background 0.5s ease, color 0.5s ease;
-  }
-
-  .o-ico svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .o-title {
-    display: block;
-    font-family: var(--font-ui);
-    font-size: 0.9688rem;
-    font-weight: 600;
-    color: var(--navy);
-  }
-
-  .o-desc {
-    display: block;
-    margin-top: 0.28rem;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--slate);
-  }
-
-  /* ---------- responsive ---------- */
-
-  @media (max-width: 1239px) {
-    .card {
-      width: 168px;
-      font-size: 0.78rem;
-    }
-
-    .outputs li {
-      width: 232px;
-    }
-  }
-
-  @media (max-width: 1023px) {
-    .stage {
-      height: auto;
-      display: block;
-      margin-top: 2rem;
-    }
-
-    .wires {
-      display: none;
-    }
-
-    .inputs {
-      position: relative;
-      inset: auto;
-      min-height: 232px;
-    }
-
-    .set {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem;
-      align-content: start;
-    }
-
-    .card,
-    .set.is-on .card {
-      position: static;
-      width: auto;
-      transform: none;
-      animation: none;
-      white-space: normal;
-    }
-
-    .set .card {
-      transform: translateY(8px) scale(0.98);
-    }
-
-    .core {
-      position: relative;
-      left: auto;
-      top: auto;
-      transform: none;
-      margin: 2.5rem auto 2.75rem;
-    }
-
-    .outputs {
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .outputs li {
-      position: static;
-      transform: none;
-      width: auto;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .set {
-      grid-template-columns: 1fr;
-    }
-
-    .inputs {
-      min-height: 424px;
-    }
-
-    .tab {
-      font-size: 0.8125rem;
-      padding: 0.5rem 0.8rem 0.7rem;
-    }
-
-    .orb {
-      width: 112px;
-      height: 112px;
-      font-size: 1.8rem;
-    }
-
-    .r1 { width: 150px; height: 150px; }
-    .r2 { width: 196px; height: 196px; }
-    .r3 { width: 244px; height: 244px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .set.is-on .card,
-    .set.is-on .card:nth-child(3n + 1),
-    .set.is-on .card:nth-child(3n + 2),
-    .set.is-on .card:nth-child(3n) {
-      animation: none;
-    }
-
-    .card {
-      transition-delay: 0s;
-      filter: none;
-    }
-
-    .set .card {
-      filter: none;
-      transform: translateY(-50%);
-    }
-
-    .wire.flow {
-      animation: none;
-      stroke-dashoffset: 0;
-    }
-
-    .ring {
-      animation: none;
-    }
-
-    .rot {
-      transition: none;
-    }
-
-    .tab.on .prog {
-      animation: none;
-      transform: scaleX(1);
-    }
-  }
+/* registered so a change of team fades from one colour to the next */
+@property --cat{syntax:"<color>";inherits:true;initial-value:#7B5FD6}
+@property --cat-tint{syntax:"<color>";inherits:true;initial-value:#F1ECFC}
+#ai-funnel{background:var(--tg-bg);color:var(--tg-ink);font:17px/1.4 var(--font-ui);border-bottom:1px solid color-mix(in srgb,var(--tg-ink) 16%,transparent);padding:88px 0 64px;overflow:hidden;transition:--cat .7s ease,--cat-tint .7s ease}
+#ai-funnel *{box-sizing:border-box}
+#ai-funnel .shell{width:89%;max-width:1272px;margin:auto;container-type:inline-size}
+#ai-funnel h2{text-align:center;color:inherit;font:400 clamp(40px,5.2cqw,66px)/1.06 var(--font-display);letter-spacing:-.045em;margin:0 0 16px}
+#ai-funnel em{font-style:italic;color:inherit}
+#ai-funnel .sub{margin:0 auto;max-width:34em;text-align:center;font:18px/1.55 var(--font-ui);color:var(--tg-mute)}
+
+/* team tabs */
+#ai-funnel .rail{display:flex;justify-content:center;gap:10px;margin:34px auto 26px;flex-wrap:wrap}
+#ai-funnel .tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;font:500 16px var(--font-ui);color:inherit;background:transparent;padding:12px 20px;border:1px solid var(--tg-line);border-radius:55px;cursor:pointer;transition:background .35s ease,border-color .35s ease,color .35s ease}
+#ai-funnel .tab:hover{border-color:var(--tg-ink)}
+#ai-funnel .tab.on{background:var(--cat);border-color:var(--cat);color:#fff}
+#ai-funnel .tab:focus-visible{outline:2px solid var(--cat);outline-offset:3px}
+#ai-funnel .on .prog{position:absolute;left:0;bottom:0;width:100%;height:2px;background:rgb(255 255 255 / .55);transform-origin:left;animation:tgtime 6.4s linear forwards}
+#ai-funnel.paused .on .prog{animation:none;opacity:0}
+@keyframes tgtime{from{transform:scaleX(0)}}
+#ai-funnel .tab-ico,#ai-funnel .card svg{width:18px;height:18px;flex:none}
+
+/* the map */
+#ai-funnel .map-stage{position:relative;height:560px}
+#ai-funnel .wires{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+#ai-funnel .wire{stroke:color-mix(in srgb,var(--cat) 38%,transparent);stroke-width:1.2;fill:none}
+#ai-funnel .wire.out{stroke:color-mix(in srgb,var(--cat) 55%,transparent);stroke-width:1.4}
+/* a small light that travels along each wire toward the centre, then out */
+#ai-funnel .pulse{fill:none;stroke:var(--cat);stroke-width:5;stroke-linecap:round;stroke-dasharray:.4 99.6;stroke-dashoffset:0;opacity:0;animation:tgpulse 3.4s cubic-bezier(.45,0,.3,1) infinite;animation-delay:var(--pd)}
+#ai-funnel .pulse.out{stroke:var(--cat);animation-duration:2.2s}
+@keyframes tgpulse{0%{stroke-dashoffset:0;opacity:0}12%{opacity:.9}86%{opacity:.9}100%{stroke-dashoffset:-99.6;opacity:0}}
+
+/* fixed tie points: the cards float near them, the wires start from them */
+#ai-funnel .tie{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--cat);opacity:.8}
+
+/* task cards: each drifts on its own slow rhythm */
+#ai-funnel .card{position:absolute;left:var(--x);top:var(--y);width:16.4%;height:44px;margin-top:-22px;animation:tgfloat var(--fd) ease-in-out infinite;animation-delay:var(--fp)}
+@keyframes tgfloat{0%,100%{translate:0 0;rotate:0deg}30%{translate:var(--fx) -5px;rotate:var(--fr)}65%{translate:calc(var(--fx) * -.5) 3px;rotate:calc(var(--fr) * -.6)}}
+#ai-funnel .card-in{display:flex;align-items:center;gap:9px;height:100%;padding:0 1cqw;font-size:clamp(12px,1.22cqw,15.5px);background:color-mix(in srgb,var(--cat-tint) 70%,var(--tg-card));border:1px solid color-mix(in srgb,var(--cat) 30%,transparent);border-radius:10px;box-shadow:0 1px 0 rgb(255 255 255 / .7) inset,0 10px 22px -14px color-mix(in srgb,var(--tg-ink) 45%,transparent),0 2px 5px -3px color-mix(in srgb,var(--tg-ink) 25%,transparent);white-space:nowrap;
+  opacity:0;translate:-28px 0;scale:.96;filter:blur(3px);
+  transition:opacity .55s ease,translate .9s cubic-bezier(.2,.7,.2,1),scale .9s cubic-bezier(.2,.7,.2,1),filter .55s ease;
+  transition-delay:calc(var(--i) * 60ms + 260ms)}
+#ai-funnel .card-in svg{color:var(--cat)}
+#ai-funnel .set.is-on .card-in{opacity:1;translate:0 0;scale:1;filter:none}
+/* leaving: pulled in toward the centre */
+#ai-funnel .set.is-out .card-in{opacity:0;translate:90px 0;scale:.82;filter:blur(2px);transition:opacity .45s ease,translate .6s cubic-bezier(.55,0,.8,.4),scale .6s ease,filter .45s ease;transition-delay:calc(var(--i) * 35ms)}
+
+/* the centre */
+#ai-funnel .core{position:absolute;top:50%;left:52%;width:10.5%;aspect-ratio:1;translate:-50% -50%}
+#ai-funnel .halo{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cat) 28%,transparent) 0%,color-mix(in srgb,var(--cat) 9%,transparent) 45%,transparent 70%);animation:tgbreathe 5.5s ease-in-out infinite}
+@keyframes tgbreathe{0%,100%{scale:.94;opacity:.75}50%{scale:1.06;opacity:1}}
+#ai-funnel .orbits{position:absolute;inset:-45%;width:190%;height:190%;overflow:visible}
+#ai-funnel .track{fill:none;stroke:color-mix(in srgb,var(--cat) 28%,transparent);stroke-width:.9}
+#ai-funnel .comet{fill:none;stroke:var(--cat);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:9 91;opacity:.85;animation:tgcomet 9s linear infinite}
+#ai-funnel .c2{stroke-dasharray:6 94;animation-duration:13s;animation-direction:reverse;opacity:.6}
+@keyframes tgcomet{to{stroke-dashoffset:-100}}
+#ai-funnel .sphere{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--cat) 45%,#fff) 0%,var(--cat) 46%,color-mix(in srgb,var(--cat) 66%,#000) 100%);
+  box-shadow:inset -8px -12px 22px rgb(0 0 0 / .22),inset 6px 8px 14px rgb(255 255 255 / .18),0 22px 40px -18px color-mix(in srgb,var(--cat) 80%,transparent)}
+#ai-funnel .ai{color:#fff;font:600 clamp(22px,2.5cqw,34px)/1 var(--font-ui);letter-spacing:.04em;text-shadow:0 1px 6px rgb(0 0 0 / .18)}
+
+/* results */
+#ai-funnel .outputs{margin:0;padding:0;list-style:none}
+#ai-funnel .outputs li{list-style:none;margin:0;position:absolute;top:var(--y);left:65.2%;right:0;transform:translateY(-50%);display:flex;align-items:center;gap:1.5cqw;padding:21px 0 21px 2.3cqw;border-top:1px solid color-mix(in srgb,var(--tg-line) 80%,transparent)}
+#ai-funnel .outputs li:before{content:'';position:absolute;left:-4px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--cat)}
+#ai-funnel .o-ico svg{width:2.3cqw;height:2.3cqw;color:var(--cat)}
+#ai-funnel .o-title{display:block;font:400 3cqw/1.15 var(--font-display);letter-spacing:-.04em}
+#ai-funnel .o-desc{display:block;color:var(--tg-mute);font-size:clamp(15px,1.4cqw,18px);margin-top:7px;max-width:31ch}
+#ai-funnel .swap{transition:opacity .32s ease,translate .32s ease}
+#ai-funnel.swapping .swap{opacity:0;translate:0 6px}
+
+@container(min-width:981px){#ai-funnel .outputs li{height:140px}}
+
+@container(max-width:980px){
+#ai-funnel .rail{display:grid;grid-template-columns:1fr 1fr;max-width:480px;gap:8px}
+#ai-funnel .tab{font-size:clamp(12px,3.55cqw,16px);padding:13px 4px;gap:5px;justify-content:center}
+#ai-funnel .tab-ico{width:15px}
+#ai-funnel .map-stage{height:auto;max-width:560px;margin:auto}
+#ai-funnel .wires,#ai-funnel .tie,#ai-funnel .outputs li:before{display:none}
+#ai-funnel .set:not(.is-on){display:none}
+#ai-funnel .set.is-on{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+#ai-funnel .card,#ai-funnel .outputs li,#ai-funnel .core{position:relative;inset:auto;transform:none;translate:none;width:auto;margin:0}
+#ai-funnel .card{height:48px}
+#ai-funnel .card-in{font-size:clamp(12px,3.5cqw,15px);gap:6px;padding:0 8px;white-space:normal;line-height:1.15;transition-delay:calc(var(--i) * 40ms)}
+#ai-funnel .card svg{width:15px}
+#ai-funnel .core{width:96px;margin:46px auto}
+#ai-funnel .core:before,#ai-funnel .core:after{content:'';position:absolute;left:50%;top:-44px;height:30px;border-left:2px dotted var(--cat)}
+#ai-funnel .core:after{top:110px}
+#ai-funnel .ai{font-size:28px}
+#ai-funnel .outputs li{gap:20px;padding:17px 0}
+#ai-funnel .o-ico svg{width:25px;height:25px}
+#ai-funnel .o-title{font-size:29px}
+#ai-funnel .o-desc{max-width:none}
+#ai-funnel .sub{font-size:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+#ai-funnel .card,#ai-funnel .pulse,#ai-funnel .halo,#ai-funnel .comet,#ai-funnel .on .prog{animation:none}
+#ai-funnel .pulse{display:none}
+#ai-funnel .card-in,#ai-funnel .swap{transition:none}
+}
+/* the homepage pauses animations while the section is off screen */
+#ai-funnel.is-off *{animation-play-state:paused}
 </style>

@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-07-25"
 readingTime: "10 min read"
-image: "/img/art/how-reasoning-models-work.svg"
+image: "/img/illustrations/articles/how-reasoning-models-work-chess-paths.webp"
 keyword: "how do reasoning models work"
 keywords: "test-time compute, chain of thought, AI reasoning models, inference scaling"
 takeaways:

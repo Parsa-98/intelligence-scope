@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../data/illustrations.js";
 import Logo from "./Logo.astro";
 // Netlify Forms. Submissions land in the Netlify dashboard under Forms, with no
 // server and no third-party script. To have them emailed to you, or forwarded
@@ -10,7 +11,7 @@ import Logo from "./Logo.astro";
   <div class="shell">
     <div class="panel">
       <div class="art">
-        <img src="/img/newsletter.svg" alt="" aria-hidden="true" width="420" height="330" loading="eager" />
+        <img src="/img/illustrations/shared/thinking-gravity-newsletter-envelope.webp" alt={altFor("/img/illustrations/shared/thinking-gravity-newsletter-envelope.webp")} width="828" height="463" loading="lazy" decoding="async" />
       </div>
 
       <div class="copy">
@@ -115,6 +116,7 @@ import Logo from "./Logo.astro";
     width: 100%;
     height: auto;
     display: block;
+    border-radius: 14px;
   }
 
   h2 {

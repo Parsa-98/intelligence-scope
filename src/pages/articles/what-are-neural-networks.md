@@ -7,7 +7,7 @@ topic: "AI Basics"
 date: "2026-07-27"
 updated: "2026-08-09"
 readingTime: "10 min read"
-image: "/img/art/what-are-neural-networks.svg"
+image: "/img/illustrations/articles/neural-networks-tree-roots.webp"
 keyword: "what are neural networks"
 keywords: "neural network explained, deep learning layers, backpropagation, activation function, weights and biases"
 takeaways:
@@ -36,7 +36,7 @@ What it actually is: a large mathematical function, built by stacking very simpl
 The simplest way in is to look at one unit doing its entire job.
 
 <figure class="chart">
-  <img src="/img/charts/neuron.svg" alt="Diagram of a single artificial neuron taking three inputs, multiplying each by a weight, adding them together and passing the total through a threshold to produce one output" width="680" height="268" loading="lazy" />
+  <img src="/img/illustrations/charts/neuron.svg" alt="Diagram of a single artificial neuron taking three inputs, multiplying each by a weight, adding them together and passing the total through a threshold to produce one output" width="680" height="268" loading="lazy" />
   <figcaption>Three inputs, three weights, one sum, one decision. That is the whole unit, and a network is millions of them.</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ Repeat across millions of examples. No single step contains insight. What emerge
 The mathematics here is decades old. Backpropagation was well understood in the 1980s. What changed is that the arithmetic became affordable, and then kept becoming more affordable at a rate that is hard to hold in your head.
 
 <figure class="chart">
-  <img src="/img/charts/ai-compute-growth.svg" alt="Bar chart showing AI compute capacity indexed to 2022, rising from one to over thirty six times by 2025" width="680" height="228" loading="lazy" />
+  <img src="/img/illustrations/charts/ai-compute-growth.svg" alt="Bar chart showing AI compute capacity indexed to 2022, rising from one to over thirty six times by 2025" width="680" height="228" loading="lazy" />
   <figcaption>Compounding is the story. A rate that sounds modest year on year becomes a different world in four.</figcaption>
 </figure>
 

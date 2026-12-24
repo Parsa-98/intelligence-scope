@@ -7,7 +7,7 @@ topic: "AI Basics"
 date: "2026-07-31"
 updated: "2026-08-09"
 readingTime: "9 min read"
-image: "/img/art/what-is-machine-learning.svg"
+image: "/img/illustrations/articles/what-is-machine-learning-sorting-pears.webp"
 keyword: "what is machine learning"
 keywords: "machine learning explained, supervised learning, training vs inference, overfitting, generalisation"
 takeaways:
@@ -34,7 +34,7 @@ Machine learning is the part of artificial intelligence that stopped trying to w
 The easiest way to see what that means is to build the same thing twice.
 
 <figure class="chart">
-  <img src="/img/charts/rules-vs-examples.svg" alt="Diagram comparing a hand-written set of if-then fraud rules with a machine learning approach where a pattern is learned from fifty thousand labelled transactions" width="680" height="296" loading="lazy" />
+  <img src="/img/illustrations/charts/rules-vs-examples.svg" alt="Diagram comparing a hand-written set of if-then fraud rules with a machine learning approach where a pattern is learned from fifty thousand labelled transactions" width="680" height="296" loading="lazy" />
   <figcaption>The same feature, a fraud check, built the old way and the new way. Notice that the second column has no rule in it at all.</figcaption>
 </figure>
 
@@ -79,7 +79,7 @@ A model that performs perfectly on the data it trained on may be worthless.
 The failure has a name. **Overfitting** is when a model memorises the quirks of its training set instead of the pattern underneath. It scores brilliantly on the exam it studied and badly on a new one.
 
 <figure class="chart">
-  <img src="/img/charts/overfitting.svg" alt="Three small plots of the same scattered points, fitted with a line that is too simple, one that is about right, and one that wiggles through every point" width="680" height="286" loading="lazy" />
+  <img src="/img/illustrations/charts/overfitting.svg" alt="Three small plots of the same scattered points, fitted with a line that is too simple, one that is about right, and one that wiggles through every point" width="680" height="286" loading="lazy" />
   <figcaption>The third panel is not a better model. It has learned the noise in these particular points, which will not be there next time.</figcaption>
 </figure>
 

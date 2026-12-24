@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-07-16"
 readingTime: "8 min read"
-image: "/img/art/how-multimodal-ai-works.svg"
+image: "/img/illustrations/articles/multimodal-ai-prism.webp"
 keyword: "how does multimodal AI work"
 keywords: "multimodal AI explained, vision language models, shared embedding space, image tokens, contrastive training"
 takeaways:

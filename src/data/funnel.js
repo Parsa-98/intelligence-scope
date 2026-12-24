@@ -2,7 +2,7 @@
 //
 // Only two things change between categories: the eight input cards on the left
 // and the accent colour. The AI node and the three outputs stay put, which is
-// the whole point of the section — same engine, different work.
+// the whole point of the section: same engine, different work.
 //
 // To add or edit a category, edit this array. Nothing else needs touching.
 

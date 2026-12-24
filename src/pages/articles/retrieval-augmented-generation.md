@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-07-20"
 readingTime: "9 min read"
-image: "/img/art/retrieval-augmented-generation.svg"
+image: "/img/illustrations/articles/retrieval-augmented-generation-library-book.webp"
 keyword: "what is retrieval augmented generation"
 keywords: "RAG explained, vector database, embeddings search, grounding LLM answers, chunking strategy"
 takeaways:

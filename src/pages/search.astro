@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../data/illustrations.js";
 import Layout from "../layouts/Layout.astro";
 import { posts, formatDate } from "../lib/posts.js";
 
@@ -48,7 +49,7 @@ const index = posts.map((p) => ({
         posts.map((p) => (
           <li>
             <a href={p.url}>
-              <span class="thumb"><img src={p.image} alt="" width="1200" height="675" loading="lazy" /></span>
+              <span class="thumb"><img src={p.image} alt={altFor(p.image)} width="1200" height="675" loading="lazy" /></span>
               <span class="body">
                 <span class="cat">{p.cluster}</span>
                 <span class="title">{p.title}</span>

@@ -5,7 +5,7 @@ description: "Seven routes to getting an AI system built, what each one is genui
 date: "2026-08-09"
 checked: "2026-08-09"
 readingTime: "11 min read"
-image: "/img/best/hire-ai-development-help.svg"
+image: "/img/illustrations/best/hire-ai-development-help-building-a-bridge.webp"
 keyword: "hire AI development company"
 keywords: "AI development company, AI consultancy, AI development agency, outsource AI development, AI implementation partner, in house AI team"
 handsOn: false
@@ -102,7 +102,7 @@ Most organisations have already bought AI development. That is the part that mak
 The clearest picture of where enterprise AI actually stands comes from the gap between deployment and evidence.
 
 <figure class="chart">
-  <img src="/img/charts/ai-roi-gap.svg" alt="Horizontal bar chart showing 93% of large enterprises piloting AI, 74% with a system in production, 50% unable to measure return and 7% reporting an established AI return on investment" width="680" height="266" loading="lazy" />
+  <img src="/img/illustrations/charts/ai-roi-gap.svg" alt="Horizontal bar chart showing 93% of large enterprises piloting AI, 74% with a system in production, 50% unable to measure return and 7% reporting an established AI return on investment" width="680" height="266" loading="lazy" />
   <figcaption>Plug and Play's 2026 Enterprise AI Strategy Pulse, with supporting figures from KPMG (2,145 leaders) and Deloitte (3,235 leaders), as reported by <a href="https://www.forbes.com/sites/sandycarter/2026/08/06/enterprise-ai-roi-production-survey/" rel="noopener">Forbes</a> on 6 August 2026.</figcaption>
 </figure>
 

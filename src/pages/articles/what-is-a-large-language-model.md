@@ -7,7 +7,7 @@ topic: "AI Basics"
 date: "2026-08-02"
 updated: "2026-08-09"
 readingTime: "10 min read"
-image: "/img/art/what-is-a-large-language-model.svg"
+image: "/img/illustrations/articles/large-language-model-city-from-a-book.webp"
 keyword: "what is a large language model"
 keywords: "LLM meaning, large language model explained, LLM vs search engine, context window, AI chatbot"
 takeaways:
@@ -46,7 +46,7 @@ That is the whole product. Everything you have seen one do, answering questions,
 The mechanism is simpler than the results suggest, and seeing it once makes the rest of this page obvious.
 
 <figure class="chart">
-  <img src="/img/charts/tokens.svg" alt="Diagram showing a sentence split into seven tokens with a rare place name broken into three pieces, and a set of candidate next words with probability bars beside them" width="680" height="312" loading="lazy" />
+  <img src="/img/illustrations/charts/tokens.svg" alt="Diagram showing a sentence split into seven tokens with a rare place name broken into three pieces, and a set of candidate next words with probability bars beside them" width="680" height="312" loading="lazy" />
   <figcaption>Text goes in as tokens. A ranked set of candidates comes out. One is chosen, added to the end, and the whole thing runs again.</figcaption>
 </figure>
 
@@ -107,7 +107,7 @@ This is why very long conversations start to drift, and why feeding a model an e
 Context is also how these models are billed. Providers charge per token, separately for what goes in and what comes out, and the gap between cheapest and most expensive is far wider than most people expect.
 
 <figure class="chart">
-  <img src="/img/charts/llm-output-pricing.svg" alt="Horizontal bar chart of the price per million output tokens for ten large language models, ranging from twenty eight cents to fifty dollars" width="680" height="430" loading="lazy" />
+  <img src="/img/illustrations/charts/llm-output-pricing.svg" alt="Horizontal bar chart of the price per million output tokens for ten large language models, ranging from twenty eight cents to fifty dollars" width="680" height="430" loading="lazy" />
   <figcaption>From twenty eight cents to fifty dollars for the same million tokens. The capability gap between the top and the bottom is real, and it is nowhere near that wide.</figcaption>
 </figure>
 

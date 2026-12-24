@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-08-15"
 readingTime: "11 min read"
-image: "/img/art/how-fine-tuning-works.svg"
+image: "/img/illustrations/articles/how-fine-tuning-works-violin-peg.webp"
 keyword: "how fine tuning works"
 keywords: "fine tuning vs RAG, LoRA, supervised fine tuning, when to fine tune an LLM, OpenAI fine tuning deprecation"
 takeaways:
@@ -31,7 +31,7 @@ faq:
 There are exactly three things you can change about a language model's behaviour, and almost every argument about AI engineering is really an argument about which one to reach for.
 
 <figure class="chart">
-  <img src="/img/charts/three-ways-to-change-a-model.svg" alt="Diagram comparing prompting, retrieval and fine tuning by what each one changes, what it costs, and what it cannot fix" width="680" height="356" loading="lazy" />
+  <img src="/img/illustrations/charts/three-ways-to-change-a-model.svg" alt="Diagram comparing prompting, retrieval and fine tuning by what each one changes, what it costs, and what it cannot fix" width="680" height="356" loading="lazy" />
   <figcaption>The order matters. Each step to the right costs more, takes longer, and is harder to reverse when it turns out not to have been the problem.</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ Here is what most explanations of fine tuning have not caught up with.
 On 7 May 2026 OpenAI [announced](https://developers.openai.com/api/docs/deprecations) that it is retiring its fine tuning platform, on a published schedule.
 
 <figure class="chart">
-  <img src="/img/charts/fine-tuning-wind-down.svg" alt="Timeline of OpenAI's fine tuning platform wind down, from the announcement in May 2026 to the final closure of new jobs in January 2027" width="680" height="308" loading="lazy" />
+  <img src="/img/illustrations/charts/fine-tuning-wind-down.svg" alt="Timeline of OpenAI's fine tuning platform wind down, from the announcement in May 2026 to the final closure of new jobs in January 2027" width="680" height="308" loading="lazy" />
   <figcaption>Existing tuned models keep answering. What ends is the ability to make new ones.</figcaption>
 </figure>
 

@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-07-11"
 readingTime: "8 min read"
-image: "/img/art/ai-search-engines-explained.svg"
+image: "/img/illustrations/articles/ai-search-engines-magnifying-glass.webp"
 keyword: "how do AI search engines work"
 keywords: "AI search explained, AI overviews, generative search, citation accuracy, answer engines"
 takeaways:

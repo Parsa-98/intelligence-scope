@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../data/illustrations.js";
 import Header from "../components/Header.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Footer from "../components/Footer.astro";
@@ -9,7 +10,7 @@ const {
   keywords = "",
   activeNav = "",
   newsletter = true,
-  image = "/img/art/what-is-artificial-intelligence.svg",
+  image = "/img/illustrations/articles/what-is-artificial-intelligence-lightbulb-orchard.webp",
   type = "website",
   jsonld = null,
   noindex = false,
@@ -18,13 +19,14 @@ const {
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", site).href;
 const ogImage = new URL(image, site).href;
+const ogImageAlt = altFor(image, title);
 
 const org = {
   "@type": "Organization",
   "@id": new URL("/#organization", site).href,
   name: "Thinking Gravity",
   url: site.href,
-  logo: new URL("/logo.png", site).href,
+  logo: new URL("/logo-512.webp", site).href,
   description:
     "An independent publication explaining artificial intelligence in plain language.",
 };
@@ -62,10 +64,12 @@ const graph = [...baseGraph, ...extra];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -380,6 +384,143 @@ const graph = [...baseGraph, ...extra];
       font-size: 0.8125rem;
       line-height: 1.55;
       color: var(--slate);
+      }
+
+      /* finished graphics (they carry their own background) */
+      .prose figure.graphic img {
+      border-radius: 14px;
+      box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgb(11 31 69 / 0.45);
+      }
+
+      /* a prompt the reader can copy */
+      .prose .copy-box {
+      margin: 1.4rem 0 0;
+      padding: 1.25rem 1.4rem 1.4rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      border-radius: 12px;
+      background: #f6f9fd;
+      }
+
+      .prose .copy-box-title,
+      .prose .note-card-title {
+      margin: 0 0 0.6rem;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--navy);
+      }
+
+      .prose .copy-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #22364f;
+      user-select: all;
+      }
+
+      /* the exercise: the notes, then the AI's summary of them */
+      .prose .note-card {
+      margin: 1.6rem 0 0;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 1.0625rem;
+      }
+
+      .prose .note-card ul {
+      margin: 0;
+      }
+
+      .prose .note-card p:not(.note-card-title) {
+      margin: 0;
+      }
+
+      .prose .note-card.is-ai {
+      background: #fbf6e8;
+      border-color: #eadfbf;
+      font-family: var(--font-display);
+      font-size: 1.1875rem;
+      line-height: 1.6;
+      }
+
+      /* answers that stay closed until the reader asks */
+      .prose details.answers {
+      margin: 1.6rem 0 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      }
+
+      .prose details.answers summary {
+      cursor: pointer;
+      padding: 1rem 1.4rem;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      color: var(--blue);
+      list-style-position: inside;
+      }
+
+      .prose details.answers[open] summary {
+      border-bottom: 1px solid var(--line);
+      }
+
+      .prose details.answers > ol {
+      margin: 0;
+      padding: 0.6rem 1.4rem 0 2.6rem;
+      }
+
+      .prose details.answers figure {
+      margin: 1.4rem 1.4rem 1.4rem;
+      }
+
+      /* the checklist, with the printable card beside it */
+      .prose .checklist {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+      gap: 2rem;
+      align-items: start;
+      margin: 1.4rem 0 0;
+      }
+
+      .prose .checklist-items {
+      margin: 0;
+      }
+
+      .prose .checklist-items li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--line);
+      }
+
+      .prose .checklist-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 18px 34px -24px rgb(11 31 69 / 0.55), 0 1px 3px rgb(11 31 69 / 0.12);
+      transition: transform 0.25s ease;
+      }
+
+      .prose .checklist-card:hover img {
+      transform: translateY(-3px);
+      }
+
+      .prose .download a {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      }
+
+      @media (max-width: 640px) {
+      .prose .checklist {
+      grid-template-columns: 1fr;
+      }
+
+      .prose .checklist-card {
+      max-width: 16rem;
+      }
       }
 
       /* tables inside an article */

@@ -6,7 +6,7 @@ topic: "Research"
 date: "2026-07-07"
 updated: "2026-08-09"
 readingTime: "7 min read"
-image: "/img/news/ai-index.svg"
+image: "/img/illustrations/news/ai-index-2026-bar-chart-city.webp"
 keyword: "AI Index 2026"
 keywords: "Stanford AI Index, AI investment 2025, notable model releases, AI compute growth"
 source: "https://hai.stanford.edu/ai-index/2026-ai-index-report"
@@ -39,7 +39,7 @@ Here is what stands out, and what each figure will and will not support.
 Global private investment in AI reached $344.66 billion in 2025. The 2024 figure was $151.48 billion. The United States accounted for $285.88 billion of the 2025 total.
 
 <figure class="chart">
-  <img src="/img/charts/ai-index-investment.svg" alt="Bar chart of global private AI investment showing 151 billion dollars in 2024 rising to 345 billion in 2025, with 286 billion from the United States" width="680" height="164" loading="lazy" />
+  <img src="/img/illustrations/charts/ai-index-investment.svg" alt="Bar chart of global private AI investment showing 151 billion dollars in 2024 rising to 345 billion in 2025, with 286 billion from the United States" width="680" height="164" loading="lazy" />
   <figcaption>A 127% rise in a single year, and one country holding most of it. Figures 4.2.2 and 4.2.11 of the report.</figcaption>
 </figure>
 
@@ -52,7 +52,7 @@ What it does support is a statement about attention. Whatever else is true, this
 The concentration is the story.
 
 <figure class="chart">
-  <img src="/img/charts/ai-index-models-region.svg" alt="Bar chart of notable AI model releases in 2025 by country, showing 59 from the United States, 35 from China and 8 from South Korea" width="680" height="180" loading="lazy" />
+  <img src="/img/illustrations/charts/ai-index-models-region.svg" alt="Bar chart of notable AI model releases in 2025 by country, showing 59 from the United States, 35 from China and 8 from South Korea" width="680" height="180" loading="lazy" />
   <figcaption>Notable model releases in 2025, by country. Figure 1.1.1 of the report.</figcaption>
 </figure>
 
@@ -63,7 +63,7 @@ Those counts need handling carefully. They are not a measure of research quality
 The second concentration is sharper still.
 
 <figure class="chart">
-  <img src="/img/charts/ai-index-industry-vs-academia.svg" alt="Bar chart showing 93 notable AI models released by industry in 2025 against 2 from academia" width="680" height="146" loading="lazy" />
+  <img src="/img/illustrations/charts/ai-index-industry-vs-academia.svg" alt="Bar chart showing 93 notable AI models released by industry in 2025 against 2 from academia" width="680" height="146" loading="lazy" />
   <figcaption>Ninety three against two. Figure 1.1.4 of the report.</figcaption>
 </figure>
 

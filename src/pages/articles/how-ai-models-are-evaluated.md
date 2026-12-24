@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-07-13"
 readingTime: "9 min read"
-image: "/img/art/how-ai-models-are-evaluated.svg"
+image: "/img/illustrations/articles/how-ai-models-are-evaluated-paper-planes.webp"
 keyword: "how are AI models evaluated"
 keywords: "AI benchmarks explained, benchmark contamination, LLM evaluation, model leaderboards, eval methodology"
 takeaways:
@@ -81,7 +81,7 @@ Using a strong model as the judge, now common because it is cheap and scales, in
 A published set of scores usually looks something like this.
 
 <figure class="chart">
-  <img src="/img/charts/opus-5-benchmarks.svg" alt="Grouped bar chart comparing two versions of the same model across four benchmarks, with large gains on three of them" width="680" height="338" loading="lazy" />
+  <img src="/img/illustrations/charts/opus-5-benchmarks.svg" alt="Grouped bar chart comparing two versions of the same model across four benchmarks, with large gains on three of them" width="680" height="338" loading="lazy" />
   <figcaption>Scores published by a model's own developer at launch, July 2026. Presented here as an example of the format, not as an independent result. Note that the benchmarks chosen are the ones where the gain is largest.</figcaption>
 </figure>
 

@@ -5,7 +5,7 @@ description: "Anthropic turned extended thinking on by default and left the pric
 topic: "Models"
 date: "2026-07-28"
 readingTime: "7 min read"
-image: "/img/news/opus-5.svg"
+image: "/img/illustrations/news/claude-opus-5-thinking-profile.webp"
 keyword: "Claude Opus 5"
 keywords: "Claude Opus 5 pricing, extended thinking default, Anthropic agentic coding, SWE-bench Verified"
 source: "https://www.anthropic.com/news/claude-opus-5"
@@ -43,7 +43,7 @@ The pricing consequence follows from how thinking is billed. Reasoning tokens ar
 Anthropic published a set of scores at launch comparing Opus 5 with Opus 4.8. The pattern in them is more interesting than any single number.
 
 <figure class="chart">
-  <img src="/img/charts/opus-5-benchmarks.svg" alt="Grouped bar chart comparing Claude Opus 4.8 and Claude Opus 5 on FrontierBench, OSWorld, Zapier AutomationBench and ARC-AGI-3" width="680" height="338" loading="lazy" />
+  <img src="/img/illustrations/charts/opus-5-benchmarks.svg" alt="Grouped bar chart comparing Claude Opus 4.8 and Claude Opus 5 on FrontierBench, OSWorld, Zapier AutomationBench and ARC-AGI-3" width="680" height="338" loading="lazy" />
   <figcaption>Vendor reported scores at launch, 24 July 2026. Benchmarks run by the model's developer are a signal of intent, not an independent result.</figcaption>
 </figure>
 

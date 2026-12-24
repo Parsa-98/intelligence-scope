@@ -1,0 +1,465 @@
+---
+// The umbrella figure, out of the maze and walking down the page with the reader.
+//
+// Once the reader scrolls past the hero, the figure leaves the maze and stands
+// in the margin beside whichever section they are reading. When they move on
+// to another section it hurries after them, so it never holds up the page.
+// With the arrow keys (or WASD) it can be walked anywhere on the page. Walking
+// it over the bottom edge of a section jumps the page to the next section,
+// quickly, as a scroll would (and over the top edge, back to the one before).
+// Scrolling to a new section calls it back to the reader's side.
+//
+// In most sections it says one line once it has arrived: the line is the
+// section's data-walker-says attribute. Sections without one get no line.
+//
+// Only on wide screens with a mouse: on phones it would cover the text.
+---
+
+<div class="tg-walker" aria-hidden="true">
+  <p class="say"></p>
+  <svg viewBox="-46 -46 92 92" width="64" height="64">
+    <defs>
+      <radialGradient id="tgw-light" cx="38%" cy="32%" r="70%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".42"></stop>
+        <stop offset=".45" stop-color="#fff" stop-opacity=".08"></stop>
+        <stop offset="1" stop-color="#3a0500" stop-opacity=".28"></stop>
+      </radialGradient>
+      <radialGradient id="tgw-shadow">
+        <stop offset="0" stop-color="#0b2a1c" stop-opacity=".34"></stop>
+        <stop offset="1" stop-color="#0b2a1c" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <ellipse class="shadow" cx="-7" cy="10" rx="36" ry="31" fill="url(#tgw-shadow)"></ellipse>
+    <g class="feet">
+      <ellipse class="foot-l" cx="-8" cy="-29" rx="5" ry="8"></ellipse>
+      <ellipse class="foot-r" cx="8" cy="-29" rx="5" ry="8"></ellipse>
+    </g>
+    <g class="umbrella">
+      <circle r="31" fill="#b51f0c"></circle>
+      <path d="M0 0L0-31A31 31 0 0 1 21.9-21.9Z" fill="#ef3b1b"></path>
+      <path d="M0 0L21.9-21.9A31 31 0 0 1 31 0Z" fill="#d42a11"></path>
+      <path d="M0 0L31 0A31 31 0 0 1 21.9 21.9Z" fill="#ef3b1b"></path>
+      <path d="M0 0L21.9 21.9A31 31 0 0 1 0 31Z" fill="#d42a11"></path>
+      <path d="M0 0L0 31A31 31 0 0 1-21.9 21.9Z" fill="#ef3b1b"></path>
+      <path d="M0 0L-21.9 21.9A31 31 0 0 1-31 0Z" fill="#d42a11"></path>
+      <path d="M0 0L-31 0A31 31 0 0 1-21.9-21.9Z" fill="#ef3b1b"></path>
+      <path d="M0 0L-21.9-21.9A31 31 0 0 1 0-31Z" fill="#d42a11"></path>
+      <path d="M0 0V-31M0 0H31M0 0V31M0 0H-31M0 0L21.9-21.9M0 0L21.9 21.9M0 0L-21.9 21.9M0 0L-21.9-21.9" stroke="#ffb48c" stroke-opacity=".55" stroke-width="1"></path>
+      <circle r="31" fill="url(#tgw-light)"></circle>
+      <circle r="30.4" fill="none" stroke="#7d1606" stroke-width="1.4"></circle>
+      <circle r="3.6" fill="#f3e3c3"></circle>
+      <circle r="1.5" fill="#5a3b1a"></circle>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .tg-walker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    will-change: transform;
+  }
+
+  .tg-walker.is-out {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease;
+  }
+
+  .tg-walker svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .feet ellipse {
+    fill: #2a1a10;
+  }
+
+  /* what it says, in a small paper note above its head */
+  .say {
+    position: absolute;
+    bottom: 58px;
+    left: 26px;
+    width: max-content;
+    max-width: 230px;
+    margin: 0;
+    padding: 11px 15px 12px;
+    border-radius: 14px 14px 14px 4px;
+    background: #fffdf6;
+    color: #12302a;
+    font: italic 400 15px/1.35 var(--font-display);
+    box-shadow: 0 12px 28px -14px rgb(10 30 25 / 0.5), 0 1px 3px rgb(10 30 25 / 0.12);
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.96;
+    transform-origin: 0 100%;
+    transition: opacity 0.25s ease, translate 0.25s ease, scale 0.25s ease;
+  }
+
+  /* on the right-hand side it speaks toward the left */
+  .tg-walker.on-right .say {
+    left: auto;
+    right: 26px;
+    border-radius: 14px 14px 4px 14px;
+    transform-origin: 100% 100%;
+  }
+
+  .tg-walker.is-saying .say {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+</style>
+
+<script>
+  const walker = document.querySelector<HTMLElement>(".tg-walker");
+  const hero = document.querySelector<HTMLElement>(".mz");
+
+  if (walker) {
+    const $ = <T extends Element>(s: string) => walker.querySelector(s) as T;
+    const feet = $<SVGGElement>(".feet");
+    const footL = $<SVGEllipseElement>(".foot-l");
+    const footR = $<SVGEllipseElement>(".foot-r");
+    const umbrella = $<SVGGElement>(".umbrella");
+    const sayEl = $<HTMLParagraphElement>(".say");
+    const said = new Set<number>(); // sections it has spoken in: each line shows once a visit
+    let settleTimer = 0;
+    let sayTimer = 0;
+    let pendingSay = -1; // section to speak in once it has arrived
+
+    function hush() {
+      clearTimeout(sayTimer);
+      walker!.classList.remove("is-saying");
+    }
+
+    function say(i: number) {
+      const text = sections()[i]?.dataset.walkerSays;
+      if (!text || said.has(i)) return;
+      said.add(i);
+      sayEl.textContent = text;
+      walker!.classList.toggle("on-right", pos.x > innerWidth / 2);
+      walker!.classList.add("is-saying");
+      clearTimeout(sayTimer);
+      sayTimer = window.setTimeout(hush, 5000);
+    }
+    const heroPerson = hero?.querySelector<SVGGElement>(".mz-person") ?? null;
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wide = matchMedia("(min-width: 1100px) and (pointer: fine)");
+
+    const KEYMAP: Record<string, [number, number]> = {
+      ArrowUp: [0, -1], KeyW: [0, -1],
+      ArrowDown: [0, 1], KeyS: [0, 1],
+      ArrowLeft: [-1, 0], KeyA: [-1, 0],
+      ArrowRight: [1, 0], KeyD: [1, 0],
+    };
+    const KEY_SPEED = 430; // px a second when steered by hand, at first
+    const KEY_TOP_SPEED = 980; // ...rising to this while a key is held, so it feels like scrolling
+    let holdStart = 0;
+    const CATCH_UP = 0.42; // seconds to reach the reader's side, however far
+
+    const sections = () =>
+      Array.from(document.querySelectorAll<HTMLElement>(".tg-home > section:not(.mz), .newsletter-wrap"));
+
+    let pos = { x: 0, y: 0 };
+    let target: { x: number; y: number } | null = null;
+    let speed = 0;
+    let out = false; // walking the page (true) or back in the maze (false)
+    let manual = false; // placed by hand: stays put until the reader changes section
+    let lastSection = -1;
+    let lastKey = 0;
+    let facing = Math.PI / 2;
+    let stride = 0;
+    let moving = 0;
+    const keys = new Set<string>();
+    const pressedAt = new Map<string, number>();
+    let raf = 0;
+    let prev = 0;
+    const JUMP_MS = 380;
+    // a quick change of section while it is being steered
+    let jump: { t0: number; from: number; to: number; y0: number; y1: number; i: number } | null = null;
+
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const scrollToY = (y: number) => window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+
+    function jumpTo(i: number, down: boolean) {
+      const sec = sections()[i];
+      if (!sec) return;
+      const top = sec.getBoundingClientRect().top + pageY();
+      const bottom = top + sec.offsetHeight;
+      const maxScroll = document.documentElement.scrollHeight - innerHeight;
+      // going down: show the new section from its top; going up: from its end
+      const to = Math.min(Math.max(down ? top : bottom - innerHeight, 0), maxScroll);
+      const y1 = down ? top + 90 : bottom - 70;
+      hush();
+      jump = { t0: performance.now(), from: pageY(), to, y0: pos.y, y1, i };
+      lastKey = performance.now();
+      wake();
+    }
+
+    const pageY = () => window.scrollY;
+    const heroBottom = () => (hero ? hero.getBoundingClientRect().bottom + pageY() : 0);
+
+    // where the hero's figure is now, in page coordinates
+    function heroSpot() {
+      if (!heroPerson) return null;
+      const r = heroPerson.querySelector(".mz-umbrella")?.getBoundingClientRect() ?? heroPerson.getBoundingClientRect();
+      if (!r.width) return null;
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 + pageY() };
+    }
+
+    // the section the reader is looking at: the one under the 45% line
+    function currentSection() {
+      const line = innerHeight * 0.45;
+      const list = sections();
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i].getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) return i;
+      }
+      return -1;
+    }
+
+    // a free spot in the margin beside a section, at the reader's eye level
+    function spotIn(i: number) {
+      const sec = sections()[i];
+      const r = sec.getBoundingClientRect();
+      const shell = (sec.querySelector(".shell") as HTMLElement | null)?.getBoundingClientRect() ?? r;
+      const leftGap = shell.left;
+      const rightGap = innerWidth - shell.right;
+      let side = i % 2 === 0 ? "left" : "right";
+      if (side === "left" && leftGap < 64 && rightGap > leftGap) side = "right";
+      if (side === "right" && rightGap < 64 && leftGap > rightGap) side = "left";
+      const x = side === "left" ? Math.max(30, leftGap / 2) : innerWidth - Math.max(30, rightGap / 2);
+      const top = r.top + pageY();
+      let y = pageY() + innerHeight * 0.62;
+      y = Math.min(Math.max(y, top + 70), top + r.height - 50);
+      y = Math.min(Math.max(y, pageY() + 90), pageY() + innerHeight - 60);
+      return { x, y };
+    }
+
+    function goTo(t: { x: number; y: number }) {
+      target = t;
+      const d = Math.hypot(t.x - pos.x, t.y - pos.y);
+      // quick, so it never holds the reader up, but never a blur
+      speed = Math.min(2600, Math.max(700, d / CATCH_UP));
+      wake();
+    }
+
+    function setOut(v: boolean) {
+      out = v;
+      walker!.classList.toggle("is-out", v);
+      hero?.classList.toggle("is-away", v);
+    }
+
+    // decide what the figure should be doing after a scroll or resize
+    function update() {
+      if (!wide.matches) {
+        if (out) setOut(false);
+        return;
+      }
+      const i = currentSection();
+      if (i === -1) {
+        // back at the maze: the figure goes home to it
+        hush();
+        pendingSay = -1;
+        if (out && pageY() < heroBottom()) {
+          const spot = heroSpot();
+          manual = false;
+          keys.clear();
+          if (spot) goTo(spot);
+          else setOut(false);
+        }
+        lastSection = -1;
+        return;
+      }
+      if (!out) {
+        // leave the maze from where the figure stands, or from the top edge
+        const spot = heroSpot();
+        const onPage = spot && spot.y > pageY() - 40 && spot.y < pageY() + innerHeight + 40;
+        const first = spotIn(i);
+        pos = onPage ? spot! : { x: first.x, y: pageY() - 30 };
+        setOut(true);
+        draw();
+      }
+      const keptByHand = manual && performance.now() - lastKey < 600;
+      if (i !== lastSection && !keptByHand) manual = false;
+      if (i !== lastSection) {
+        hush();
+        pendingSay = i;
+      }
+      lastSection = i;
+      if (!manual) goTo(spotIn(i));
+    }
+
+    let queued = false;
+    function queueUpdate() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    }
+    addEventListener("scroll", queueUpdate, { passive: true });
+    addEventListener("resize", queueUpdate);
+    wide.addEventListener("change", queueUpdate);
+
+    // ---------------------------------------------------------- steering
+    const typing = (el: Element | null) =>
+      !!el && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable);
+
+    addEventListener("keydown", (e) => {
+      if (!out || !(e.code in KEYMAP)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || typing(document.activeElement)) return;
+      if (hero?.classList.contains("is-here")) return; // the maze has the controls
+      e.preventDefault();
+      if (!keys.has(e.code)) {
+        if (!keys.size) holdStart = performance.now();
+        pressedAt.set(e.code, performance.now());
+        if (!jump) hush();
+      }
+      keys.add(e.code);
+      manual = true;
+      target = null;
+      lastKey = performance.now();
+      wake();
+    });
+    // a quick tap still takes a short step: the key counts as held for 160ms
+    addEventListener("keyup", (e) => {
+      const held = performance.now() - (pressedAt.get(e.code) ?? 0);
+      const code = e.code;
+      if (held >= 160) keys.delete(code);
+      else setTimeout(() => keys.delete(code), 160 - held);
+    });
+    addEventListener("blur", () => keys.clear());
+
+    // ---------------------------------------------------------- drawing
+    function draw() {
+      const swing = Math.sin(stride) * 7 * moving;
+      const deg = (facing * 180) / Math.PI + 90;
+      const bob = 1 + Math.abs(Math.sin(stride)) * 0.03 * moving;
+      walker!.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) scale(${bob.toFixed(3)})`;
+      feet.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
+      footL.setAttribute("cy", (-29 - swing).toFixed(2));
+      footR.setAttribute("cy", (-29 + swing).toFixed(2));
+      feet.setAttribute("opacity", (0.35 + 0.65 * moving).toFixed(2));
+      const sway = reduced ? 0 : Math.sin(stride * 0.5) * 4 * moving;
+      umbrella.setAttribute("transform", `rotate(${(deg * 0.15 + sway).toFixed(1)})`);
+    }
+
+    function wake() {
+      clearTimeout(settleTimer);
+      if (!raf) {
+        prev = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    }
+
+    function frame(now: number) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      let walked = 0;
+
+      if (jump) {
+        const t = Math.min(1, (now - jump.t0) / (reduced ? 1 : JUMP_MS));
+        const e = easeOut(t);
+        scrollToY(jump.from + (jump.to - jump.from) * e);
+        const ny = jump.y0 + (jump.y1 - jump.y0) * e;
+        walked = Math.abs(ny - pos.y);
+        facing = ny > pos.y ? Math.PI / 2 : -Math.PI / 2;
+        pos = { x: pos.x, y: ny };
+        lastKey = now;
+        if (t >= 1) {
+          const i = jump.i;
+          jump = null;
+          lastSection = i;
+          pendingSay = i;
+        }
+      } else if (keys.size) {
+        let kx = 0, ky = 0;
+        keys.forEach((k) => {
+          kx += KEYMAP[k][0];
+          ky += KEYMAP[k][1];
+        });
+        const len = Math.hypot(kx, ky);
+        if (len) {
+          const held = Math.min(1, (now - holdStart) / 900);
+          const stepLen = (KEY_SPEED + (KEY_TOP_SPEED - KEY_SPEED) * held * held) * dt;
+          const nx = Math.min(Math.max(pos.x + (kx / len) * stepLen, 26), innerWidth - 26);
+          const maxY = document.documentElement.scrollHeight - 36;
+          // the hedges keep it out of the maze; everywhere else is open
+          const ny = Math.min(Math.max(pos.y + (ky / len) * stepLen, heroBottom() + 30), maxY);
+          walked = Math.hypot(nx - pos.x, ny - pos.y);
+          if (walked) facing = Math.atan2(ny - pos.y, nx - pos.x);
+          pos = { x: nx, y: ny };
+          lastKey = now;
+          // over the edge of the section: on to the next one (or back)
+          const list = sections();
+          const sec = list[lastSection];
+          if (sec) {
+            const secTop = sec.getBoundingClientRect().top + pageY();
+            const secBottom = secTop + sec.offsetHeight;
+            if (ky > 0 && pos.y > secBottom - 24 && lastSection < list.length - 1) jumpTo(lastSection + 1, true);
+            else if (ky < 0 && pos.y < secTop + 24 && lastSection > 0) jumpTo(lastSection - 1, false);
+          }
+          if (!jump) {
+            // inside a tall section, the page follows the figure to the screen edge
+            const top = pos.y - pageY();
+            if (top > innerHeight - 90) scrollToY(pageY() + top - (innerHeight - 90));
+            else if (top < 100) scrollToY(pageY() + top - 100);
+          }
+        }
+      } else if (target) {
+        const dx = target.x - pos.x;
+        const dy = target.y - pos.y;
+        const d = Math.hypot(dx, dy);
+        const stepLen = reduced ? d : speed * dt;
+        if (d <= stepLen || d < 0.5) {
+          walked = d;
+          pos = { ...target };
+          target = null;
+          // arrived back at the maze: hand the figure back
+          if (lastSection === -1 && out) setOut(false);
+          // arrived beside a new section: say its line
+
+        } else {
+          walked = stepLen;
+          facing = Math.atan2(dy, dx);
+          pos = { x: pos.x + (dx / d) * stepLen, y: pos.y + (dy / d) * stepLen };
+        }
+      }
+
+      stride += walked * 0.16;
+      moving += ((walked > 0 ? 1 : 0) - moving) * Math.min(1, dt * 10);
+      draw();
+
+      if (jump || keys.size || target || moving > 0.02) raf = requestAnimationFrame(frame);
+      else {
+        moving = 0;
+        draw();
+        raf = 0;
+        // it speaks only once it has stood still for a moment in a new section
+        clearTimeout(settleTimer);
+        if (pendingSay !== -1 && pendingSay === lastSection) {
+          settleTimer = window.setTimeout(() => {
+            if (raf || keys.size || jump || pendingSay !== lastSection) return;
+            pendingSay = -1;
+            say(lastSection);
+          }, 500);
+        }
+      }
+    }
+
+    update();
+  }
+</script>

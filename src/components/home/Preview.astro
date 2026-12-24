@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../../data/illustrations.js";
 import Arrow from "../Arrow.astro";
 
 const { heading, blurb, items, ctaLabel, ctaHref, variant = "light" } =
@@ -24,7 +25,7 @@ const { heading, blurb, items, ctaLabel, ctaHref, variant = "light" } =
           <li>
             <a href={item.href}>
               <span class:list={["thumb", { "thumb-dark": variant === "dive" }]}>
-                <img src={item.image} alt="" width="1200" height="675" loading="lazy" />
+                <img src={item.image} alt={altFor(item.image)} width="1200" height="675" loading="lazy" />
               </span>
               <span class="row-body">
                 <span class="row-title">{item.title}</span>

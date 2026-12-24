@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-07-18"
 readingTime: "7 min read"
-image: "/img/art/what-open-source-ai-means.svg"
+image: "/img/illustrations/articles/open-source-ai-open-toolbox.webp"
 keyword: "what is open source AI"
 keywords: "open weights vs open source, AI model licences, open source AI definition"
 takeaways:

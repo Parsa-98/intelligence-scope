@@ -5,7 +5,7 @@ description: "High risk obligations under the AI Act were due on 2 August 2026. 
 topic: "Policy"
 date: "2026-08-04"
 readingTime: "6 min read"
-image: "/img/news/eu-ai-act.svg"
+image: "/img/illustrations/news/eu-ai-act-deadline-calendar.webp"
 keyword: "EU AI Act August 2026"
 keywords: "AI Act high risk deadline, Digital Omnibus, Article 50 transparency, AI Act compliance 2026"
 source: "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force"
@@ -43,7 +43,7 @@ High risk AI embedded inside products already regulated under EU product law, li
 The obligation on member states to establish regulatory sandboxes, originally 2026, moved to 2 August 2027.
 
 <figure class="chart">
-  <img src="/img/charts/eu-ai-act-timeline.svg" alt="Timeline of EU AI Act deadlines showing which obligations apply from August 2026 and which moved to December 2027 and August 2028" width="680" height="386" loading="lazy" />
+  <img src="/img/illustrations/charts/eu-ai-act-timeline.svg" alt="Timeline of EU AI Act deadlines showing which obligations apply from August 2026 and which moved to December 2027 and August 2028" width="680" height="386" loading="lazy" />
   <figcaption>The dates that moved, and the ones that did not. Source: EU Digital Omnibus provisional agreement of 6 May 2026, confirmed by the Council on 13 May 2026.</figcaption>
 </figure>
 

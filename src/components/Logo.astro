@@ -1,32 +1,49 @@
 ---
-// The Thinking Gravity logo: the original network mark with the new name set in Bodoni.
-//   public/logo.png          full-colour, for light backgrounds
-//   public/logo-on-dark.png  white variant, for the navy footer
+// The Thinking Gravity logo: the umbrella walker, with the name set beside it
+// as real text (sharp at any size, and readable by search engines).
+//   public/logo-mark.webp          full colour, for light backgrounds
+//   public/logo-mark-on-dark.webp  white figure, for the navy footer
 //
-// To swap in a higher-resolution or vector file later, replace those two
-// files (or point src at /logo.svg) and nothing else needs to change.
-const { variant = "light", width = 252 } = Astro.props;
+// `width` is the width of the whole lockup; the mark and the name scale with it.
+const { variant = "light", width = 224 } = Astro.props;
 
-const src = variant === "dark" ? "/logo-on-dark.png" : "/logo.png";
-// Both files are 980 x 353, lifted from the supplied logo artwork.
-const ratio = 353 / 980;
+const src = variant === "dark" ? "/logo-mark-on-dark.webp" : "/logo-mark.webp";
+const markH = Math.round(width * 0.27);
+const markW = Math.round((markH * 159) / 192); // artwork is 159 x 192
 ---
 
-<img
-  class="logo"
-  src={src}
-  alt="Thinking Gravity"
-  width={width}
-  height={Math.round(width * ratio)}
-  style={`--logo-w:${width}px`}
-  decoding="async"
-/>
+<span class:list={["logo", variant]} style={`--logo-w:${width}px`}>
+  <img src={src} alt="" width={markW} height={markH} decoding="async" />
+  <span class="name">Thinking<br />Gravity</span>
+</span>
 
 <style>
   .logo {
-    display: block;
-    width: var(--logo-w);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-w) * 0.045);
     max-width: 100%;
+    width: var(--logo-w);
+    color: #0b1f45;
+  }
+
+  .logo.dark {
+    color: #fff;
+  }
+
+  img {
+    display: block;
+    flex: none;
+    width: calc(var(--logo-w) * 0.223);
     height: auto;
+  }
+
+  .name {
+    font-family: var(--font-display, Georgia, serif);
+    font-weight: 600;
+    font-size: calc(var(--logo-w) * 0.118);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 </style>

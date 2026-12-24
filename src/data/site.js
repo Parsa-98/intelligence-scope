@@ -38,7 +38,7 @@ export const footerSections = [
   },
 ];
 
-// Social profiles. Empty until the accounts exist — the footer simply omits the
+// Social profiles. Empty until the accounts exist; the footer simply omits the
 // row rather than showing links that go nowhere. Add entries like
 // { label: "LinkedIn", href: "https://...", icon: "linkedin" } when you have them.
 // Available icons: twitter, linkedin, youtube, mail.

@@ -7,7 +7,7 @@ topic: "AI Basics"
 date: "2026-07-29"
 updated: "2026-08-09"
 readingTime: "9 min read"
-image: "/img/art/what-is-generative-ai.svg"
+image: "/img/illustrations/articles/generative-ai-pencil-drawing-the-sea.webp"
 keyword: "what is generative AI"
 keywords: "generative AI explained, diffusion models, generative vs discriminative, AI hallucination"
 takeaways:
@@ -34,7 +34,7 @@ For most of machine learning's history, models answered closed questions. Is thi
 Generative AI hands you the thing itself.
 
 <figure class="chart">
-  <img src="/img/charts/discriminative-vs-generative.svg" alt="Diagram contrasting a model that takes a photo and outputs the label cat with a model that takes the words a cat in watercolour and outputs a new image" width="680" height="262" loading="lazy" />
+  <img src="/img/illustrations/charts/discriminative-vs-generative.svg" alt="Diagram contrasting a model that takes a photo and outputs the label cat with a model that takes the words a cat in watercolour and outputs a new image" width="680" height="262" loading="lazy" />
   <figcaption>Two models can learn from the same pile of pictures and end up able to do completely different things.</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ Learning a boundary is far easier than learning the whole distribution. That is 
 Whatever you make of the technology, the adoption curve is not ambiguous.
 
 <figure class="chart">
-  <img src="/img/charts/org-ai-adoption.svg" alt="Grouped bar chart showing organisations using any AI rising from 78 to 88 per cent and generative AI specifically rising from 71 to 79 per cent between 2024 and 2025" width="680" height="338" loading="lazy" />
+  <img src="/img/illustrations/charts/org-ai-adoption.svg" alt="Grouped bar chart showing organisations using any AI rising from 78 to 88 per cent and generative AI specifically rising from 71 to 79 per cent between 2024 and 2025" width="680" height="338" loading="lazy" />
   <figcaption>Generative AI moved from novelty to standard business software in about three years, which is faster than almost any workplace technology before it.</figcaption>
 </figure>
 

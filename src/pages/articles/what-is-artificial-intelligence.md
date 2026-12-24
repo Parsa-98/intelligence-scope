@@ -7,7 +7,7 @@ topic: "AI Basics"
 date: "2026-08-04"
 updated: "2026-08-09"
 readingTime: "10 min read"
-image: "/img/art/what-is-artificial-intelligence.svg"
+image: "/img/illustrations/articles/what-is-artificial-intelligence-lightbulb-orchard.webp"
 keyword: "what is artificial intelligence"
 keywords: "artificial intelligence explained, AI for beginners, narrow AI vs AGI, how AI works"
 takeaways:
@@ -34,7 +34,7 @@ You have almost certainly used artificial intelligence today. Not in the science
 That gap between using it and knowing you are using it is the reason the word is so slippery.
 
 <figure class="chart">
-  <img src="/img/charts/pew-ai-use.svg" alt="Bar chart showing 49% of US adults have used an AI chatbot, 60% read AI summaries in search, 24% use a chatbot daily and 38% of employed adults use one for work" width="680" height="232" loading="lazy" />
+  <img src="/img/illustrations/charts/pew-ai-use.svg" alt="Bar chart showing 49% of US adults have used an AI chatbot, 60% read AI summaries in search, 24% use a chatbot daily and 38% of employed adults use one for work" width="680" height="232" loading="lazy" />
   <figcaption>The chatbot figure was 33% two years earlier. The line most people cross without noticing is the second one.</figcaption>
 </figure>
 
@@ -80,7 +80,7 @@ No single step contains any insight. What emerges after enough repetitions is a 
 Almost every AI system in the world today is **narrow AI**: capable inside a defined domain, useless outside it. A model that writes fluent prose cannot drive. A model that plays Go at superhuman level cannot play draughts without being retrained from scratch.
 
 <figure class="chart">
-  <img src="/img/charts/narrow-vs-general.svg" alt="Diagram showing three tasks a narrow AI can each do well, and a fourth line, doing all three after learning only one, which would require general AI" width="680" height="274" loading="lazy" />
+  <img src="/img/illustrations/charts/narrow-vs-general.svg" alt="Diagram showing three tasks a narrow AI can each do well, and a fourth line, doing all three after learning only one, which would require general AI" width="680" height="274" loading="lazy" />
   <figcaption>The first three lines are ordinary products you can buy today. The fourth is the research problem, and nothing on the market is close to it.</figcaption>
 </figure>
 

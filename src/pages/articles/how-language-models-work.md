@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-08-01"
 readingTime: "11 min read"
-image: "/img/art/how-language-models-work.svg"
+image: "/img/illustrations/articles/how-language-models-work-stepping-stones.webp"
 keyword: "how do large language models work"
 keywords: "transformer architecture, self-attention explained, LLM pretraining, context window"
 takeaways:

@@ -5,7 +5,7 @@ description: "Researchers ran 3,168 adversarial attempts against two AI web agen
 topic: "Safety"
 date: "2026-07-14"
 readingTime: "6 min read"
-image: "/img/news/prompt-injection.svg"
+image: "/img/illustrations/news/prompt-injection-envelope-through-the-gate.webp"
 keyword: "prompt injection AI agents"
 keywords: "indirect prompt injection, AI agent security, StakeBench, agent browsing safety"
 source: "https://arxiv.org/abs/2606.13385"
@@ -31,7 +31,7 @@ A team from Nanyang Technological University, ST Engineering, IBM Research and t
 The results are not close.
 
 <figure class="chart">
-  <img src="/img/charts/prompt-injection-success.svg" alt="Chart showing prompt injection attack success rates, with indirect injection between 41 and 68 percent and direct injection above 79 percent" width="680" height="194" loading="lazy" />
+  <img src="/img/illustrations/charts/prompt-injection-success.svg" alt="Chart showing prompt injection attack success rates, with indirect injection between 41 and 68 percent and direct injection above 79 percent" width="680" height="194" loading="lazy" />
   <figcaption>Attack success rates measured across 3,168 adversarial runs on two agents. Source: StakeBench, arXiv 2606.13385, June 2026.</figcaption>
 </figure>
 

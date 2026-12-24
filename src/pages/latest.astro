@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../data/illustrations.js";
 import Layout from "../layouts/Layout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import Arrow from "../components/Arrow.astro";
@@ -51,7 +52,7 @@ const jsonld = {
       <section class="shell lead-wrap">
         <a class="lead" href={lead.url}>
           <span class="lead-media">
-            <img src={lead.image} alt="" width="1200" height="675" loading="eager" />
+            <img src={lead.image} alt={altFor(lead.image)} width="1200" height="675" loading="eager" />
           </span>
           <span class="lead-body">
             <span class="flag">Newest</span>

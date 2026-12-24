@@ -6,7 +6,7 @@ cluster: "Deep Dives"
 topic: "Deep Dives"
 date: "2026-08-06"
 readingTime: "9 min read"
-image: "/img/art/how-ai-agents-work.svg"
+image: "/img/illustrations/articles/how-ai-agents-work-mechanical-bird.webp"
 keyword: "how do AI agents work"
 keywords: "AI agent loop, tool use, agent planning, agent memory, autonomous agents"
 takeaways:

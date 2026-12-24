@@ -5,7 +5,7 @@ description: "Eight models worth running in production, what each one is actuall
 date: "2026-08-09"
 checked: "2026-08-09"
 readingTime: "12 min read"
-image: "/img/best/large-language-models.svg"
+image: "/img/illustrations/best/best-large-language-models-three-typewriters.webp"
 keyword: "best large language models"
 keywords: "best LLMs 2026, LLM pricing comparison, Claude Opus 5 price, GPT-5.6 pricing, Gemini 2.5 Flash cost, DeepSeek V4 pricing, open weight models"
 handsOn: false
@@ -117,7 +117,7 @@ Start with the number that does decide the bill.
 Input and output are not priced alike anywhere on this list. Reading a prompt can be processed across the whole sequence at once. Writing a reply happens one token at a time, and every token means another pass through the model. The pricing follows the compute.
 
 <figure class="chart">
-  <img src="/img/charts/llm-input-vs-output.svg" alt="Grouped bar chart comparing input and output prices per million tokens for six large language models" width="680" height="338" loading="lazy" />
+  <img src="/img/illustrations/charts/llm-input-vs-output.svg" alt="Grouped bar chart comparing input and output prices per million tokens for six large language models" width="680" height="338" loading="lazy" />
   <figcaption>The gap between the pale bar and the solid one is the part of your bill you control by changing what the product writes, not by changing the prompt.</figcaption>
 </figure>
 
@@ -130,7 +130,7 @@ If you are optimising cost, look at what your product writes before you look at 
 Laid out side by side, the range of output prices on this list is not subtle.
 
 <figure class="chart">
-  <img src="/img/charts/llm-output-pricing.svg" alt="Horizontal bar chart of price per million output tokens for ten large language models, from Claude Fable 5 at fifty dollars to DeepSeek V4 Flash at twenty eight cents" width="680" height="430" loading="lazy" />
+  <img src="/img/illustrations/charts/llm-output-pricing.svg" alt="Horizontal bar chart of price per million output tokens for ten large language models, from Claude Fable 5 at fifty dollars to DeepSeek V4 Flash at twenty eight cents" width="680" height="430" loading="lazy" />
   <figcaption>Ten models, one axis. The four at the bottom are not toys, they are the models most production traffic should be running on.</figcaption>
 </figure>
 
@@ -147,7 +147,7 @@ Models do not split text the same way. The same paragraph becomes a different nu
 This is not speculation. [Anthropic's own pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) notes that models from Claude 4.7 onward use a newer tokeniser that produces roughly 30% more tokens for the same text than earlier models.
 
 <figure class="chart">
-  <img src="/img/charts/llm-tokenizer-effect.svg" alt="Bar chart showing an unchanged twenty five dollar list rate alongside an adjusted thirty two dollar fifty effective rate for the same text" width="680" height="164" loading="lazy" />
+  <img src="/img/illustrations/charts/llm-tokenizer-effect.svg" alt="Bar chart showing an unchanged twenty five dollar list rate alongside an adjusted thirty two dollar fifty effective rate for the same text" width="680" height="164" loading="lazy" />
   <figcaption>The third bar is our calculation, not a published price. It applies Anthropic's stated 30% token increase to the unchanged list rate to show the effect on the same body of text.</figcaption>
 </figure>
 

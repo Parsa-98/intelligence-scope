@@ -224,7 +224,7 @@ const deptNames = Object.fromEntries(departments.map((d) => [d.id, d.name]));
         : "What do you want AI to help with?";
       trayHelp.textContent = cap
         ? `${cap.name} is ready. Choose a team below.`
-        : "Drag a capability onto a team — or select it, then choose a team.";
+        : "Drag a capability onto a team, or select it and then choose a team.";
 
       depts.forEach((d) => {
         const btn = d.querySelector(".add-text");

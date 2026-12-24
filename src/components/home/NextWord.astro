@@ -1,0 +1,235 @@
+---
+// "What comes next?": a one-minute experiment. Change the context and the
+// most likely next word changes with it.
+import Arrow from "../Arrow.astro";
+
+const endings = [
+  {
+    lead: "Storm clouds gather over the garden.",
+    word: "rain",
+    note: "“Storm clouds” makes rain a likely ending. Change the context and another word might fit better.",
+  },
+  {
+    lead: "The barista grinds fresh beans.",
+    word: "coffee",
+    note: "“Barista” and “beans” point toward coffee. The same final phrase now has a different likely ending.",
+  },
+  {
+    lead: "Grandma’s kitchen is just as I remember.",
+    word: "home",
+    note: "Here, a memory makes “home” feel natural. The clues can be emotional as well as literal.",
+  },
+];
+const first = endings[0];
+---
+
+<section class="tg-next" aria-labelledby="next-heading" data-walker-says="Try coffee. Same sentence, different ending.">
+  <div class="shell grid">
+    <div class="intro">
+      <h2 id="next-heading">What comes<br /><em>next?</em></h2>
+      <p class="lede">
+        A language model writes by guessing which word comes next, over and
+        over. The words before it decide the guess. Pick a different first
+        sentence and watch the likely ending change with it.
+      </p>
+      <a class="tg-jump" href="/articles/how-language-models-work">
+        Learn how language models work <Arrow width={18} />
+      </a>
+    </div>
+
+    <div class="sheet" data-endings={JSON.stringify(endings)}>
+      <div class="sheet-top">
+        <i class="count" aria-hidden="true">01 / 03</i>
+      </div>
+      <h3 aria-live="polite">
+        <span class="lead">{first.lead}</span> It smells like
+        <span class="word">{first.word}</span>.
+      </h3>
+      <div class="choices" role="group" aria-label="Try a different ending">
+        {endings.map((e, i) => (
+          <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-i={i}>
+            {e.word}
+          </button>
+        ))}
+      </div>
+      <p class="note">{first.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tg-next {
+    background: var(--tg-dark);
+    color: #fffaea;
+    padding: 104px 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 49% 51%;
+    align-items: center;
+  }
+
+  h2 {
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 5vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: inherit;
+  }
+
+  h2 em {
+    font-style: italic;
+  }
+
+  .lede {
+    max-width: 30em;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.52;
+    color: rgb(255 255 255 / 0.84);
+  }
+
+  .tg-next .tg-jump {
+    margin-top: 30px;
+    color: var(--tg-dark-hl);
+  }
+
+  .sheet {
+    position: relative;
+    min-height: 388px;
+    padding: 44px 47px;
+    background: var(--tg-card);
+    color: #0b2a26;
+    box-shadow: 7px 8px 0 var(--tg-shadow);
+  }
+
+  .sheet-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .count {
+    font: italic 400 1.05rem var(--font-display);
+  }
+
+  h3 {
+    min-height: 2.5em;
+    margin: 28px 0 24px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: inherit;
+  }
+
+  .word {
+    color: #0e51bd;
+    font-style: italic;
+    border-bottom: 2px dashed currentColor;
+  }
+
+  .lead,
+  .word,
+  .note {
+    transition: opacity 0.22s ease;
+  }
+
+  .sheet.is-swapping .lead,
+  .sheet.is-swapping .word,
+  .sheet.is-swapping .note {
+    opacity: 0;
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .choices button {
+    padding: 10px 26px;
+    border: 1px solid color-mix(in srgb, var(--tg-acc) 65%, transparent);
+    border-radius: 40px;
+    background: none;
+    color: var(--tg-acc);
+    font: 400 1.2rem var(--font-display);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .choices button:hover {
+    background: color-mix(in srgb, var(--tg-acc) 10%, transparent);
+  }
+
+  .choices button[aria-pressed="true"] {
+    background: var(--tg-acc);
+    border-color: var(--tg-acc);
+    color: #fff;
+  }
+
+  .note {
+    margin: 24px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #375448;
+  }
+
+  @media (max-width: 959px) {
+    .tg-next {
+      padding: 64px 0;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    .sheet {
+      min-height: 0;
+      padding: 28px 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lead,
+    .word,
+    .note {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".tg-next .sheet").forEach((sheet) => {
+    const endings: { lead: string; word: string; note: string }[] = JSON.parse(sheet.dataset.endings || "[]");
+    const lead = sheet.querySelector(".lead")!;
+    const word = sheet.querySelector(".word")!;
+    const note = sheet.querySelector(".note")!;
+    const count = sheet.querySelector(".count")!;
+    const buttons = [...sheet.querySelectorAll<HTMLButtonElement>(".choices button")];
+    let timer = 0;
+
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const i = Number(b.dataset.i);
+        const e = endings[i];
+        if (!e || b.getAttribute("aria-pressed") === "true") return;
+        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        count.textContent = `0${i + 1} / 0${endings.length}`;
+        sheet.classList.add("is-swapping");
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          lead.textContent = e.lead;
+          word.textContent = e.word;
+          note.textContent = e.note;
+          sheet.classList.remove("is-swapping");
+        }, 200);
+      })
+    );
+  });
+</script>

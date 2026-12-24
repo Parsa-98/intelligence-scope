@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../data/illustrations.js";
 import Layout from "../layouts/Layout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import Arrow from "../components/Arrow.astro";
@@ -32,7 +33,7 @@ const jsonld = {
   description="Technical explanations of how AI is built. Transformers and attention, reasoning models, agent loops, retrieval-augmented generation and how models are evaluated."
   keywords="how AI works, transformer architecture, AI agents explained, retrieval augmented generation, AI evaluation, reasoning models"
   activeNav="Deep Dives"
-  image="/img/art/how-language-models-work.svg"
+  image="/img/illustrations/articles/how-language-models-work-stepping-stones.webp"
   jsonld={jsonld}
 >
   <section class="shell page-head">
@@ -52,7 +53,7 @@ const jsonld = {
         <p class="feat-label">Featured deep dive</p>
         <a class="feat" href={featured.url}>
           <span class="feat-media">
-            <img src={featured.image} alt="" width="1200" height="675" loading="eager" />
+            <img src={featured.image} alt={altFor(featured.image)} width="1200" height="675" loading="eager" />
           </span>
           <span class="feat-body">
             <span class="feat-title">{featured.title}</span>

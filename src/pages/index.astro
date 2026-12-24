@@ -1,60 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/home/Hero.astro";
+import MazeHero from "../components/home/MazeHero.astro";
 import AIFunnel from "../components/home/AIFunnel.astro";
-import LearningPath from "../components/home/LearningPath.astro";
-import ContentOverview from "../components/home/ContentOverview.astro";
-import { posts, byCluster, bySlug } from "../lib/posts.js";
+import StartCards from "../components/home/StartCards.astro";
+import NextWord from "../components/home/NextWord.astro";
+import FourSteps from "../components/home/FourSteps.astro";
+import OnYourDesk from "../components/home/OnYourDesk.astro";
+import QuestionScene from "../components/home/QuestionScene.astro";
+import Walker from "../components/home/Walker.astro";
+import { posts, bySlug } from "../lib/posts.js";
 
 const featured = bySlug("what-is-artificial-intelligence") ?? posts[0];
-
-const trim = (list) => list.map((p) => ({ title: p.title, url: p.url }));
-
-const blocks = [
-  {
-    title: "AI Basics",
-    desc: "The essential ideas in plain language, ordered so each piece builds on the one before it. No maths, no jargon left undefined.",
-    items: trim(byCluster("AI Basics").slice(0, 3)),
-    href: "/ai-basics",
-    cta: "Explore AI Basics",
-  },
-  {
-    title: "Deep Dives",
-    desc: "How the systems actually work — tokens, attention, agents, retrieval and evaluation — for when a good analogy stops being enough.",
-    items: trim(byCluster("Deep Dives").slice(0, 3)),
-    href: "/deep-dives",
-    cta: "Explore Deep Dives",
-  },
-  {
-    title: "Guides",
-    desc: "Applying it to real work: marketing, HR, finance, support and operations, plus everyday use at work, learning and creating.",
-    items: [
-      { title: "Use AI for Marketing", url: "/use-ai/marketing" },
-      { title: "Work Smarter With AI", url: "/use-ai/work" },
-      { title: "Learn Faster With AI", url: "/use-ai/learn" },
-    ],
-    href: "/use-ai",
-    cta: "Explore the guides",
-  },
-];
-
-// The two newer sections, shown below the main three.
-const extras = [
-  {
-    label: "Best AI",
-    title: "Which one should you use?",
-    desc: "Roundups and head-to-head comparisons of AI tools, models and companies, with the method stated and no affiliate links.",
-    href: "/best",
-    cta: "See the comparisons",
-  },
-  {
-    label: "AI News",
-    title: "What changed, and what it means",
-    desc: "Developments explained rather than announced. What actually shifted, what it does not change, and a link to the source.",
-    href: "/news",
-    cta: "Read the news",
-  },
-];
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
@@ -69,17 +25,96 @@ const jsonld = {
 
 <Layout
   title="Thinking Gravity | Understand Artificial Intelligence"
-  description="Clear explanations, practical insights and useful perspectives on artificial intelligence — what it is, how it works, and how to use it in real work."
+  description="Clear explanations, practical insights and useful perspectives on artificial intelligence: what it is, how it works, and how to use it in real work."
   keywords="understand artificial intelligence, AI explained, learn AI, how to use AI, AI publication"
   image={featured?.image}
   activeNav="Home"
   jsonld={jsonld}
 >
-  <Hero featured={featured} />
-
-  <AIFunnel />
-
-  <LearningPath />
-
-  <ContentOverview blocks={blocks} extras={extras} />
+  <div class="tg-home">
+    <MazeHero next="#ai-funnel" />
+    <AIFunnel />
+    <StartCards />
+    <NextWord />
+    <FourSteps />
+    <OnYourDesk />
+    <QuestionScene />
+    <Walker />
+  </div>
 </Layout>
+
+<style is:global>
+  /* The homepage palette. It starts green; reaching the centre of the maze
+     blends every value to its blue end (see MazeHero.astro). Only the
+     homepage has these, so other pages keep their own colours. */
+  body:has(.tg-home) {
+    --tg-bg: rgb(255 249 234);
+    --tg-sand: rgb(255 236 200);
+    --tg-ink: rgb(8 63 52);
+    --tg-acc: rgb(7 81 63);
+    --tg-mute: rgb(57 86 78);
+    --tg-kick: rgb(150 52 27);
+    --tg-line: rgb(148 169 154);
+    --tg-wire: rgb(102 146 132);
+    --tg-dark: rgb(7 63 53);
+    --tg-dark-hl: rgb(255 207 135);
+    --tg-card: rgb(255 246 223);
+    --tg-shadow: rgb(198 212 170);
+    background: var(--tg-bg);
+  }
+
+  body:has(.tg-home) .site-header {
+    border-bottom: 1px solid color-mix(in srgb, var(--tg-ink) 18%, transparent);
+  }
+
+  /* small typographic pieces shared by the homepage sections */
+  :where(.tg-home) .tg-label,
+  :where(.tg-home) .tg-small {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font: 600 0.78rem/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tg-kick);
+  }
+
+  :where(.tg-home) .tg-label::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e63e19;
+  }
+
+  :where(.tg-home) .tg-small i {
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  :where(.tg-home) .tg-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tg-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  :where(.tg-home) .tg-jump svg {
+    transition: transform 0.2s ease;
+  }
+
+  :where(.tg-home) .tg-jump:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  :where(.tg-home) .tg-jump:hover svg {
+    transform: translateX(3px);
+  }
+</style>

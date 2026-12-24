@@ -1,4 +1,5 @@
 ---
+import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
 import Arrow from "../components/Arrow.astro";
 import { bySlug, formatDate } from "../lib/posts.js";
@@ -20,7 +21,9 @@ const {
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const here = Astro.url.pathname.replace(/\/$/, "");
 
-const readingItems = reading
+// Every guide leads with how to check what AI gives back, then its own picks.
+const CHECKING = "how-to-check-ai-output";
+const readingItems = [CHECKING, ...reading.filter((slug) => slug !== CHECKING)]
   .map((slug) => bySlug(slug))
   .filter(Boolean);
 
@@ -76,7 +79,7 @@ const jsonld = faq.length
     </div>
 
     <figure class="head-art">
-      <img src={image} alt="" width="1200" height="675" loading="eager" decoding="async" />
+      <img src={image} alt={altFor(image)} width="1200" height="675" loading="eager" decoding="async" />
     </figure>
   </section>
 
@@ -111,7 +114,7 @@ const jsonld = faq.length
             <li>
               <a href={p.url}>
                 <span class="n-thumb">
-                  <img src={p.image} alt="" width="1200" height="675" loading="lazy" />
+                  <img src={p.image} alt={altFor(p.image)} width="1200" height="675" loading="lazy" />
                 </span>
                 <span class="n-body">
                   <span class="n-cat">{p.cluster}</span>

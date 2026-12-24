@@ -1,0 +1,1433 @@
+---
+// The homepage hero: a hedge maze shaped like a brain.
+//
+// A small figure under a red umbrella can be walked through the maze with the
+// arrow keys / WASD, or by clicking (or tapping) where it should go. The hedges
+// are real walls: public/hero/maze.bin is a 418 x 418 map of where the figure
+// can stand, made from the same artwork as the hedges.
+//
+// Reaching the clearing in the centre turns the maze, and the whole hero,
+// from green to blue in a wave of light. Walking off the bottom of the maze
+// scrolls on to the next section.
+//
+//   public/hero/hedges-green.webp   the maze, transparent background
+//   public/hero/hedges-blue.webp    the same maze, recoloured
+//   public/hero/maze.bin            walkable map (2-byte size, then 1 bit per 3px cell)
+import Arrow from "../Arrow.astro";
+
+const { next = "#ai-funnel" } = Astro.props;
+
+const paths = [
+  { label: "How AI learns from examples", href: "/articles/what-is-machine-learning" },
+  { label: "What happens inside a language model", href: "/articles/how-language-models-work" },
+  { label: "Using AI in a normal working week", href: "/use-ai/work" },
+];
+---
+
+<section class="mz" data-next={next} aria-labelledby="mz-title">
+  <div class="mz-bg" aria-hidden="true"></div>
+
+  <div class="shell mz-grid">
+    <div class="mz-copy">
+      <h1 id="mz-title">Lost in the <em>AI&nbsp;maze?</em></h1>
+      <p class="mz-lede">
+        Most of AI rests on a handful of ideas. We take them one at a time, in
+        plain words, with examples you can test yourself, and we say so when
+        nobody really knows the answer yet.
+      </p>
+      <div class="mz-actions">
+        <a class="mz-cta" href="/ai-basics">Start with the basics <Arrow width={20} /></a>
+        <a class="mz-link" href="/use-ai">
+          Or go straight to the guides
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="mz-stage-wrap">
+      <div
+        class="mz-stage"
+        tabindex="0"
+        role="application"
+        aria-roledescription="maze"
+        aria-label="Brain maze. Use the arrow keys or click to walk. Scroll down once and the walker follows a lit path to the centre; scroll again to skip."
+      >
+        <div class="mz-glow" aria-hidden="true"></div>
+
+
+        <img class="mz-layer mz-hedge" src="/hero/hedges-green.webp" alt="" width="1254" height="1254" fetchpriority="high" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge mz-blue" data-src="/hero/hedges-blue.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge mz-halo" data-src="/hero/hedges-blue.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+
+        <div class="mz-shine" aria-hidden="true">
+          <div class="mz-sparks"></div>
+        </div>
+
+        <svg class="mz-layer mz-world" viewBox="0 0 1254 1254" aria-hidden="true">
+          <defs>
+            <radialGradient id="mz-canopy-light" cx="38%" cy="32%" r="70%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".42"></stop>
+              <stop offset=".45" stop-color="#fff" stop-opacity=".08"></stop>
+              <stop offset="1" stop-color="#3a0500" stop-opacity=".28"></stop>
+            </radialGradient>
+            <radialGradient id="mz-shadow-fill">
+              <stop offset=".45" stop-color="#062314" stop-opacity=".34"></stop>
+              <stop offset="1" stop-color="#062314" stop-opacity="0"></stop>
+            </radialGradient>
+            <filter id="mz-trail-glow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="5" result="b"></feGaussianBlur>
+              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+
+          <g class="mz-guide" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="mz-guide-glow"></path>
+            <path class="mz-guide-core"></path>
+          </g>
+
+          <g class="mz-trail" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="mz-trail-glow" filter="url(#mz-trail-glow)"></path>
+            <path class="mz-trail-dots"></path>
+          </g>
+
+          <g class="mz-target" opacity="0">
+            <circle r="16" fill="none" stroke-width="3"></circle>
+            <circle r="4"></circle>
+          </g>
+
+          <g class="mz-person">
+            <ellipse class="mz-shadow" cx="-9" cy="13" rx="36" ry="32" fill="url(#mz-shadow-fill)"></ellipse>
+            <g class="mz-feet">
+              <ellipse class="mz-foot mz-foot-l" cx="-8" cy="-30" rx="5" ry="8"></ellipse>
+              <ellipse class="mz-foot mz-foot-r" cx="8" cy="-30" rx="5" ry="8"></ellipse>
+            </g>
+            <g class="mz-umbrella">
+              <circle r="31" fill="#b51f0c"></circle>
+              <path d="M0 0L0-31A31 31 0 0 1 21.9-21.9Z" fill="#ef3b1b"></path>
+              <path d="M0 0L21.9-21.9A31 31 0 0 1 31 0Z" fill="#d42a11"></path>
+              <path d="M0 0L31 0A31 31 0 0 1 21.9 21.9Z" fill="#ef3b1b"></path>
+              <path d="M0 0L21.9 21.9A31 31 0 0 1 0 31Z" fill="#d42a11"></path>
+              <path d="M0 0L0 31A31 31 0 0 1-21.9 21.9Z" fill="#ef3b1b"></path>
+              <path d="M0 0L-21.9 21.9A31 31 0 0 1-31 0Z" fill="#d42a11"></path>
+              <path d="M0 0L-31 0A31 31 0 0 1-21.9-21.9Z" fill="#ef3b1b"></path>
+              <path d="M0 0L-21.9-21.9A31 31 0 0 1 0-31Z" fill="#d42a11"></path>
+              <g stroke="#ffb48c" stroke-opacity=".55" stroke-width="1">
+                <path d="M0 0V-31M0 0H31M0 0V31M0 0H-31M0 0L21.9-21.9M0 0L21.9 21.9M0 0L-21.9 21.9M0 0L-21.9-21.9"></path>
+              </g>
+              <circle r="31" fill="url(#mz-canopy-light)"></circle>
+              <circle r="30.4" fill="none" stroke="#7d1606" stroke-width="1.4"></circle>
+              <circle r="3.6" fill="#f3e3c3"></circle>
+              <circle r="1.5" fill="#5a3b1a"></circle>
+            </g>
+          </g>
+        </svg>
+
+        <div class="mz-hint" aria-hidden="true">
+          <span class="mz-keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+          <span class="mz-hint-desk">or click to walk. Find the centre.</span>
+          <span class="mz-hint-touch">Tap a path to walk. Find the centre.</span>
+        </div>
+
+        <div class="mz-done" role="status" aria-live="polite">
+          <p class="mz-done-text">Thinking Gravity. Always at the centre of knowledge.</p>
+        </div>
+
+        <button type="button" class="mz-skip">Skip <span aria-hidden="true">↓</span></button>
+
+        <p class="mz-down" aria-hidden="true">Walk down to keep reading <span>↓</span></p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mz-paths" aria-label="Good first reads">
+    <div class="shell mz-paths-inner">
+      {paths.map((p) => (
+        <a href={p.href}>
+          <span>{p.label}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"></path></svg>
+        </a>
+      ))}
+    </div>
+  </nav>
+</section>
+
+<style>
+  .mz {
+    /* colours come from the page palette (--tg-*), which the script blends */
+    --mz-wave: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--tg-ink);
+  }
+
+  .mz-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 46% 62% at 72% 46%, var(--tg-sand) 0%, color-mix(in srgb, var(--tg-sand) 45%, var(--tg-bg)) 48%, transparent 78%),
+      var(--tg-bg);
+  }
+
+  .mz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 4vw, 72px);
+    min-height: clamp(600px, calc(100svh - 108px - 92px), 820px);
+    padding-block: 36px 84px;
+  }
+
+  .mz-copy {
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+  }
+
+
+
+  h1 {
+    margin: 26px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.1rem, 6.6vw, 6.4rem);
+    line-height: 0.97;
+    letter-spacing: -0.045em;
+    color: var(--tg-ink);
+  }
+
+  h1 em {
+    display: block;
+    font-style: italic;
+    color: var(--tg-acc);
+  }
+
+  .mz-lede {
+    margin: 28px 0 0;
+    max-width: 30em;
+    font-size: clamp(1.06rem, 1.35vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--tg-mute);
+  }
+
+  .mz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 36px;
+  }
+
+  .mz-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    height: 58px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--tg-acc);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -14px var(--tg-acc);
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+
+  .mz-cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .mz-cta :global(svg) {
+    transition: transform 0.2s ease;
+  }
+
+  .mz-cta:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .mz-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--tg-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mz-link:hover {
+    color: var(--tg-acc);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ------------------------------------------------------------ stage */
+
+  .mz-stage-wrap {
+    --size: min(44vw, calc(100svh - 108px - 92px - 110px), 640px);
+    width: max(420px, var(--size));
+    position: relative;
+  }
+
+  .mz-stage {
+    position: relative;
+    contain: layout style;
+    width: 100%;
+    aspect-ratio: 1;
+    outline: none;
+    border-radius: 24px;
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mz-stage[data-pointer]:focus-visible {
+    box-shadow: none;
+  }
+
+  .mz-stage:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tg-acc) 45%, transparent);
+  }
+
+  .mz-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .mz-glow {
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 51%, color-mix(in srgb, var(--tg-sand) 90%, transparent), transparent 68%);
+    pointer-events: none;
+  }
+
+
+  .mz-hedge {
+    filter: drop-shadow(0 10px 18px rgb(20 50 30 / 0.12));
+  }
+
+  .mz-blue {
+    filter: none;
+    -webkit-mask-image: radial-gradient(circle at 49.76% 50.7%, #000 calc(var(--mz-wave) * 92% - 14%), transparent calc(var(--mz-wave) * 92%));
+    mask-image: radial-gradient(circle at 49.76% 50.7%, #000 calc(var(--mz-wave) * 92% - 14%), transparent calc(var(--mz-wave) * 92%));
+    visibility: hidden;
+  }
+
+  .mz.is-waving .mz-blue,
+  .mz.is-lit .mz-blue {
+    visibility: visible;
+  }
+
+  /* A blurred copy that makes the blue hedges glow. It only exists once the
+     maze is lit, and only its opacity animates, so the blur is painted once
+     and then left to the compositor. */
+  .mz-halo {
+    display: none;
+    filter: blur(10px) brightness(1.5) saturate(1.3);
+    mix-blend-mode: screen;
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  .mz.is-lit .mz-halo {
+    display: block;
+    animation: mz-halo-in 1.2s ease-out forwards, mz-breathe 4.5s ease-in-out 1.2s infinite;
+  }
+
+  @keyframes mz-halo-in {
+    from { opacity: 0; }
+    to { opacity: 0.5; }
+  }
+
+  @keyframes mz-breathe {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.22; }
+  }
+
+  /* light burst at the centre */
+  .mz-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .mz-sparks :global(i) {
+    position: absolute;
+    left: 49.76%;
+    top: 50.7%;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: #e9f6ff;
+    box-shadow: 0 0 8px 2px rgb(120 200 255 / 0.9);
+    translate: -50% -50%;
+    animation: mz-spark var(--d) cubic-bezier(0.15, 0.6, 0.3, 1) var(--w) forwards;
+    opacity: 0;
+  }
+
+  @keyframes mz-spark {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
+  }
+
+  /* trail, target and the walker */
+  .mz-trail-dots {
+    stroke: var(--tg-acc);
+    stroke-width: 5;
+    stroke-dasharray: 0.1 13;
+    opacity: 0.55;
+  }
+
+  .mz-trail-glow {
+    stroke: #3aa2ff;
+    stroke-width: 7;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .mz.is-lit .mz-trail-glow {
+    opacity: 0.95;
+  }
+
+  .mz.is-lit .mz-trail-dots {
+    stroke: #fff;
+    opacity: 0.9;
+  }
+
+  .mz-target circle:first-child {
+    stroke: var(--tg-acc);
+  }
+
+  .mz-target circle:last-child {
+    fill: var(--tg-acc);
+  }
+
+  .mz-foot {
+    fill: #1d1a22;
+  }
+
+  /* hint, end message, scroll cue */
+  .mz-hint,
+  .mz-done,
+  .mz-down {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    transition: opacity 0.4s ease, translate 0.4s ease;
+  }
+
+  .mz-hint {
+    bottom: -58px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 20px -10px rgb(10 40 30 / 0.4);
+    font-size: 0.86rem;
+    color: var(--tg-ink);
+    pointer-events: none;
+  }
+
+  .mz-hint-touch {
+    display: none;
+  }
+
+  .mz-keys {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .mz-hint kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--tg-ink) 25%, transparent);
+    border-bottom-width: 2px;
+    font: 600 0.72rem/1 var(--font-ui);
+    background: #fff;
+  }
+
+  .mz.has-moved .mz-hint {
+    opacity: 0;
+    translate: -50% 8px;
+  }
+
+  .mz-done {
+    bottom: -60px;
+    width: max-content;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* the walk-down cue takes this spot when the figure nears the exit */
+  .mz.is-near-exit .mz-done {
+    visibility: hidden;
+  }
+
+  .mz-done-text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.3;
+    color: var(--tg-acc);
+  }
+
+  /* appears after the wave and stays while the maze is blue */
+  .mz.is-lit .mz-done {
+    animation: mz-done 0.8s ease forwards 0.9s;
+  }
+
+  @keyframes mz-done {
+    from { opacity: 0; translate: -50% -8px; }
+    to { opacity: 1; translate: -50% 0; }
+  }
+
+  /* the lit path to the centre, shown during the guided walk */
+  .mz-guide {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .mz.is-guiding .mz-guide {
+    opacity: 1;
+  }
+
+  .mz-guide-glow {
+    stroke: #ffe7a3;
+    stroke-width: 18;
+    opacity: 0.55;
+  }
+
+  .mz-guide-core {
+    stroke: #fffdf4;
+    stroke-width: 6;
+    stroke-dasharray: 1 15;
+  }
+
+  .mz.is-guiding .mz-guide-core {
+    animation: mz-flow 0.9s linear infinite;
+  }
+
+  @keyframes mz-flow {
+    to { stroke-dashoffset: -16; }
+  }
+
+  .mz-skip {
+    position: absolute;
+    right: 2%;
+    bottom: -56px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid color-mix(in srgb, var(--tg-ink) 25%, transparent);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.85);
+    color: var(--tg-ink);
+    font: 600 0.86rem var(--font-ui);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mz-skip:hover {
+    background: #fff;
+  }
+
+  .mz.is-guiding .mz-skip {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mz.is-guiding .mz-down,
+  .mz.is-guiding.is-near-exit .mz-down,
+  .mz.is-guiding .mz-hint {
+    opacity: 0;
+  }
+
+  .mz-down {
+    bottom: -50px;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--tg-mute);
+    opacity: 0;
+  }
+
+  .mz-down span {
+    display: inline-block;
+    animation: mz-nudge 1.4s ease-in-out infinite;
+  }
+
+  @keyframes mz-nudge { 50% { transform: translateY(3px); } }
+
+  .mz.is-near-exit .mz-down {
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------------ path strip */
+
+  .mz-paths {
+    border-top: 1px solid color-mix(in srgb, var(--tg-ink) 18%, transparent);
+  }
+
+  .mz-paths-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 92px;
+  }
+
+
+  .mz-paths a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    color: var(--tg-ink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  }
+
+
+  .mz-paths a svg {
+    align-self: center;
+    transition: transform 0.2s ease;
+  }
+
+  .mz-paths a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  .mz-paths a:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* ------------------------------------------------------------ small screens */
+
+  @media (max-width: 959px) {
+    .mz-grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding-block: 28px 64px;
+      gap: 40px;
+    }
+
+    .mz-stage-wrap {
+      width: min(100%, 560px);
+      justify-self: center;
+    }
+
+    .mz-keys,
+    .mz-hint-desk {
+      display: none;
+    }
+
+    .mz-hint-touch {
+      display: inline;
+    }
+
+    .mz-paths-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding-block: 24px;
+    }
+  }
+
+  @media (hover: none) {
+    .mz-keys, .mz-hint-desk { display: none; }
+    .mz-hint-touch { display: inline; }
+  }
+
+  /* nothing animates while the hero is scrolled out of view */
+  /* while the figure is out walking the page with the reader */
+  .mz-person {
+    transition: opacity 0.18s ease;
+  }
+
+  .mz.is-away .mz-person {
+    opacity: 0;
+  }
+
+  .mz.is-off *,
+  .mz.is-off *::before {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mz.is-lit .mz-halo,
+    .mz-down span {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ------------------------------------------------------------------ config
+  const WORLD = 1254; // artwork units; everything below is measured in these
+  const CENTRE = { x: 624, y: 636 }; // the clearing
+  const START = { x: 335, y: 1222 }; // just outside the bottom-left entrance
+  const WIN_RADIUS = 30;
+  const SPEED = 360; // your own walking, units per second (about 170 screen px/s on desktop)
+  const GUIDE_SPEED = 470; // the guided walk to the centre is a little quicker
+  const ACCEL = 9; // how fast it reaches full stride
+
+  type Pt = { x: number; y: number };
+
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  // The homepage palette, green -> blue. Defaults live in index.astro; the
+  // script blends between these two ends while the wave spreads.
+  const PALETTE: Record<string, [number[], number[]]> = {
+    bg: [[255, 249, 234], [243, 248, 255]],
+    sand: [[255, 236, 200], [214, 234, 255]],
+    ink: [[8, 63, 52], [7, 34, 77]],
+    acc: [[7, 81, 63], [17, 92, 196]],
+    mute: [[57, 86, 78], [62, 82, 112]],
+    kick: [[150, 52, 27], [17, 103, 204]],
+    line: [[148, 169, 154], [150, 172, 205]],
+    wire: [[102, 146, 132], [100, 140, 200]],
+    dark: [[7, 63, 53], [9, 36, 84]],
+    "dark-hl": [[255, 207, 135], [150, 205, 255]],
+    card: [[255, 246, 223], [236, 244, 255]],
+    shadow: [[198, 212, 170], [168, 196, 236]],
+  };
+
+  function init(root: HTMLElement) {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const stage = $<HTMLElement>(".mz-stage");
+    const person = $<SVGGElement>(".mz-person");
+    const feet = $<SVGGElement>(".mz-feet");
+    const footL = $<SVGEllipseElement>(".mz-foot-l");
+    const footR = $<SVGEllipseElement>(".mz-foot-r");
+    const umbrella = $<SVGGElement>(".mz-umbrella");
+    const target = $<SVGGElement>(".mz-target");
+    const trailDots = $<SVGPathElement>(".mz-trail-dots");
+    const trailGlow = $<SVGPathElement>(".mz-trail-glow");
+    const guideGlow = $<SVGPathElement>(".mz-guide-glow");
+    const guideCore = $<SVGPathElement>(".mz-guide-core");
+    const sparks = $<HTMLElement>(".mz-sparks");
+    const skipBtn = $<HTMLButtonElement>(".mz-skip");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // --------------------------------------------------------------- walk map
+    let G = 0;
+    let CELL = 3;
+    let free = new Uint8Array(0);
+    let dist = new Float32Array(0); // distance to the nearest hedge, in cells
+
+    const cellOf = (x: number, y: number) => {
+      const cx = (x / CELL) | 0, cy = (y / CELL) | 0;
+      return x < 0 || y < 0 || cx >= G || cy >= G ? -1 : cy * G + cx;
+    };
+    const isFree = (x: number, y: number) => {
+      const i = cellOf(x, y);
+      return i >= 0 && free[i] === 1;
+    };
+    const distAt = (x: number, y: number) => {
+      const i = cellOf(x, y);
+      return i >= 0 ? dist[i] : 0;
+    };
+    const centreOf = (i: number): Pt => ({ x: (i % G) * CELL + CELL / 2, y: ((i / G) | 0) * CELL + CELL / 2 });
+
+    function buildDistance() {
+      const N = G * G;
+      dist = new Float32Array(N);
+      for (let i = 0; i < N; i++) dist[i] = free[i] ? 1e9 : 0;
+      const E = 1.4142;
+      for (let y = 0; y < G; y++)
+        for (let x = 0; x < G; x++) {
+          const i = y * G + x;
+          if (!dist[i]) continue;
+          let d = dist[i];
+          if (x > 0) d = Math.min(d, dist[i - 1] + 1);
+          if (y > 0) {
+            d = Math.min(d, dist[i - G] + 1);
+            if (x > 0) d = Math.min(d, dist[i - G - 1] + E);
+            if (x < G - 1) d = Math.min(d, dist[i - G + 1] + E);
+          }
+          dist[i] = d;
+        }
+      for (let y = G - 1; y >= 0; y--)
+        for (let x = G - 1; x >= 0; x--) {
+          const i = y * G + x;
+          if (!dist[i]) continue;
+          let d = dist[i];
+          if (x < G - 1) d = Math.min(d, dist[i + 1] + 1);
+          if (y < G - 1) {
+            d = Math.min(d, dist[i + G] + 1);
+            if (x < G - 1) d = Math.min(d, dist[i + G + 1] + E);
+            if (x > 0) d = Math.min(d, dist[i + G - 1] + E);
+          }
+          dist[i] = d;
+        }
+    }
+
+    // Nearest walkable spot to a point, searching outwards ring by ring.
+    function snap(x: number, y: number, maxR = 40): Pt | null {
+      if (isFree(x, y)) return { x, y };
+      const cx = (x / CELL) | 0, cy = (y / CELL) | 0;
+      for (let r = 1; r <= maxR; r++) {
+        let best = -1, bestD = Infinity;
+        for (let dy = -r; dy <= r; dy++)
+          for (let dx = -r; dx <= r; dx++) {
+            if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+            const nx = cx + dx, ny = cy + dy;
+            if (nx < 0 || ny < 0 || nx >= G || ny >= G) continue;
+            const i = ny * G + nx;
+            if (free[i] && dx * dx + dy * dy < bestD) { bestD = dx * dx + dy * dy; best = i; }
+          }
+        if (best >= 0) return centreOf(best);
+      }
+      return null;
+    }
+
+    // ------------------------------------------------------- A* (allocation-free)
+    // The working arrays are made once and reused: a "generation" stamp marks
+    // which entries belong to the current search, so nothing is cleared or
+    // re-allocated between searches, even while the mouse is steering.
+    let gCost = new Float32Array(0), came = new Int32Array(0);
+    let seen = new Uint32Array(0), closed = new Uint32Array(0);
+    let heapI = new Int32Array(0), heapP = new Float32Array(0);
+    let gen = 0;
+    const DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1];
+    const DW = [1, 1, 1, 1, 1.4142, 1.4142, 1.4142, 1.4142];
+
+    function allocSearch() {
+      const N = G * G;
+      gCost = new Float32Array(N); came = new Int32Array(N);
+      seen = new Uint32Array(N); closed = new Uint32Array(N);
+      heapI = new Int32Array(N * 4); heapP = new Float32Array(N * 4);
+    }
+
+    function findPath(from: Pt, to: Pt, pull = true): Pt[] | null {
+      const s = cellOf(from.x, from.y), t = cellOf(to.x, to.y);
+      if (s < 0 || t < 0 || !free[s] || !free[t]) return null;
+      gen++;
+      let size = 0;
+      const push = (i: number, p: number) => {
+        if (size >= heapI.length) return;
+        let k = size++;
+        while (k > 0) {
+          const parent = (k - 1) >> 1;
+          if (heapP[parent] <= p) break;
+          heapI[k] = heapI[parent]; heapP[k] = heapP[parent];
+          k = parent;
+        }
+        heapI[k] = i; heapP[k] = p;
+      };
+      const pop = () => {
+        const top = heapI[0];
+        const li = heapI[--size], lp = heapP[size];
+        let k = 0;
+        for (;;) {
+          const a = 2 * k + 1;
+          if (a >= size) break;
+          const b = a + 1;
+          const m = b < size && heapP[b] < heapP[a] ? b : a;
+          if (heapP[m] >= lp) break;
+          heapI[k] = heapI[m]; heapP[k] = heapP[m];
+          k = m;
+        }
+        heapI[k] = li; heapP[k] = lp;
+        return top;
+      };
+      const tx = t % G, ty = (t / G) | 0;
+      seen[s] = gen; gCost[s] = 0; came[s] = -1;
+      push(s, 0);
+      let found = false;
+      while (size) {
+        const u = pop();
+        if (u === t) { found = true; break; }
+        if (closed[u] === gen) continue;
+        closed[u] = gen;
+        const ux = u % G, uy = (u / G) | 0;
+        for (let k = 0; k < 8; k++) {
+          const vx = ux + DX[k], vy = uy + DY[k];
+          if (vx < 0 || vy < 0 || vx >= G || vy >= G) continue;
+          const v = vy * G + vx;
+          if (!free[v] || closed[v] === gen) continue;
+          if (k > 3 && !(free[uy * G + vx] && free[vy * G + ux])) continue; // no corner cutting
+          const c = gCost[u] + DW[k] * (1 + 1.6 / (dist[v] + 0.4)); // prefer the middle of a path
+          if (seen[v] !== gen || c < gCost[v]) {
+            seen[v] = gen; gCost[v] = c; came[v] = u;
+            const hx = vx - tx, hy = vy - ty;
+            push(v, c + Math.sqrt(hx * hx + hy * hy));
+          }
+        }
+      }
+      if (!found) return null;
+      const cells: number[] = [];
+      for (let u = t; u !== -1; u = came[u]) cells.push(u);
+      cells.reverse();
+      const pts = cells.map(centreOf);
+      if (!pull) return pts;
+      // Pull the string: skip points we can see past, so the walk curves naturally.
+      const out = [pts[0]];
+      let anchor = 0;
+      for (let i = 2; i < pts.length; i++) {
+        if (!lineFree(pts[anchor], pts[i])) { out.push(pts[i - 1]); anchor = i - 1; }
+      }
+      out.push(to);
+      return out;
+    }
+
+    function lineFree(a: Pt, b: Pt) {
+      const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 1.5);
+      for (let i = 1; i < n; i++) {
+        const x = lerp(a.x, b.x, i / n), y = lerp(a.y, b.y, i / n);
+        if (!isFree(x, y) || distAt(x, y) < 1.6) return false;
+      }
+      return true;
+    }
+
+    // A smooth, evenly spaced version of a cell path, for the lit guide.
+    function smoothRoute(cells: Pt[]): Pt[] {
+      let pts: Pt[] = [];
+      for (let i = 0; i < cells.length; i += 4) pts.push(cells[i]);
+      pts.push(cells[cells.length - 1]);
+      for (let pass = 0; pass < 2; pass++) {
+        const next: Pt[] = [pts[0]];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          const q = { x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25 };
+          const r = { x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75 };
+          next.push(isFree(q.x, q.y) ? q : a, isFree(r.x, r.y) ? r : b);
+        }
+        next.push(pts[pts.length - 1]);
+        pts = next;
+      }
+      return pts;
+    }
+
+    const pathD = (pts: Pt[]) => {
+      let d = "";
+      for (let i = 0; i < pts.length; i++) d += (i ? "L" : "M") + pts[i].x.toFixed(1) + " " + pts[i].y.toFixed(1);
+      return d;
+    };
+
+    // ------------------------------------------------------------------ state
+    const pos: Pt = { ...START };
+    let facing = -Math.PI / 2; // looking up the page
+    let stride = 0;
+    let moving = 0; // 0..1, eased so the walk cycle starts and stops softly
+    let pace = 0; // 0..1 of full speed, so it accelerates instead of jumping
+    let route: Pt[] | null = null;
+    let guiding = false;
+    let lit = false;
+    let wave = 0; // 0..1 progress of the colour wave
+    let waving = false;
+    let trailD = "";
+    let trailLast: Pt = { ...pos };
+    let trailCount = 0;
+    let lastExit = 0;
+    let onScreen = true;
+    let running = false;
+    const keys = new Set<string>();
+    const pressedAt = new Map<string, number>();
+
+    // The first scroll down on the homepage starts the guided walk instead of
+    // scrolling. It re-arms whenever the visitor is back at the top and the
+    // maze is still green.
+    let armed = false;
+    let guideStarted = 0;
+    let lastWheel = 0;
+
+    // ------------------------------------------------------------ loading
+    let blueLoaded = false;
+    function loadBlue() {
+      if (blueLoaded) return;
+      blueLoaded = true;
+      root.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+        img.src = img.dataset.src!;
+        img.removeAttribute("data-src");
+      });
+    }
+
+    // ------------------------------------------------------------ the loop
+    // It only runs while something is moving; an idle hero costs nothing.
+    function wake() {
+      if (running) return;
+      running = true;
+      prev = performance.now();
+      requestAnimationFrame(frame);
+    }
+
+    // ------------------------------------------------------------ input
+    const KEYMAP: Record<string, [number, number]> = {
+      ArrowUp: [0, -1], KeyW: [0, -1],
+      ArrowDown: [0, 1], KeyS: [0, 1],
+      ArrowLeft: [-1, 0], KeyA: [-1, 0],
+      ArrowRight: [1, 0], KeyD: [1, 0],
+    };
+
+    const typing = (el: Element | null) =>
+      !!el && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable);
+    const onButton = (el: Element | null) => !!el && !!el.closest("a, button, summary");
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") delete stage.dataset.pointer;
+      if (e.metaKey || e.ctrlKey || e.altKey || typing(document.activeElement)) return;
+
+      // Page-down style keys follow the same rule as the scroll wheel.
+      if (e.code === "PageDown" || (e.code === "Space" && !onButton(document.activeElement))) {
+        if (guiding) { e.preventDefault(); skip(); return; }
+        if (armed && atTop()) { e.preventDefault(); startGuide(); return; }
+        return;
+      }
+
+      if (!(e.code in KEYMAP)) return;
+      const focusInside = root.contains(document.activeElement);
+      if (!onScreen && !focusInside) return;
+      // Letters only steer when the maze itself has focus, so they never fight
+      // with browser shortcuts elsewhere on the page.
+      if (e.code.startsWith("Key") && document.activeElement !== stage) return;
+      e.preventDefault();
+      if (!keys.has(e.code)) pressedAt.set(e.code, performance.now());
+      keys.add(e.code);
+      if (guiding) stopGuide(); // taking the controls ends the guided walk
+      route = null;
+      target.setAttribute("opacity", "0");
+      root.classList.add("has-moved");
+      loadBlue();
+      wake();
+    });
+    // A quick tap still takes a short step: the key counts as held for 160ms.
+    window.addEventListener("keyup", (e) => {
+      const held = performance.now() - (pressedAt.get(e.code) ?? 0);
+      const code = e.code;
+      if (held >= 160) keys.delete(code);
+      else setTimeout(() => keys.delete(code), 160 - held);
+    });
+    window.addEventListener("blur", () => keys.clear());
+
+    const atTop = () => window.scrollY < 8;
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        const now = performance.now();
+        const gap = now - lastWheel;
+        lastWheel = now;
+        if (guiding) {
+          // A fresh scroll gesture (not the tail of the one that started the walk) skips it.
+          if (e.deltaY > 0 && gap > 220 && now - guideStarted > 450) { skip(); return; }
+          e.preventDefault();
+          return;
+        }
+        if (armed && e.deltaY > 0 && atTop()) {
+          e.preventDefault();
+          startGuide();
+        }
+      },
+      { passive: false }
+    );
+
+    let touchY = 0, touchT = 0;
+    window.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; touchT = performance.now(); }, { passive: true });
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!guiding && !armed) return;
+        const up = touchY - e.touches[0].clientY; // finger moving up = scrolling down
+        if (guiding) {
+          if (up > 30 && touchT > guideStarted + 300) { skip(); return; }
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+        if (armed && up > 12 && atTop()) {
+          if (e.cancelable) e.preventDefault();
+          startGuide();
+        }
+      },
+      { passive: false }
+    );
+
+    let rearmTimer = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        clearTimeout(rearmTimer);
+        if (lit || guiding) return;
+        if (!atTop()) { armed = false; return; }
+        // back at the top: wait for the scroll to settle so momentum doesn't trigger it
+        rearmTimer = window.setTimeout(() => { if (atTop() && !lit) armed = true; }, 450);
+      },
+      { passive: true }
+    );
+
+    const toWorld = (e: PointerEvent): Pt => {
+      const r = stage.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * WORLD, y: ((e.clientY - r.top) / r.height) * WORLD };
+    };
+
+    let down: (Pt & { t: number }) | null = null;
+    let lastRetarget = 0;
+
+    function walkTo(p: Pt) {
+      if (!G) return;
+      const goal = snap(p.x, p.y, 30);
+      if (!goal) return;
+      const path = findPath(pos, goal);
+      if (!path) return;
+      if (guiding) stopGuide();
+      route = path.slice(1);
+      target.setAttribute("transform", `translate(${goal.x.toFixed(1)} ${goal.y.toFixed(1)})`);
+      target.setAttribute("opacity", "1");
+      root.classList.add("has-moved");
+      loadBlue();
+      wake();
+    }
+
+    stage.addEventListener("pointerdown", (e) => {
+      stage.dataset.pointer = "";
+      down = { ...toWorld(e), t: performance.now() };
+      if (e.pointerType === "mouse") {
+        stage.focus({ preventScroll: true });
+        walkTo(down);
+      }
+    });
+    stage.addEventListener("pointermove", (e) => {
+      // Holding the mouse button down steers continuously.
+      if (!down || e.pointerType !== "mouse" || !(e.buttons & 1)) return;
+      const now = performance.now();
+      if (now - lastRetarget < 90) return;
+      lastRetarget = now;
+      walkTo(toWorld(e));
+    });
+    stage.addEventListener("pointerup", (e) => {
+      if (!down) return;
+      const p = toWorld(e);
+      // On touch, only a tap walks, so a swipe still scrolls the page.
+      if (e.pointerType !== "mouse" && Math.hypot(p.x - down.x, p.y - down.y) < 30 && performance.now() - down.t < 500) walkTo(p);
+      down = null;
+    });
+    stage.addEventListener("pointercancel", () => (down = null));
+    skipBtn.addEventListener("click", skip);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.intersectionRatio > 0.55;
+        root.classList.toggle("is-off", entry.intersectionRatio === 0);
+        // the page walker (Walker.astro) reads this to know whose turn it is
+        root.classList.toggle("is-here", onScreen);
+        if (!onScreen) keys.clear();
+      },
+      { threshold: [0, 0.55, 1] }
+    ).observe(stage);
+
+    // ------------------------------------------------------- guided walk
+    function startGuide() {
+      if (!G || lit) return;
+      const cells = findPath(pos, CENTRE, false);
+      if (!cells) return;
+      const pts = smoothRoute(cells);
+      const d = pathD(pts);
+      guideGlow.setAttribute("d", d);
+      guideCore.setAttribute("d", d);
+      route = pts.slice(1);
+      guiding = true;
+      armed = false;
+      guideStarted = performance.now();
+      keys.clear();
+      target.setAttribute("opacity", "0");
+      root.classList.add("is-guiding", "has-moved");
+      loadBlue();
+      wake();
+    }
+
+    function stopGuide() {
+      guiding = false;
+      route = null;
+      root.classList.remove("is-guiding");
+    }
+
+    // Skipping leaves the maze green and carries on down the page.
+    function skip() {
+      stopGuide();
+      armed = false;
+      exitDown();
+    }
+
+    function exitDown() {
+      const next = document.querySelector<HTMLElement>(root.dataset.next || "");
+      keys.clear();
+      if (next) next.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      else window.scrollBy({ top: root.offsetHeight, behavior: reduced ? "auto" : "smooth" });
+      stage.blur();
+    }
+
+    // ------------------------------------------------------- movement
+    const ANGLES = [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.25, -1.25];
+
+    function step(dx: number, dy: number, dt: number, speed: number) {
+      const len = Math.hypot(dx, dy);
+      if (!len) return false;
+      dx /= len; dy /= len;
+      const reach = speed * dt;
+      // Big steps are taken in pieces so a fast walker can never pass through a hedge.
+      const pieces = Math.max(1, Math.ceil(reach / (CELL * 0.9)));
+      const k0 = reach / pieces;
+      let movedAny = false;
+      for (let n = 0; n < pieces; n++) {
+        let moved = false;
+        // Try straight ahead, then wider angles: sliding along a hedge instead of
+        // stopping dead makes the curved paths easy to follow.
+        for (const a of ANGLES) {
+          const c = Math.cos(a), s = Math.sin(a);
+          const vx = dx * c - dy * s, vy = dx * s + dy * c;
+          const k = k0 * Math.max(0.35, c);
+          const nx = pos.x + vx * k, ny = pos.y + vy * k;
+          if (!isFree(nx, ny)) continue;
+          pos.x = nx; pos.y = ny;
+          // Ease toward the middle of the path when brushing a hedge.
+          if (distAt(pos.x, pos.y) < 2.2) {
+            const gx = distAt(pos.x + CELL, pos.y) - distAt(pos.x - CELL, pos.y);
+            const gy = distAt(pos.x, pos.y + CELL) - distAt(pos.x, pos.y - CELL);
+            const gl = Math.hypot(gx, gy);
+            if (gl) {
+              const px = pos.x + (gx / gl) * k * 0.35, py = pos.y + (gy / gl) * k * 0.35;
+              if (isFree(px, py)) { pos.x = px; pos.y = py; }
+            }
+          }
+          let diff = Math.atan2(vy, vx) - facing;
+          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+          facing += diff * Math.min(1, (dt / pieces) * 14);
+          moved = movedAny = true;
+          break;
+        }
+        if (!moved) break;
+      }
+      return movedAny;
+    }
+
+    // Walk a set distance along the planned route, passing through as many of
+    // its points as that distance covers. The route is made only of walkable
+    // points, so this never needs the slower sliding search in step().
+    function follow(budget: number) {
+      let moved = false;
+      let lastDx = 0, lastDy = 0;
+      while (budget > 0 && route && route.length) {
+        const wp = route[0];
+        const dx = wp.x - pos.x, dy = wp.y - pos.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 0.01) { route.shift(); continue; }
+        const k = Math.min(1, budget / d);
+        const nx = pos.x + dx * k, ny = pos.y + dy * k;
+        if (!isFree(nx, ny)) {
+          // something odd in the route: fall back to sliding toward the point
+          moved = step(dx, dy, 1, budget) || moved; // step covers speed x dt = budget
+          route.shift();
+          break;
+        }
+        pos.x = nx; pos.y = ny;
+        lastDx = dx; lastDy = dy;
+        moved = true;
+        budget -= d * k;
+        if (k === 1) route.shift();
+      }
+      if (moved && (lastDx || lastDy)) {
+        let diff = Math.atan2(lastDy, lastDx) - facing;
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        facing += diff * 0.25;
+      }
+      return moved;
+    }
+
+    // ------------------------------------------------------- lighting
+    // On the homepage the palette lives on <body>, so every section changes with
+    // the maze. Anywhere else the hero only recolours itself.
+    const themeRoot: HTMLElement = root.closest(".tg-home") ? document.body : root;
+
+    function setPalette(t: number) {
+      const st = themeRoot.style;
+      for (const k in PALETTE) {
+        const [a, b] = PALETTE[k];
+        st.setProperty(`--tg-${k}`, `rgb(${Math.round(lerp(a[0], b[0], t))} ${Math.round(lerp(a[1], b[1], t))} ${Math.round(lerp(a[2], b[2], t))})`);
+      }
+      st.setProperty("--tg-lit", t.toFixed(3));
+    }
+
+    function light() {
+      if (lit) return;
+      lit = true;
+      armed = false;
+      if (guiding) stopGuide();
+      route = null;
+      target.setAttribute("opacity", "0");
+      loadBlue();
+      root.classList.add("is-waving", "is-burst");
+      if (reduced) wave = 1;
+      else spray();
+      waving = true;
+      wake();
+    }
+
+    function spray() {
+      sparks.textContent = "";
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement("i");
+        const a = Math.random() * Math.PI * 2;
+        const r = 18 + Math.random() * 30;
+        el.style.cssText = `--x:${(Math.cos(a) * r * 6).toFixed(0)}px;--y:${(Math.sin(a) * r * 6).toFixed(0)}px;--s:${(2 + Math.random() * 4).toFixed(1)}px;--d:${(0.9 + Math.random() * 1.1).toFixed(2)}s;--w:${(Math.random() * 0.5).toFixed(2)}s`;
+        frag.appendChild(el);
+      }
+      sparks.appendChild(frag);
+      setTimeout(() => (sparks.textContent = ""), 3200); // clean up once they have faded
+    }
+
+    // ------------------------------------------------------- drawing
+    function addTrail(force = false) {
+      if (!force && Math.hypot(pos.x - trailLast.x, pos.y - trailLast.y) < 9) return;
+      if (trailCount > 1200) return;
+      trailD += (trailD ? "L" : "M") + pos.x.toFixed(1) + " " + pos.y.toFixed(1);
+      trailLast = { x: pos.x, y: pos.y };
+      trailCount++;
+      trailDots.setAttribute("d", trailD);
+      trailGlow.setAttribute("d", trailD);
+    }
+
+    function drawPerson() {
+      const swing = Math.sin(stride) * 7 * moving;
+      const bob = 1 + Math.abs(Math.sin(stride)) * 0.025 * moving;
+      const deg = (facing * 180) / Math.PI + 90;
+      person.setAttribute("transform", `translate(${pos.x.toFixed(2)} ${pos.y.toFixed(2)}) scale(${bob.toFixed(4)})`);
+      feet.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
+      footL.setAttribute("cy", (-29 - swing).toFixed(2));
+      footR.setAttribute("cy", (-29 + swing).toFixed(2));
+      feet.setAttribute("opacity", (0.35 + 0.65 * moving).toFixed(2)); // feet tuck under the canopy at rest
+      const sway = reduced ? 0 : Math.sin(stride * 0.5) * 4 * moving;
+      umbrella.setAttribute("transform", `rotate(${(deg * 0.15 + sway).toFixed(1)})`);
+    }
+
+    // ------------------------------------------------------- frame
+    let prev = performance.now();
+    function frame(now: number) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+
+      let walking = false;
+      let want = false;
+      if (G) {
+        let kx = 0, ky = 0;
+        for (const k of keys) {
+          const v = KEYMAP[k];
+          if (v) { kx += v[0]; ky += v[1]; }
+        }
+        if (kx || ky) {
+          want = true;
+          pace = Math.min(1, pace + dt * ACCEL);
+          const before = pos.y;
+          walking = step(kx, ky, dt, SPEED * (0.35 + 0.65 * pace));
+          // walking off the bottom edge carries on down the page; the walker stays in the maze
+          if (ky > 0 && pos.y > WORLD - 34 && pos.y - before < 0.2 && now - lastExit > 600) {
+            lastExit = now;
+            exitDown();
+          }
+        } else if (route && route.length) {
+          want = true;
+          pace = Math.min(1, pace + dt * ACCEL);
+          const top = guiding ? GUIDE_SPEED : SPEED;
+          walking = follow(top * (0.35 + 0.65 * pace) * dt);
+          if (!route || !route.length) {
+            route = null;
+            target.setAttribute("opacity", "0");
+          }
+        }
+      }
+      if (!want) pace = 0;
+
+      moving = lerp(moving, walking ? 1 : 0, Math.min(1, dt * 12));
+      if (walking) {
+        stride += dt * (guiding ? 15 : 13);
+        addTrail();
+        root.classList.toggle("is-near-exit", pos.y > WORLD - 150);
+      }
+
+      if (!lit && Math.hypot(pos.x - CENTRE.x, pos.y - CENTRE.y) < WIN_RADIUS) light();
+
+      if (waving) {
+        wave = clamp(wave + dt / 2.1, 0, 1);
+        const e = ease(wave);
+        root.style.setProperty("--mz-wave", (e * 1.15).toFixed(4));
+        setPalette(e);
+        if (wave === 1) {
+          waving = false;
+          root.classList.add("is-lit");
+          root.classList.remove("is-waving");
+          addTrail(true);
+        }
+      }
+
+      drawPerson();
+
+      // keep going only while something is still changing
+      const busy = keys.size > 0 || (route && route.length) || waving || moving > 0.01;
+      if (busy) requestAnimationFrame(frame);
+      else { running = false; moving = 0; drawPerson(); }
+    }
+
+    // ------------------------------------------------------- start up
+    drawPerson();
+    addTrail(true);
+    armed = atTop();
+
+    fetch("/hero/maze.bin")
+      .then((r) => r.arrayBuffer())
+      .then((buf) => {
+        const b = new Uint8Array(buf);
+        G = b[0] | (b[1] << 8);
+        CELL = WORLD / G;
+        free = new Uint8Array(G * G);
+        for (let i = 0; i < G * G; i++) free[i] = (b[2 + (i >> 3)] >> (7 - (i & 7))) & 1;
+        buildDistance();
+        allocSearch();
+        const s = snap(START.x, START.y, 60);
+        if (s) {
+          START.x = pos.x = s.x;
+          START.y = pos.y = s.y;
+          trailD = ""; trailCount = 0; addTrail(true);
+          drawPerson();
+        }
+      })
+      .catch(() => {
+        /* without the map the walker stays put and scrolling works as normal */
+        armed = false;
+      });
+
+    // Fetch the blue artwork once the page has settled, so it is ready in time.
+    const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 2500));
+    window.addEventListener("load", () => idle(loadBlue, { timeout: 4000 }), { once: true });
+  }
+
+  document.querySelectorAll<HTMLElement>(".mz").forEach(init);
+</script>
