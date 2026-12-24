@@ -206,6 +206,16 @@
       wake();
     }
 
+    // up past the first section: back to the top of the page, where the
+    // figure walks to the maze entrance and is handed back (see update)
+    function goHome() {
+      hush();
+      keys.clear();
+      manual = false;
+      jump = { t0: performance.now(), from: pageY(), to: 0, y0: pos.y, y1: pos.y - 60, i: -1 };
+      wake();
+    }
+
     const pageY = () => window.scrollY;
     const heroBottom = () => (hero ? hero.getBoundingClientRect().bottom + pageY() : 0);
 
@@ -272,6 +282,8 @@
         hush();
         pendingSay = -1;
         if (out && pageY() < heroBottom()) {
+          // the hero figure starts over at the entrance; walk there and hand over
+          hero?.dispatchEvent(new CustomEvent("mz:home"));
           const spot = heroSpot();
           manual = false;
           keys.clear();
@@ -384,6 +396,7 @@
           jump = null;
           lastSection = i;
           pendingSay = i;
+          if (i === -1) update();
         }
       } else if (keys.size) {
         let kx = 0, ky = 0;
@@ -398,7 +411,7 @@
           const nx = Math.min(Math.max(pos.x + (kx / len) * stepLen, 26), innerWidth - 26);
           const maxY = document.documentElement.scrollHeight - 36;
           // the hedges keep it out of the maze; everywhere else is open
-          const ny = Math.min(Math.max(pos.y + (ky / len) * stepLen, heroBottom() + 30), maxY);
+          const ny = Math.min(Math.max(pos.y + (ky / len) * stepLen, heroBottom() + 10), maxY);
           walked = Math.hypot(nx - pos.x, ny - pos.y);
           if (walked) facing = Math.atan2(ny - pos.y, nx - pos.x);
           pos = { x: nx, y: ny };
@@ -411,6 +424,7 @@
             const secBottom = secTop + sec.offsetHeight;
             if (ky > 0 && pos.y > secBottom - 24 && lastSection < list.length - 1) jumpTo(lastSection + 1, true);
             else if (ky < 0 && pos.y < secTop + 24 && lastSection > 0) jumpTo(lastSection - 1, false);
+            else if (ky < 0 && pos.y < secTop + 24 && lastSection === 0) goHome();
           }
           if (!jump) {
             // inside a tall section, the page follows the figure to the screen edge

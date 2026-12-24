@@ -2,16 +2,15 @@
 // The homepage hero: a hedge maze shaped like a brain.
 //
 // A small figure under a red umbrella can be walked through the maze with the
-// arrow keys / WASD, or by clicking (or tapping) where it should go. The hedges
+// arrow keys / WASD (a scroll starts a guided walk to the centre). The hedges
 // are real walls: public/hero/maze.bin is a 418 x 418 map of where the figure
 // can stand, made from the same artwork as the hedges.
 //
-// Reaching the clearing in the centre turns the maze, and the whole hero,
-// from green to blue in a wave of light. Walking off the bottom of the maze
-// scrolls on to the next section.
+// Reaching the clearing in the centre sends a wave of light through the maze:
+// the hedges brighten and glow, but stay green, and the page keeps its colours.
+// Walking off the bottom of the maze scrolls on to the next section.
 //
 //   public/hero/hedges-green.webp   the maze, transparent background
-//   public/hero/hedges-blue.webp    the same maze, recoloured
 //   public/hero/maze.bin            walkable map (2-byte size, then 1 bit per 3px cell)
 import Arrow from "../Arrow.astro";
 
@@ -50,17 +49,37 @@ const paths = [
         tabindex="0"
         role="application"
         aria-roledescription="maze"
-        aria-label="Brain maze. Use the arrow keys or click to walk. Scroll down once and the walker follows a lit path to the centre; scroll again to skip."
+        aria-label="Brain maze. Use the arrow keys to walk. Scroll down once and the walker follows a lit path to the centre; scroll again to skip."
       >
         <div class="mz-glow" aria-hidden="true"></div>
 
 
         <img class="mz-layer mz-hedge" src="/hero/hedges-green.webp" alt="" width="1254" height="1254" fetchpriority="high" decoding="async" draggable="false" />
-        <img class="mz-layer mz-hedge mz-blue" data-src="/hero/hedges-blue.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
-        <img class="mz-layer mz-hedge mz-halo" data-src="/hero/hedges-blue.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge mz-blue" data-src="/hero/hedges-green.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge mz-halo" data-src="/hero/hedges-green.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+
+        <div class="mz-layer mz-sheen" aria-hidden="true"><i></i></div>
 
         <div class="mz-shine" aria-hidden="true">
           <div class="mz-sparks"></div>
+          <i class="mz-twinkle" style="left:40.0%;top:55.7%;--tw:0.00s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:27.7%;top:83.4%;--tw:0.37s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:27.9%;top:55.1%;--tw:0.74s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:90.3%;top:50.9%;--tw:1.11s;--ts:0.8"></i>
+          <i class="mz-twinkle" style="left:72.2%;top:85.2%;--tw:1.48s;--ts:1.0"></i>
+          <i class="mz-twinkle" style="left:18.9%;top:42.2%;--tw:1.85s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:15.6%;top:28.5%;--tw:2.22s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:84.1%;top:29.4%;--tw:2.59s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:60.4%;top:14.0%;--tw:0.36s;--ts:0.8"></i>
+          <i class="mz-twinkle" style="left:29.4%;top:42.1%;--tw:0.73s;--ts:1.0"></i>
+          <i class="mz-twinkle" style="left:44.2%;top:4.9%;--tw:1.10s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:46.1%;top:25.1%;--tw:1.47s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:37.2%;top:93.3%;--tw:1.84s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:60.8%;top:27.1%;--tw:2.21s;--ts:0.8"></i>
+          <i class="mz-twinkle" style="left:54.4%;top:55.9%;--tw:2.58s;--ts:1.0"></i>
+          <i class="mz-twinkle" style="left:86.0%;top:39.6%;--tw:0.35s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:80.9%;top:79.3%;--tw:0.72s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:64.0%;top:43.4%;--tw:1.09s;--ts:1.1"></i>
         </div>
 
         <svg class="mz-layer mz-world" viewBox="0 0 1254 1254" aria-hidden="true">
@@ -74,6 +93,11 @@ const paths = [
               <stop offset=".45" stop-color="#062314" stop-opacity=".34"></stop>
               <stop offset="1" stop-color="#062314" stop-opacity="0"></stop>
             </radialGradient>
+            <pattern id="mz-check" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect width="24" height="24" fill="#fff9ea"></rect>
+              <rect width="12" height="12" fill="#083f34"></rect>
+              <rect x="12" y="12" width="12" height="12" fill="#083f34"></rect>
+            </pattern>
             <filter id="mz-trail-glow" x="-10%" y="-10%" width="120%" height="120%">
               <feGaussianBlur stdDeviation="5" result="b"></feGaussianBlur>
               <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
@@ -93,6 +117,28 @@ const paths = [
           <g class="mz-target" opacity="0">
             <circle r="16" fill="none" stroke-width="3"></circle>
             <circle r="4"></circle>
+          </g>
+
+          <!-- the finish line over the clearing: something to aim for -->
+          <g class="mz-finish" transform="translate(624 636)">
+            <g class="mz-beacon" fill="none">
+              <circle r="40"></circle>
+              <circle r="40"></circle>
+            </g>
+            <ellipse cx="-122" cy="6" rx="16" ry="6" fill="#062314" opacity=".25"></ellipse>
+            <ellipse cx="122" cy="6" rx="16" ry="6" fill="#062314" opacity=".25"></ellipse>
+            <g class="mz-poles" stroke="#083f34" stroke-width="7" stroke-linecap="round">
+              <path d="M-122 4V-196"></path>
+              <path d="M122 4V-196"></path>
+            </g>
+            <path class="mz-pennant" d="M-122 -200l34 11l-34 11z" fill="#d42a11"></path>
+            <path class="mz-pennant mz-pennant-r" d="M122 -200l-34 11l34 11z" fill="#d42a11"></path>
+            <g class="mz-banner">
+              <rect class="mz-banner-face" x="-150" y="-178" width="300" height="94" rx="12"></rect>
+              <rect x="-138" y="-108" width="276" height="12" fill="url(#mz-check)" opacity=".9"></rect>
+              <text class="mz-banner-text mz-banner-go" x="0" y="-122" text-anchor="middle">The centre</text>
+              <text class="mz-banner-text mz-banner-won" x="0" y="-122" text-anchor="middle">You made it</text>
+            </g>
           </g>
 
           <g class="mz-person">
@@ -124,8 +170,8 @@ const paths = [
 
         <div class="mz-hint" aria-hidden="true">
           <span class="mz-keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
-          <span class="mz-hint-desk">or click to walk. Find the centre.</span>
-          <span class="mz-hint-touch">Tap a path to walk. Find the centre.</span>
+          <span class="mz-hint-desk">to walk. Find the centre.</span>
+          <span class="mz-hint-touch">Scroll down and he walks to the centre.</span>
         </div>
 
         <div class="mz-done" role="status" aria-live="polite">
@@ -277,7 +323,7 @@ const paths = [
     aspect-ratio: 1;
     outline: none;
     border-radius: 24px;
-    cursor: crosshair;
+    cursor: default;
     user-select: none;
     -webkit-user-select: none;
     touch-action: pan-y;
@@ -310,12 +356,22 @@ const paths = [
   }
 
 
+  .mz-glow {
+    transition: opacity 1.6s ease, transform 1.6s ease;
+  }
+
+  .mz.is-lit .mz-glow {
+    transform: scale(1.06);
+    background: radial-gradient(circle at 50% 51%, rgb(255 238 186 / 0.95), rgb(255 246 214 / 0.5) 45%, transparent 70%);
+  }
+
   .mz-hedge {
     filter: drop-shadow(0 10px 18px rgb(20 50 30 / 0.12));
   }
 
+  /* the lit copy of the maze: the same green, brighter and fresher */
   .mz-blue {
-    filter: none;
+    filter: brightness(1.4) saturate(1.3) contrast(1.04) drop-shadow(0 0 12px rgb(255 232 150 / 0.7));
     -webkit-mask-image: radial-gradient(circle at 49.76% 50.7%, #000 calc(var(--mz-wave) * 92% - 14%), transparent calc(var(--mz-wave) * 92%));
     mask-image: radial-gradient(circle at 49.76% 50.7%, #000 calc(var(--mz-wave) * 92% - 14%), transparent calc(var(--mz-wave) * 92%));
     visibility: hidden;
@@ -331,10 +387,160 @@ const paths = [
      and then left to the compositor. */
   .mz-halo {
     display: none;
-    filter: blur(10px) brightness(1.5) saturate(1.3);
+    filter: blur(12px) brightness(1.9) saturate(1.1);
     mix-blend-mode: screen;
     opacity: 0;
     will-change: opacity;
+  }
+
+  /* the halo shrinks back with the light when he walks away */
+  .mz.is-fading .mz-halo {
+    display: block;
+    animation: none;
+    opacity: calc(var(--mz-wave) * 0.5);
+  }
+
+  /* a band of light that sweeps over the hedges while the maze is lit */
+  .mz-sheen {
+    overflow: hidden;
+    -webkit-mask: url(/hero/hedges-green.webp) center / 100% 100% no-repeat;
+    mask: url(/hero/hedges-green.webp) center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .mz-sheen i {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 38%;
+    background: linear-gradient(100deg, transparent 15%, rgb(255 248 205 / 0.75) 50%, transparent 85%);
+    transform: translateX(-110%);
+  }
+
+  .mz.is-lit .mz-sheen {
+    opacity: 1;
+  }
+
+  .mz.is-lit .mz-sheen i {
+    animation: mz-sheen 4.2s ease-in-out 0.3s infinite;
+  }
+
+  @keyframes mz-sheen {
+    0% { transform: translateX(-110%); }
+    55%, 100% { transform: translateX(270%); }
+  }
+
+  /* little stars that twinkle on the hedge tops */
+  .mz-twinkle {
+    position: absolute;
+    width: calc(16px * var(--ts));
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    background: radial-gradient(circle, #fff 0 25%, #ffe9a6 60%, #ffd36b);
+    opacity: 0;
+    scale: 0;
+  }
+
+  .mz.is-lit .mz-twinkle {
+    animation: mz-twinkle 2.6s ease-in-out var(--tw) infinite;
+  }
+
+  @keyframes mz-twinkle {
+    0%, 100% { opacity: 0; scale: 0; rotate: 0deg; }
+    45% { opacity: 1; scale: 1; rotate: 45deg; }
+    70% { opacity: 0; scale: 0.2; rotate: 90deg; }
+  }
+
+  /* the finish banner */
+  .mz-finish {
+    transition: opacity 0.4s ease;
+  }
+
+  .mz-banner {
+    transform-box: view-box;
+    transform-origin: 624px 460px;
+    animation: mz-flutter 3.4s ease-in-out infinite;
+  }
+
+  @keyframes mz-flutter {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(-0.8deg); }
+  }
+
+  .mz-banner-face {
+    fill: #fff9ea;
+    stroke: #083f34;
+    stroke-width: 4;
+    filter: drop-shadow(0 8px 10px rgb(6 35 20 / 0.28));
+    transition: fill 0.6s ease, stroke 0.6s ease;
+  }
+
+  .mz-banner-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 46px;
+    fill: #083f34;
+    transition: opacity 0.4s ease;
+  }
+
+  .mz-banner-won {
+    opacity: 0;
+  }
+
+  .mz-pennant {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: mz-wave-flag 1.6s ease-in-out infinite;
+  }
+
+  .mz-pennant-r {
+    transform-origin: 100% 50%;
+    animation-delay: -0.8s;
+  }
+
+  @keyframes mz-wave-flag {
+    0%, 100% { transform: scaleX(1) skewY(0deg); }
+    50% { transform: scaleX(0.8) skewY(6deg); }
+  }
+
+  /* a soft ring on the ground that calls him in */
+  .mz-beacon circle {
+    stroke: #ffc94a;
+    stroke-width: 5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mz-beacon 2.4s ease-out infinite;
+    opacity: 0;
+  }
+
+  .mz-beacon circle + circle {
+    animation-delay: 1.2s;
+  }
+
+  @keyframes mz-beacon {
+    0% { opacity: 0.9; transform: scale(0.45); }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+
+  .mz.is-lit .mz-beacon {
+    display: none;
+  }
+
+  .mz.is-lit .mz-banner-face {
+    fill: #fff3c4;
+    stroke: #c99613;
+  }
+
+  .mz.is-lit .mz-banner-go {
+    opacity: 0;
+  }
+
+  .mz.is-lit .mz-banner-won {
+    opacity: 1;
   }
 
   .mz.is-lit .mz-halo {
@@ -344,12 +550,12 @@ const paths = [
 
   @keyframes mz-halo-in {
     from { opacity: 0; }
-    to { opacity: 0.5; }
+    to { opacity: 0.6; }
   }
 
   @keyframes mz-breathe {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 0.22; }
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.3; }
   }
 
   /* light burst at the centre */
@@ -366,8 +572,8 @@ const paths = [
     width: var(--s);
     height: var(--s);
     border-radius: 50%;
-    background: #e9f6ff;
-    box-shadow: 0 0 8px 2px rgb(120 200 255 / 0.9);
+    background: #fffbe8;
+    box-shadow: 0 0 10px 3px rgb(255 210 110 / 0.95);
     translate: -50% -50%;
     animation: mz-spark var(--d) cubic-bezier(0.15, 0.6, 0.3, 1) var(--w) forwards;
     opacity: 0;
@@ -388,7 +594,7 @@ const paths = [
   }
 
   .mz-trail-glow {
-    stroke: #3aa2ff;
+    stroke: #ffd36b;
     stroke-width: 7;
     opacity: 0;
     transition: opacity 1.2s ease;
@@ -474,7 +680,9 @@ const paths = [
     white-space: normal;
     text-align: center;
     opacity: 0;
+    translate: -50% -8px;
     pointer-events: none;
+    transition: opacity 0.5s ease, translate 0.5s ease;
   }
 
   /* the walk-down cue takes this spot when the figure nears the exit */
@@ -491,14 +699,12 @@ const paths = [
     color: var(--tg-acc);
   }
 
-  /* appears after the wave and stays while the maze is blue */
+  /* appears after the wave and stays while the maze is lit */
   .mz.is-lit .mz-done {
-    animation: mz-done 0.8s ease forwards 0.9s;
-  }
-
-  @keyframes mz-done {
-    from { opacity: 0; translate: -50% -8px; }
-    to { opacity: 1; translate: -50% 0; }
+    opacity: 1;
+    translate: -50% 0;
+    transition-duration: 0.8s;
+    transition-delay: 0.3s;
   }
 
   /* the lit path to the centre, shown during the guided walk */
@@ -681,6 +887,10 @@ const paths = [
 
   @media (prefers-reduced-motion: reduce) {
     .mz.is-lit .mz-halo,
+    .mz.is-lit .mz-sheen i,
+    .mz-banner,
+    .mz-pennant,
+    .mz-beacon circle,
     .mz-down span {
       animation: none;
     }
@@ -693,6 +903,7 @@ const paths = [
   const CENTRE = { x: 624, y: 636 }; // the clearing
   const START = { x: 335, y: 1222 }; // just outside the bottom-left entrance
   const WIN_RADIUS = 30;
+  const LEAVE_RADIUS = 95; // walk this far from the clearing and the light goes out
   const SPEED = 360; // your own walking, units per second (about 170 screen px/s on desktop)
   const GUIDE_SPEED = 470; // the guided walk to the centre is a little quicker
   const ACCEL = 9; // how fast it reaches full stride
@@ -703,22 +914,6 @@ const paths = [
   const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  // The homepage palette, green -> blue. Defaults live in index.astro; the
-  // script blends between these two ends while the wave spreads.
-  const PALETTE: Record<string, [number[], number[]]> = {
-    bg: [[255, 249, 234], [243, 248, 255]],
-    sand: [[255, 236, 200], [214, 234, 255]],
-    ink: [[8, 63, 52], [7, 34, 77]],
-    acc: [[7, 81, 63], [17, 92, 196]],
-    mute: [[57, 86, 78], [62, 82, 112]],
-    kick: [[150, 52, 27], [17, 103, 204]],
-    line: [[148, 169, 154], [150, 172, 205]],
-    wire: [[102, 146, 132], [100, 140, 200]],
-    dark: [[7, 63, 53], [9, 36, 84]],
-    "dark-hl": [[255, 207, 135], [150, 205, 255]],
-    card: [[255, 246, 223], [236, 244, 255]],
-    shadow: [[198, 212, 170], [168, 196, 236]],
-  };
 
   function init(root: HTMLElement) {
     const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
@@ -944,6 +1139,7 @@ const paths = [
     let lit = false;
     let wave = 0; // 0..1 progress of the colour wave
     let waving = false;
+    let waveDir = 1; // 1 while the light spreads, -1 while it pulls back
     let trailD = "";
     let trailLast: Pt = { ...pos };
     let trailCount = 0;
@@ -1084,53 +1280,15 @@ const paths = [
       { passive: true }
     );
 
-    const toWorld = (e: PointerEvent): Pt => {
-      const r = stage.getBoundingClientRect();
-      return { x: ((e.clientX - r.left) / r.width) * WORLD, y: ((e.clientY - r.top) / r.height) * WORLD };
-    };
 
-    let down: (Pt & { t: number }) | null = null;
-    let lastRetarget = 0;
-
-    function walkTo(p: Pt) {
-      if (!G) return;
-      const goal = snap(p.x, p.y, 30);
-      if (!goal) return;
-      const path = findPath(pos, goal);
-      if (!path) return;
-      if (guiding) stopGuide();
-      route = path.slice(1);
-      target.setAttribute("transform", `translate(${goal.x.toFixed(1)} ${goal.y.toFixed(1)})`);
-      target.setAttribute("opacity", "1");
-      root.classList.add("has-moved");
-      loadBlue();
-      wake();
-    }
-
+    // The figure is steered with the keyboard only (and the guided walk).
+    // A click just gives the maze keyboard focus, so the arrow keys and WASD
+    // work straight away, without the focus ring a mouse user doesn't need.
     stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
       stage.dataset.pointer = "";
-      down = { ...toWorld(e), t: performance.now() };
-      if (e.pointerType === "mouse") {
-        stage.focus({ preventScroll: true });
-        walkTo(down);
-      }
+      stage.focus({ preventScroll: true });
     });
-    stage.addEventListener("pointermove", (e) => {
-      // Holding the mouse button down steers continuously.
-      if (!down || e.pointerType !== "mouse" || !(e.buttons & 1)) return;
-      const now = performance.now();
-      if (now - lastRetarget < 90) return;
-      lastRetarget = now;
-      walkTo(toWorld(e));
-    });
-    stage.addEventListener("pointerup", (e) => {
-      if (!down) return;
-      const p = toWorld(e);
-      // On touch, only a tap walks, so a swipe still scrolls the page.
-      if (e.pointerType !== "mouse" && Math.hypot(p.x - down.x, p.y - down.y) < 30 && performance.now() - down.t < 500) walkTo(p);
-      down = null;
-    });
-    stage.addEventListener("pointercancel", () => (down = null));
     skipBtn.addEventListener("click", skip);
 
     new IntersectionObserver(
@@ -1263,19 +1421,6 @@ const paths = [
     }
 
     // ------------------------------------------------------- lighting
-    // On the homepage the palette lives on <body>, so every section changes with
-    // the maze. Anywhere else the hero only recolours itself.
-    const themeRoot: HTMLElement = root.closest(".tg-home") ? document.body : root;
-
-    function setPalette(t: number) {
-      const st = themeRoot.style;
-      for (const k in PALETTE) {
-        const [a, b] = PALETTE[k];
-        st.setProperty(`--tg-${k}`, `rgb(${Math.round(lerp(a[0], b[0], t))} ${Math.round(lerp(a[1], b[1], t))} ${Math.round(lerp(a[2], b[2], t))})`);
-      }
-      st.setProperty("--tg-lit", t.toFixed(3));
-    }
-
     function light() {
       if (lit) return;
       lit = true;
@@ -1284,9 +1429,23 @@ const paths = [
       route = null;
       target.setAttribute("opacity", "0");
       loadBlue();
+      root.classList.remove("is-fading");
       root.classList.add("is-waving", "is-burst");
       if (reduced) wave = 1;
       else spray();
+      waveDir = 1;
+      waving = true;
+      wake();
+    }
+
+    // Walking away from the centre: the light draws back into the clearing
+    // and the maze returns to its everyday look, ready to be found again.
+    function unlight() {
+      lit = false;
+      root.classList.remove("is-lit", "is-burst");
+      root.classList.add("is-waving", "is-fading");
+      if (reduced) wave = 0;
+      waveDir = -1;
       waving = true;
       wake();
     }
@@ -1294,10 +1453,10 @@ const paths = [
     function spray() {
       sparks.textContent = "";
       const frag = document.createDocumentFragment();
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 40; i++) {
         const el = document.createElement("i");
         const a = Math.random() * Math.PI * 2;
-        const r = 18 + Math.random() * 30;
+        const r = 18 + Math.random() * 42;
         el.style.cssText = `--x:${(Math.cos(a) * r * 6).toFixed(0)}px;--y:${(Math.sin(a) * r * 6).toFixed(0)}px;--s:${(2 + Math.random() * 4).toFixed(1)}px;--d:${(0.9 + Math.random() * 1.1).toFixed(2)}s;--w:${(Math.random() * 0.5).toFixed(2)}s`;
         frag.appendChild(el);
       }
@@ -1373,18 +1532,22 @@ const paths = [
         root.classList.toggle("is-near-exit", pos.y > WORLD - 150);
       }
 
-      if (!lit && Math.hypot(pos.x - CENTRE.x, pos.y - CENTRE.y) < WIN_RADIUS) light();
+      const fromCentre = Math.hypot(pos.x - CENTRE.x, pos.y - CENTRE.y);
+      if (!lit && fromCentre < WIN_RADIUS) light();
+      else if (lit && fromCentre > LEAVE_RADIUS) unlight();
 
       if (waving) {
-        wave = clamp(wave + dt / 2.1, 0, 1);
+        wave = clamp(wave + waveDir * dt / (waveDir > 0 ? 2.1 : 1.3), 0, 1);
         const e = ease(wave);
         root.style.setProperty("--mz-wave", (e * 1.15).toFixed(4));
-        setPalette(e);
-        if (wave === 1) {
+        if (waveDir > 0 && wave === 1) {
           waving = false;
           root.classList.add("is-lit");
           root.classList.remove("is-waving");
           addTrail(true);
+        } else if (waveDir < 0 && wave === 0) {
+          waving = false;
+          root.classList.remove("is-waving", "is-fading");
         }
       }
 
@@ -1395,6 +1558,34 @@ const paths = [
       if (busy) requestAnimationFrame(frame);
       else { running = false; moving = 0; drawPerson(); }
     }
+
+    // ------------------------------------------------------- home again
+    // The page walker brings the figure back to the hero: it starts over from
+    // the entrance, with a fresh trail and the maze in its everyday look.
+    root.addEventListener("mz:home", () => {
+      keys.clear();
+      pressedAt.clear();
+      if (guiding) stopGuide();
+      route = null;
+      pos.x = START.x;
+      pos.y = START.y;
+      facing = -Math.PI / 2;
+      moving = 0;
+      pace = 0;
+      trailD = "";
+      trailCount = 0;
+      trailDots.setAttribute("d", "");
+      trailGlow.setAttribute("d", "");
+      trailLast = { ...pos };
+      addTrail(true);
+      lit = false;
+      waving = false;
+      wave = 0;
+      root.style.setProperty("--mz-wave", "0");
+      root.classList.remove("is-lit", "is-burst", "is-waving", "is-fading", "has-moved", "is-near-exit");
+      target.setAttribute("opacity", "0");
+      drawPerson();
+    });
 
     // ------------------------------------------------------- start up
     drawPerson();

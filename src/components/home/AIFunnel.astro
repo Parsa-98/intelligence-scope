@@ -118,19 +118,23 @@ const catData = categories.map((c) => ({
         {slots.map((s) => <span class="tie" style={`--x:${s.x + 17.4}%;--y:${s.y}%`} aria-hidden="true" />)}
       </div>
 
+      <!-- the centre: a seal that says, in plain words, what happens inside -->
       <div class="core" aria-hidden="true">
-        <svg class="orbits" viewBox="0 0 200 200">
-          <g transform="rotate(-14 100 100)">
-            <ellipse class="track" cx="100" cy="100" rx="92" ry="26" />
-            <ellipse class="comet c1" cx="100" cy="100" rx="92" ry="26" pathLength="100" />
-          </g>
-          <g transform="rotate(18 100 100)">
-            <ellipse class="track" cx="100" cy="100" rx="84" ry="20" />
-            <ellipse class="comet c2" cx="100" cy="100" rx="84" ry="20" pathLength="100" />
-          </g>
-        </svg>
         <span class="halo"></span>
-        <span class="sphere"><span class="ai">AI</span></span>
+        <svg class="seal" viewBox="0 0 200 200">
+          <defs>
+            <path id="seal-top" d="M 27.5 66.2 A 80 80 0 0 1 172.5 66.2"></path>
+            <path id="seal-bottom" d="M 20.2 137.2 A 88 88 0 0 0 179.8 137.2"></path>
+          </defs>
+          <text class="seal-words"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">reads · sorts · drafts</textPath></text>
+          <text class="seal-words"><textPath href="#seal-bottom" startOffset="50%" text-anchor="middle">checks · hands it back</textPath></text>
+          <circle class="seal-disc" cx="100" cy="100" r="61"></circle>
+          <circle class="seal-rim" cx="100" cy="100" r="54"></circle>
+          <circle class="seal-ticks" cx="100" cy="100" r="47.5"></circle>
+          <circle class="seal-hand" cx="100" cy="100" r="47.5" pathLength="100"></circle>
+          <text class="seal-ai" x="100" y="113" text-anchor="middle">AI</text>
+          <path class="seal-line" d="M 88 123 H 112"></path>
+        </svg>
       </div>
 
       <ul class="outputs">
@@ -353,15 +357,19 @@ const catData = categories.map((c) => ({
 #ai-funnel .core{position:absolute;top:50%;left:52%;width:10.5%;aspect-ratio:1;translate:-50% -50%}
 #ai-funnel .halo{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cat) 28%,transparent) 0%,color-mix(in srgb,var(--cat) 9%,transparent) 45%,transparent 70%);animation:tgbreathe 5.5s ease-in-out infinite}
 @keyframes tgbreathe{0%,100%{scale:.94;opacity:.75}50%{scale:1.06;opacity:1}}
-#ai-funnel .orbits{position:absolute;inset:-45%;width:190%;height:190%;overflow:visible}
-#ai-funnel .track{fill:none;stroke:color-mix(in srgb,var(--cat) 28%,transparent);stroke-width:.9}
-#ai-funnel .comet{fill:none;stroke:var(--cat);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:9 91;opacity:.85;animation:tgcomet 9s linear infinite}
-#ai-funnel .c2{stroke-dasharray:6 94;animation-duration:13s;animation-direction:reverse;opacity:.6}
-@keyframes tgcomet{to{stroke-dashoffset:-100}}
-#ai-funnel .sphere{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--cat) 45%,#fff) 0%,var(--cat) 46%,color-mix(in srgb,var(--cat) 66%,#000) 100%);
-  box-shadow:inset -8px -12px 22px rgb(0 0 0 / .22),inset 6px 8px 14px rgb(255 255 255 / .18),0 22px 40px -18px color-mix(in srgb,var(--cat) 80%,transparent)}
-#ai-funnel .ai{color:#fff;font:600 clamp(22px,2.5cqw,34px)/1 var(--font-ui);letter-spacing:.04em;text-shadow:0 1px 6px rgb(0 0 0 / .18)}
+#ai-funnel .seal{position:absolute;inset:-32%;width:164%;height:164%;overflow:visible}
+#ai-funnel .seal-words{font:italic 400 12.5px var(--font-display);fill:color-mix(in srgb,var(--cat) 85%,var(--tg-ink));letter-spacing:.02em}
+#ai-funnel .seal-disc{fill:var(--tg-card);stroke:var(--cat);stroke-width:1.6;filter:drop-shadow(0 10px 16px color-mix(in srgb,var(--cat) 22%,transparent))}
+#ai-funnel .seal-rim{fill:none;stroke:color-mix(in srgb,var(--cat) 45%,transparent);stroke-width:.7}
+/* 60 fine marks, like a dial, turning very slowly */
+#ai-funnel .seal-ticks{fill:none;stroke:color-mix(in srgb,var(--cat) 55%,transparent);stroke-width:4;stroke-dasharray:.5 4.47;transform-origin:100px 100px;animation:tgturn 60s linear infinite}
+/* one brighter stretch of the dial travels round: the work in progress */
+#ai-funnel .seal-hand{fill:none;stroke:var(--cat);stroke-width:4;stroke-dasharray:7 93;transform-origin:100px 100px;rotate:-90deg;animation:tghand 6.4s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes tgturn{to{rotate:360deg}}
+@keyframes tghand{to{stroke-dashoffset:-100}}
+#ai-funnel .seal-ai{font:400 40px/1 var(--font-display);fill:var(--tg-ink);letter-spacing:.01em}
+#ai-funnel .seal-line{stroke:var(--cat);stroke-width:2;stroke-linecap:round}
+#ai-funnel .seal-disc,#ai-funnel .seal-rim,#ai-funnel .seal-line,#ai-funnel .seal-words{transition:stroke .9s ease,fill .9s ease}
 
 /* results */
 #ai-funnel .outputs{margin:0;padding:0;list-style:none}
@@ -390,7 +398,8 @@ const catData = categories.map((c) => ({
 #ai-funnel .core{width:96px;margin:46px auto}
 #ai-funnel .core:before,#ai-funnel .core:after{content:'';position:absolute;left:50%;top:-44px;height:30px;border-left:2px dotted var(--cat)}
 #ai-funnel .core:after{top:110px}
-#ai-funnel .ai{font-size:28px}
+#ai-funnel .core{width:110px}
+#ai-funnel .seal-words{display:none}
 #ai-funnel .outputs li{gap:20px;padding:17px 0}
 #ai-funnel .o-ico svg{width:25px;height:25px}
 #ai-funnel .o-title{font-size:29px}
@@ -399,7 +408,7 @@ const catData = categories.map((c) => ({
 }
 
 @media(prefers-reduced-motion:reduce){
-#ai-funnel .card,#ai-funnel .pulse,#ai-funnel .halo,#ai-funnel .comet,#ai-funnel .on .prog{animation:none}
+#ai-funnel .card,#ai-funnel .pulse,#ai-funnel .halo,#ai-funnel .seal-ticks,#ai-funnel .seal-hand,#ai-funnel .on .prog{animation:none}
 #ai-funnel .pulse{display:none}
 #ai-funnel .card-in,#ai-funnel .swap{transition:none}
 }
