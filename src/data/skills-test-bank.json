@@ -1,0 +1,2850 @@
+{
+ "habits": [
+  {
+   "id": "a001",
+   "t": "use",
+   "q": "How often do you use AI for work or study?",
+   "o": [
+    "Rarely or never",
+    "A few times a month",
+    "Every week"
+   ],
+   "u": "/use-ai/work"
+  },
+  {
+   "id": "a002",
+   "t": "use",
+   "q": "What do you usually give AI when you ask for help?",
+   "o": [
+    "A short question",
+    "A question with some background",
+    "My goal, background, the format I want and an example"
+   ],
+   "u": "/use-ai/work"
+  },
+  {
+   "id": "a003",
+   "t": "use",
+   "q": "The first answer isn't good. What do you usually do?",
+   "o": [
+    "Accept it or give up",
+    "Ask again in different words",
+    "Say what's wrong and add the missing details"
+   ],
+   "u": "/use-ai/learn"
+  },
+  {
+   "id": "a004",
+   "t": "check",
+   "q": "You want to use an AI answer for something important. What do you do first?",
+   "o": [
+    "Use it as it is",
+    "Read it and look for anything strange",
+    "Compare the key claims with the original source"
+   ],
+   "u": "/articles/how-to-check-ai-output"
+  },
+  {
+   "id": "a005",
+   "t": "use",
+   "q": "Do you have an AI setup that you use again and again?",
+   "o": [
+    "No, I start from zero each time",
+    "I've saved a few prompts",
+    "Yes, a workflow with instructions and a check"
+   ],
+   "u": "/use-ai/operations"
+  },
+  {
+   "id": "a006",
+   "t": "use",
+   "q": "How do you decide which tasks to give AI?",
+   "o": [
+    "I haven't thought about it",
+    "I use it when it looks faster",
+    "I split the task: some steps for AI, some for me"
+   ],
+   "u": "/use-ai/operations"
+  },
+  {
+   "id": "a007",
+   "t": "safe",
+   "q": "What do you do before you put work information into AI?",
+   "o": [
+    "I haven't thought about it",
+    "I try not to share too much",
+    "I know what's allowed, and I leave out the rest"
+   ],
+   "u": "/articles/how-to-check-ai-output"
+  },
+  {
+   "id": "a008",
+   "t": "check",
+   "q": "AI gives you an answer with a source. What do you do?",
+   "o": [
+    "I don't usually look at it",
+    "I check that the link opens",
+    "I open it and look for the exact claim"
+   ],
+   "u": "/articles/how-to-check-ai-output"
+  },
+  {
+   "id": "a009",
+   "t": "check",
+   "q": "When did you last find a mistake in an AI answer?",
+   "o": [
+    "I've never noticed one",
+    "A while ago, by chance",
+    "Recently, because I was checking"
+   ],
+   "u": "/articles/how-to-check-ai-output"
+  },
+  {
+   "id": "a010",
+   "t": "check",
+   "q": "You've built a new AI workflow. What do you do before you rely on it?",
+   "o": [
+    "Start using it",
+    "Try it once",
+    "Test it on messy examples and compare with my own work"
+   ],
+   "u": "/articles/how-to-check-ai-output"
+  }
+ ],
+ "basics": [
+  {
+   "id": "b001",
+   "t": "how",
+   "q": "What is a prompt?",
+   "o": [
+    "The instructions and information you give to an AI",
+    "The first answer an AI gives you",
+    "A small program that you install to run an AI",
+    "The list of topics that an AI knows about"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "A prompt is everything you give the AI: your question, instructions, files and examples."
+  },
+  {
+   "id": "b002",
+   "t": "how",
+   "q": "What is machine learning?",
+   "o": [
+    "Finding patterns in examples instead of using only written rules",
+    "Writing a rule for every situation a computer could meet",
+    "Connecting several computers so that they work faster",
+    "Giving a robot a body so that it can learn by moving"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "In machine learning, the system works out the pattern from examples. Nobody writes every rule by hand."
+  },
+  {
+   "id": "b003",
+   "t": "how",
+   "q": "What does a large language model do when it answers you?",
+   "o": [
+    "It predicts the next piece of text, again and again",
+    "It looks up your question in a list of saved answers",
+    "It copies the best paragraph from a website",
+    "It follows grammar rules written by language experts"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "A language model builds its answer one small piece at a time, based on patterns from its training."
+  },
+  {
+   "id": "b004",
+   "t": "how",
+   "q": "What is a token?",
+   "o": [
+    "A word or part of a word that a model reads",
+    "A password that you need to use an AI tool",
+    "One complete sentence in your prompt",
+    "A point you earn each time you use AI"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Models read and write text in small pieces called tokens. A long word is often split into several."
+  },
+  {
+   "id": "b005",
+   "t": "check",
+   "q": "What is an AI hallucination?",
+   "o": [
+    "A false answer that sounds convincing",
+    "A picture with strange colours or shapes",
+    "A model that has stopped working",
+    "A secret instruction inside a prompt"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "A hallucination is false or made up content that sounds true. Good writing is no proof of accuracy."
+  },
+  {
+   "id": "b006",
+   "t": "how",
+   "q": "What makes an AI system generative?",
+   "o": [
+    "It creates new content, such as text or images",
+    "It sorts information into fixed groups",
+    "It gets better every time you use it",
+    "It works without any training data"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "Generative AI makes something new. Other AI systems may only sort, score or predict."
+  },
+  {
+   "id": "b007",
+   "t": "how",
+   "q": "What is a context window?",
+   "o": [
+    "The amount of text a model can consider at once",
+    "The box on the screen where you type",
+    "The list of all your earlier chats",
+    "The time a model has to answer you"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "The context window includes your prompt, your files and the conversation. If something is outside it, the model can't use it."
+  },
+  {
+   "id": "b008",
+   "t": "how",
+   "q": "What does a model's knowledge cut-off mean?",
+   "o": [
+    "Its training data stops at that date",
+    "Its answers stop after a number of words",
+    "Your free account ends on that day",
+    "It deletes your chats after that date"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "The model wasn't trained on events after that date. It needs search or your own sources to know about them."
+  },
+  {
+   "id": "b009",
+   "t": "how",
+   "q": "You send a message to a chatbot. What is the model doing while it answers?",
+   "o": [
+    "Using what it learned during training",
+    "Training itself on your message",
+    "Asking a person to check the reply",
+    "Writing new rules for the next user"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "This is called inference. The model uses what it already learned. A company may use chats for training later, but that is a separate step."
+  },
+  {
+   "id": "b010",
+   "t": "sys",
+   "q": "What is an AI agent?",
+   "o": [
+    "AI that plans steps and uses tools to reach a goal",
+    "A person who sells AI software to companies",
+    "A chatbot with a name, a face and a voice",
+    "A program that checks if a text was written by AI"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "An agent works in a loop. It decides on a step, uses a tool, looks at the result and continues."
+  },
+  {
+   "id": "b011",
+   "t": "how",
+   "q": "What does \"artificial intelligence\" mean in general?",
+   "o": [
+    "Computer systems that do tasks which normally need human thinking",
+    "Robots that look and move like people",
+    "Any website or app that needs an internet connection to work",
+    "Computers that have feelings and opinions about their work"
+   ],
+   "u": "/articles/what-is-artificial-intelligence",
+   "e": "AI is a broad term for systems that do tasks we link with human intelligence, such as understanding text or images."
+  },
+  {
+   "id": "b012",
+   "t": "how",
+   "q": "Which of these is a common everyday use of AI?",
+   "o": [
+    "An email spam filter",
+    "A light switch",
+    "A printed dictionary with an index",
+    "A pocket calculator adding two numbers"
+   ],
+   "u": "/articles/what-is-artificial-intelligence",
+   "e": "Many spam filters learn from examples of unwanted email. A calculator only follows fixed rules."
+  },
+  {
+   "id": "b013",
+   "t": "how",
+   "q": "How are AI and machine learning related?",
+   "o": [
+    "Machine learning is one way to build AI",
+    "They are two names for exactly the same thing",
+    "AI is a small part of machine learning",
+    "Machine learning replaced AI, so the older term is no longer used"
+   ],
+   "u": "/articles/what-is-artificial-intelligence",
+   "e": "AI is the wider field. Machine learning is the approach behind most of today's AI."
+  },
+  {
+   "id": "b014",
+   "t": "how",
+   "q": "What is \"narrow AI\"?",
+   "o": [
+    "AI built for a limited set of tasks",
+    "AI that only works on small screens",
+    "AI that has very little training data",
+    "AI that can do any mental task that a person can do"
+   ],
+   "u": "/articles/what-is-artificial-intelligence",
+   "e": "Narrow AI handles particular tasks. A system that could do anything a person can would be called general AI."
+  },
+  {
+   "id": "b015",
+   "t": "how",
+   "q": "What does AGI stand for?",
+   "o": [
+    "Artificial general intelligence",
+    "Automated global internet",
+    "Advanced graphics interface",
+    "Artificial generated information"
+   ],
+   "u": "/articles/what-is-agi",
+   "e": "AGI is the idea of AI that can handle a very wide range of tasks as well as people. There's no agreed definition."
+  },
+  {
+   "id": "b016",
+   "t": "how",
+   "q": "Why do experts disagree about when AGI will arrive?",
+   "o": [
+    "They don't agree on what counts as AGI",
+    "They aren't allowed to discuss it in public",
+    "They all agree, but the news reports it wrongly",
+    "They have already built it and disagree about its name"
+   ],
+   "u": "/articles/what-is-agi",
+   "e": "Without a shared definition or test, people can use the same word and mean different things."
+  },
+  {
+   "id": "b017",
+   "t": "how",
+   "q": "What is training data?",
+   "o": [
+    "The examples that a model learns from",
+    "The instructions for installing a model",
+    "The list of people who use a model each day",
+    "The answers that a model gives after it's released"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "A model learns its patterns from training data, so the quality of that data matters a lot."
+  },
+  {
+   "id": "b018",
+   "t": "how",
+   "q": "What is a model in AI?",
+   "o": [
+    "A trained system that turns an input into an output",
+    "A small physical copy of a robot",
+    "The company that sells an AI product to its customers",
+    "A screen design that shows how an app will look"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "A model is what you get after training. You give it an input, and it gives you a prediction or an answer."
+  },
+  {
+   "id": "b019",
+   "t": "how",
+   "q": "Why can biased training data be a problem?",
+   "o": [
+    "The model can repeat the bias in its results",
+    "The model will refuse to start",
+    "The model will always run more slowly than usual",
+    "The data becomes too large to save on one computer"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "A model learns the patterns in its data, including unfair ones."
+  },
+  {
+   "id": "b020",
+   "t": "how",
+   "q": "What is supervised learning?",
+   "o": [
+    "Learning from examples that include the right answers",
+    "Learning while a manager watches the computer screen",
+    "Learning without any examples at all",
+    "Learning only during working hours, when people can help"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "The examples are labelled, such as emails marked \"spam\" or \"not spam\"."
+  },
+  {
+   "id": "b021",
+   "t": "how",
+   "q": "What is unsupervised learning?",
+   "o": [
+    "Finding patterns in data that has no labels",
+    "Training a model without asking for permission",
+    "Using a model when nobody is in the office",
+    "Learning from examples that were labelled by several experts"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "The system looks for structure by itself, such as groups of similar customers."
+  },
+  {
+   "id": "b022",
+   "t": "how",
+   "q": "What is a label in training data?",
+   "o": [
+    "The correct answer attached to an example",
+    "The name of the company that owns the data",
+    "A sticker on the computer that stores the data",
+    "A warning that tells people not to share the file"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "For a photo of a cat, the label might be \"cat\". Supervised learning depends on labels."
+  },
+  {
+   "id": "b023",
+   "t": "how",
+   "q": "What is a neural network?",
+   "o": [
+    "A system of connected units that pass numbers to each other",
+    "A group of brain scientists who share research online",
+    "A map of the nerves in a human body",
+    "A fast internet connection between two data centres"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Neural networks are loosely inspired by the brain, but they are mathematics, not biology."
+  },
+  {
+   "id": "b024",
+   "t": "how",
+   "q": "What does \"deep\" mean in deep learning?",
+   "o": [
+    "The network has many layers",
+    "The subject is very hard to understand",
+    "The data is stored far below the ground",
+    "The model thinks about the meaning of life"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Deep learning uses neural networks with many layers between the input and the output."
+  },
+  {
+   "id": "b025",
+   "t": "how",
+   "q": "What changes inside a neural network when it learns?",
+   "o": [
+    "Its weights",
+    "Its screen size",
+    "The number of people who can use it",
+    "The programming language it was written in"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Weights are numbers inside the network. Training adjusts them until the results improve."
+  },
+  {
+   "id": "b026",
+   "t": "how",
+   "q": "Which of these is generative AI?",
+   "o": [
+    "A tool that writes a first draft of an email",
+    "A tool that marks an email as spam or not spam",
+    "A thermostat that turns on at 7 every morning",
+    "A map that shows where a parcel is right now"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "Writing a new draft creates content. Marking spam only sorts it."
+  },
+  {
+   "id": "b027",
+   "t": "how",
+   "q": "What does a text to image model do?",
+   "o": [
+    "It creates a picture from a written description",
+    "It reads the words in a photo out loud",
+    "It sends pictures by text message",
+    "It finds the owner of a picture on the internet"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "You describe the picture, and the model creates a new one that fits the description."
+  },
+  {
+   "id": "b028",
+   "t": "how",
+   "q": "Why might two people get different answers to the same prompt?",
+   "o": [
+    "Many AI tools add some randomness when they write",
+    "AI tools always give the better answer to the first person",
+    "One of the two people must have typed it wrongly",
+    "The AI saves each answer and never uses it again"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "Models often choose between several likely words. That gives different results, even for the same prompt."
+  },
+  {
+   "id": "b029",
+   "t": "how",
+   "q": "What does LLM stand for?",
+   "o": [
+    "Large language model",
+    "Linked learning machine",
+    "Long list of messages",
+    "Logical language method"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "A large language model is trained on a huge amount of text to work with language."
+  },
+  {
+   "id": "b030",
+   "t": "how",
+   "q": "Why is a language model called \"large\"?",
+   "o": [
+    "It has a huge number of internal values and training text",
+    "It can only be used on a large screen",
+    "It writes longer answers than other computer programs",
+    "It takes up a large building in every city"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "\"Large\" refers to the scale of the model and the text it was trained on."
+  },
+  {
+   "id": "b031",
+   "t": "how",
+   "q": "Is a language model the same as a search engine?",
+   "o": [
+    "No, it writes new text and may not look anything up",
+    "Yes, both show you a list of existing pages",
+    "Yes, but a language model shows fewer adverts",
+    "No, a language model can only search inside your own files"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "A model generates text. Some AI tools add a search step, but the model itself is not a search engine."
+  },
+  {
+   "id": "b032",
+   "t": "how",
+   "q": "Why do language models sometimes miscount letters in a word?",
+   "o": [
+    "They read tokens, not single letters",
+    "They were never shown the alphabet",
+    "They count only the letters that are capitals",
+    "They are designed to get easy questions wrong"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "A word reaches the model as one or more tokens, so it doesn't directly see each letter."
+  },
+  {
+   "id": "b033",
+   "t": "how",
+   "q": "Does a chatbot understand text in the same way as a person?",
+   "o": [
+    "Experts debate it, but it works by predicting text",
+    "Yes, it has the same thoughts and feelings as you",
+    "Yes, but only when you write in English",
+    "No, because it can't work with whole sentences"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "How we should describe \"understanding\" is an open debate. The method, predicting tokens, is well known."
+  },
+  {
+   "id": "b034",
+   "t": "how",
+   "q": "How can a chatbot remember things from an earlier chat?",
+   "o": [
+    "The app saves notes and adds them to the new chat",
+    "The model trains itself again after each message",
+    "The model remembers every person who has used it",
+    "It can't, because no AI app offers this"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "The model doesn't remember by itself. Some apps store information and give it to the model again."
+  },
+  {
+   "id": "b035",
+   "t": "how",
+   "q": "What usually happens when a chat becomes longer than the context window?",
+   "o": [
+    "Earlier parts may be left out or shortened",
+    "Your computer switches itself off",
+    "The model becomes better at every task",
+    "The chat is sent to a person who continues it"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "The model can only use what fits. Long chats can lose details from the beginning."
+  },
+  {
+   "id": "b036",
+   "t": "how",
+   "q": "What does ChatGPT use to write its answers?",
+   "o": [
+    "Large language models",
+    "A team of writers who work day and night",
+    "A list of answers that was written in advance",
+    "A calculator that turns every word into a sum"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "ChatGPT is an app built on large language models made by OpenAI."
+  },
+  {
+   "id": "b037",
+   "t": "how",
+   "q": "What is the difference between an AI app and an AI model?",
+   "o": [
+    "The app is what you use, and the model does the work behind it",
+    "The app is free, and the model is always paid",
+    "The app is for phones, and the model is for computers",
+    "There's no difference, because the words mean the same thing"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "One app can offer several models, and one model can be used in many apps."
+  },
+  {
+   "id": "b038",
+   "t": "how",
+   "q": "What is a multimodal AI model?",
+   "o": [
+    "A model that works with more than one type of content",
+    "A model that runs on several computers at once",
+    "A model that has more than one owner",
+    "A model that can only be used by a group of people"
+   ],
+   "u": "/articles/how-multimodal-ai-works",
+   "e": "Multimodal models can work with combinations such as text, images and audio."
+  },
+  {
+   "id": "b039",
+   "t": "how",
+   "q": "Which task needs a multimodal model?",
+   "o": [
+    "Asking a question about a photo",
+    "Shortening a written paragraph",
+    "Translating a sentence from French to English",
+    "Correcting the spelling in an email"
+   ],
+   "u": "/articles/how-multimodal-ai-works",
+   "e": "The model must work with an image and text together."
+  },
+  {
+   "id": "b040",
+   "t": "how",
+   "q": "What does an AI search engine do?",
+   "o": [
+    "It finds pages and writes an answer from them",
+    "It shows only pages that were written by AI",
+    "It searches your computer for old files",
+    "It checks every page on the internet each time you ask"
+   ],
+   "u": "/articles/ai-search-engines-explained",
+   "e": "AI search retrieves pages first, then a model writes an answer based on them."
+  },
+  {
+   "id": "b041",
+   "t": "check",
+   "q": "Why can a wrong AI answer be hard to notice?",
+   "o": [
+    "It can be as clear and confident as a right one",
+    "It's always written in very small text",
+    "It's always much longer than a right answer",
+    "It only appears when you use a free account"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "The style of an answer tells you nothing about whether it's true."
+  },
+  {
+   "id": "b042",
+   "t": "check",
+   "q": "AI gives you a quote from a famous person. What should you do before you use it?",
+   "o": [
+    "Find the original place where the person said it",
+    "Ask the AI if it's sure about the quote",
+    "Check that the quote has good grammar",
+    "Use it, because famous quotes are always in the training data"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "AI can invent quotes or change the words. Look for the original."
+  },
+  {
+   "id": "b043",
+   "t": "check",
+   "q": "Which AI answer needs the most careful checking?",
+   "o": [
+    "A dose of medicine",
+    "Ten names for a pet",
+    "Ideas for a birthday party",
+    "A funny poem for a friend"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "The more harm a mistake can cause, the more you should check. For medicine, ask a professional too."
+  },
+  {
+   "id": "b044",
+   "t": "check",
+   "q": "Can an AI tool give you a source that doesn't exist?",
+   "o": [
+    "Yes, it can invent sources that look real",
+    "No, because every source is checked by a person",
+    "No, because it can only use real web pages",
+    "Yes, but only if you ask it for more than ten"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Invented sources can have real looking titles, authors and links."
+  },
+  {
+   "id": "b045",
+   "t": "check",
+   "q": "You ask the AI, \"Are you sure?\" It says yes. What does that prove?",
+   "o": [
+    "Nothing, because it can be confidently wrong",
+    "The answer has now been checked twice",
+    "The answer came from a trusted website",
+    "The AI has asked another model to agree"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "A model can repeat its mistake with the same confidence. Check the source instead."
+  },
+  {
+   "id": "b046",
+   "t": "check",
+   "q": "Which parts of an AI text should you check first?",
+   "o": [
+    "Numbers, names, dates and quotes",
+    "The first and the last word",
+    "The spelling of short words",
+    "The headings, because AI writes them last"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Specific details are easy to check, and they do the most damage when they're wrong."
+  },
+  {
+   "id": "b047",
+   "t": "check",
+   "q": "What's the best way to test an AI tool before you use it at work?",
+   "o": [
+    "Try it on examples where you know the right answer",
+    "Check that it opens on both your phone and your laptop",
+    "Ask the tool how good it thinks it is",
+    "Read the reviews on the company's own website"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "If you already know the right answers, you can quickly see where the tool fails."
+  },
+  {
+   "id": "b048",
+   "t": "check",
+   "q": "An AI summary contains no false sentences. Can it still be a bad summary?",
+   "o": [
+    "Yes, it can leave out something important",
+    "No, a summary without mistakes is always good",
+    "No, because AI never leaves anything out",
+    "Yes, but only if it's longer than one page"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Missing information is a mistake too. Compare the summary with the original."
+  },
+  {
+   "id": "b049",
+   "t": "check",
+   "q": "Two AI tools give the same answer. What do you know?",
+   "o": [
+    "They agree, but both could be wrong",
+    "The answer is correct",
+    "One of them copied the answer from the other",
+    "The answer was checked by a person at each company"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Models can learn the same mistakes from similar data. Agreement isn't proof."
+  },
+  {
+   "id": "b050",
+   "t": "check",
+   "q": "A chatbot can search the web. Can it still give you a wrong answer?",
+   "o": [
+    "Yes, it can misread a page or use a bad source",
+    "No, a web search removes every mistake",
+    "Only if your internet connection is slow at that moment",
+    "Only if you ask in a language other than English"
+   ],
+   "u": "/articles/ai-search-engines-explained",
+   "e": "Search gives the model fresh information, but it can still choose or read that information badly."
+  },
+  {
+   "id": "b051",
+   "t": "check",
+   "q": "How can you compare two AI models fairly?",
+   "o": [
+    "Give both the same prompts and test cases",
+    "Give the newer model easier questions",
+    "Choose the one that writes the longest and most detailed answers",
+    "Ask each model which of the two is better"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "If the prompts are different, you can't tell whether the model or the prompt made the difference."
+  },
+  {
+   "id": "b052",
+   "t": "check",
+   "q": "An AI search answer shows a citation. What should you check?",
+   "o": [
+    "That the page really says what the answer claims",
+    "That the page has more than three pictures",
+    "That the citation has a number next to it",
+    "That the page was written by a large company"
+   ],
+   "u": "/articles/ai-search-engines-explained",
+   "e": "A page can be real and on the right topic, but still not support the claim."
+  },
+  {
+   "id": "b053",
+   "t": "use",
+   "q": "Which prompt will probably give the most useful email?",
+   "o": [
+    "\"Write a polite reply. Accept the offer, but ask for delivery on Friday.\"",
+    "\"Email please.\"",
+    "\"Write something good.\"",
+    "\"Write the best email that anyone has ever written in history.\""
+   ],
+   "u": "/use-ai/work",
+   "e": "It says what to do, what to decide and which tone to use."
+  },
+  {
+   "id": "b054",
+   "t": "use",
+   "q": "Why does it help to give AI background information?",
+   "o": [
+    "It can fit the answer to your situation",
+    "It makes the AI answer without using any tokens",
+    "It proves to the AI that you're an expert",
+    "It stops other people from using the same prompt"
+   ],
+   "u": "/use-ai/work",
+   "e": "Without background, the AI has to guess. You often get a general answer."
+  },
+  {
+   "id": "b055",
+   "t": "use",
+   "q": "You want an answer in a table. What should you do?",
+   "o": [
+    "Ask for a table and name the columns",
+    "Ask the question three times in a row",
+    "Write your question in capital letters",
+    "Wait, because AI chooses the best format by itself"
+   ],
+   "u": "/use-ai/work",
+   "e": "Say which format you want. Naming the columns makes the result even more useful."
+  },
+  {
+   "id": "b056",
+   "t": "use",
+   "q": "What does it mean to give AI an example in your prompt?",
+   "o": [
+    "You show it what a good result looks like",
+    "You tell it that this is only a test",
+    "You ask it to forget your earlier message",
+    "You pay for a better version of the same tool"
+   ],
+   "u": "/use-ai/work",
+   "e": "An example often explains style and format better than a long description."
+  },
+  {
+   "id": "b057",
+   "t": "use",
+   "q": "What's a good first task to try with AI at work?",
+   "o": [
+    "Shortening a long email that you can check yourself",
+    "Making a final legal decision without any advice",
+    "Sending messages to every customer without reading them",
+    "Choosing which people in your team should lose their jobs"
+   ],
+   "u": "/use-ai/work",
+   "e": "Start with something small, useful and easy to check."
+  },
+  {
+   "id": "b058",
+   "t": "use",
+   "q": "You have a long report and only need the main points. What should you ask for?",
+   "o": [
+    "A short summary for a named reader, with key numbers",
+    "A longer version with more adjectives",
+    "A new report on a different subject",
+    "A list of every word in the report"
+   ],
+   "u": "/use-ai/work",
+   "e": "Saying who it's for and what must stay in helps the AI choose the right points."
+  },
+  {
+   "id": "b059",
+   "t": "use",
+   "q": "AI writes meeting notes for you. What should you check before you share them?",
+   "o": [
+    "Names, decisions and who does what",
+    "The number of words on each line",
+    "The colour of the headings",
+    "Whether it used the word \"meeting\" more than once"
+   ],
+   "u": "/use-ai/work",
+   "e": "These details matter most, and a wrong owner or decision causes real problems."
+  },
+  {
+   "id": "b060",
+   "t": "use",
+   "q": "What's the best way to use AI when you write something important?",
+   "o": [
+    "Use it for drafts, then edit and check it yourself",
+    "Publish its first answer to save time",
+    "Ask it to write the text without telling it the topic",
+    "Use it only to choose the font and the title"
+   ],
+   "u": "/use-ai/work",
+   "e": "AI is good for drafts. You are still responsible for the final text."
+  },
+  {
+   "id": "b061",
+   "t": "use",
+   "q": "Your prompt is long and the answer misses some parts. What should you try?",
+   "o": [
+    "Split the task into smaller steps",
+    "Use the same prompt, but faster",
+    "Remove all the important details",
+    "Add more unrelated tasks to the prompt"
+   ],
+   "u": "/use-ai/work",
+   "e": "Smaller steps are easier for the AI to follow, and easier for you to check."
+  },
+  {
+   "id": "b062",
+   "t": "use",
+   "q": "How can AI help you learn, instead of only giving answers?",
+   "o": [
+    "Ask it to quiz you and explain your mistakes",
+    "Ask it to do all of your exercises",
+    "Copy its explanation without reading it",
+    "Ask only questions that you can already answer"
+   ],
+   "u": "/use-ai/learn",
+   "e": "Trying first and getting feedback helps you learn more than reading a finished answer."
+  },
+  {
+   "id": "b063",
+   "t": "use",
+   "q": "What is prompt engineering?",
+   "o": [
+    "Writing and improving prompts to get better results",
+    "Repairing the computers that AI models run on",
+    "Building a new language model from the very beginning",
+    "Making every prompt as long as the tool allows"
+   ],
+   "u": "/use-ai/work",
+   "e": "You write a prompt, look at the result, and change the prompt until it works well."
+  },
+  {
+   "id": "b064",
+   "t": "use",
+   "q": "An AI explanation is too difficult. What's a good reply?",
+   "o": [
+    "\"Explain it more simply, with an everyday example.\"",
+    "\"Try harder.\"",
+    "\"Write exactly the same thing again.\"",
+    "\"Make it longer and use more technical words.\""
+   ],
+   "u": "/use-ai/learn",
+   "e": "Say what you need. You can also tell it what you already know."
+  },
+  {
+   "id": "b065",
+   "t": "use",
+   "q": "You ask AI for a blog post and it sounds like everyone else's. What's the most likely reason?",
+   "o": [
+    "You gave it no specific facts, examples or point of view",
+    "You asked for it in the afternoon",
+    "The AI has already written too many posts that day",
+    "The post has fewer than 1,000 words"
+   ],
+   "u": "/use-ai/marketing",
+   "e": "AI fills the gaps with the most common ideas. Your own facts make the text specific."
+  },
+  {
+   "id": "b066",
+   "t": "use",
+   "q": "How can you help AI write in your style?",
+   "o": [
+    "Give it a few samples of your own writing",
+    "Tell it your age and your favourite colour",
+    "Ask it to write quickly",
+    "Ask it to use as many long words as possible"
+   ],
+   "u": "/use-ai/marketing",
+   "e": "Real samples show your style better than words such as \"friendly\" or \"professional\"."
+  },
+  {
+   "id": "b067",
+   "t": "use",
+   "q": "You want an AI tool to follow the same rules in every chat. What can you use?",
+   "o": [
+    "Custom instructions or a saved project",
+    "A faster internet connection at home",
+    "A new account for each conversation that you start",
+    "A longer answer from the model"
+   ],
+   "u": "/use-ai/work",
+   "e": "Many AI tools let you save instructions, so you don't have to repeat them in each chat."
+  },
+  {
+   "id": "b068",
+   "t": "use",
+   "q": "What's a good use of AI in brainstorming?",
+   "o": [
+    "Getting many ideas, then choosing the best yourself",
+    "Accepting the first idea to save time",
+    "Asking it to choose without telling it your goal",
+    "Proving that an idea has never been used before"
+   ],
+   "u": "/use-ai/create",
+   "e": "AI is good at quantity. You know which idea fits."
+  },
+  {
+   "id": "b069",
+   "t": "use",
+   "q": "You want better pictures from an image tool. What should you describe?",
+   "o": [
+    "The subject, setting, style and light",
+    "Only the size of the file",
+    "Only the word \"beautiful\"",
+    "The brand of computer you're using"
+   ],
+   "u": "/use-ai/create",
+   "e": "A clear description of the picture works better than a general wish."
+  },
+  {
+   "id": "b070",
+   "t": "use",
+   "q": "What is a prompt template?",
+   "o": [
+    "A reusable prompt with gaps for the details that change",
+    "A prompt from the AI company that nobody is allowed to change",
+    "A list of words that an AI isn't allowed to use",
+    "A picture that shows the AI how to format text"
+   ],
+   "u": "/use-ai/work",
+   "e": "A template saves time and gives you more consistent results."
+  },
+  {
+   "id": "b071",
+   "t": "safe",
+   "q": "Why do AI tools sometimes refuse a request?",
+   "o": [
+    "They were trained to avoid harmful content",
+    "They get tired after a long day of requests",
+    "They only answer questions that have one correct answer",
+    "They have reached the end of their training data"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "Companies train and filter their models to refuse some requests. Sometimes they refuse harmless ones too."
+  },
+  {
+   "id": "b072",
+   "t": "use",
+   "q": "Which task is best for a simple rule and doesn't need AI?",
+   "o": [
+    "Sending a reminder every Monday at 9",
+    "Sorting messages by their meaning",
+    "Summarising a customer's long complaint",
+    "Finding the main ideas in open survey answers"
+   ],
+   "u": "/use-ai/operations",
+   "e": "If a fixed rule solves the problem, it's usually cheaper and more reliable."
+  },
+  {
+   "id": "b073",
+   "t": "sys",
+   "q": "What is an AI workflow?",
+   "o": [
+    "A set of steps where AI does part of the work",
+    "A chat where you ask one question and then leave",
+    "The order in which an AI company releases its new models",
+    "A list of the AI tools that your company pays for"
+   ],
+   "u": "/use-ai/operations",
+   "e": "For example, a form arrives, AI sorts it, and a person approves the reply."
+  },
+  {
+   "id": "b074",
+   "t": "use",
+   "q": "Why should you write down your steps before you automate a task?",
+   "o": [
+    "You can see what the AI must do and what can go wrong",
+    "The AI refuses to work without a printed list",
+    "It makes the task take longer, which improves quality",
+    "It's needed only if you work alone"
+   ],
+   "u": "/use-ai/operations",
+   "e": "Unclear steps lead to unclear results. Writing them down shows the hidden decisions."
+  },
+  {
+   "id": "b075",
+   "t": "use",
+   "q": "What is a custom assistant, like a custom GPT?",
+   "o": [
+    "A chatbot with saved instructions and files for one job",
+    "A new model that you train from the beginning at home",
+    "A person who answers when the chatbot is busy",
+    "A robot that can move around your office"
+   ],
+   "u": "/use-ai/work",
+   "e": "The model underneath stays the same. You only add your own instructions, files or tools."
+  },
+  {
+   "id": "b076",
+   "t": "use",
+   "q": "What should an AI support assistant do when it can't find the answer?",
+   "o": [
+    "Say so and pass the customer to a person",
+    "Invent an answer that sounds helpful",
+    "Promise a refund to end the chat",
+    "Ask the same question until the customer leaves"
+   ],
+   "u": "/use-ai/support",
+   "e": "An invented answer can cost more than no answer. A clear handover protects the customer."
+  },
+  {
+   "id": "b077",
+   "t": "use",
+   "q": "Why should you be careful when a chatbot adds up a long list of numbers?",
+   "o": [
+    "It may predict a likely total instead of calculating it",
+    "It can only work with numbers below 100",
+    "It changes the money into another currency",
+    "It isn't allowed to read numbers"
+   ],
+   "u": "/use-ai/finance",
+   "e": "Ask for a tool that runs a real calculation, or use a spreadsheet."
+  },
+  {
+   "id": "b078",
+   "t": "safe",
+   "q": "Which information should you not paste into a public AI tool without permission?",
+   "o": [
+    "A customer's private details",
+    "A poem that you wrote for fun",
+    "A recipe from a public website",
+    "A list of colours for your kitchen"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Personal and confidential information may be stored or processed by the company behind the tool."
+  },
+  {
+   "id": "b079",
+   "t": "safe",
+   "q": "Your company has a rule about AI tools. What should you do?",
+   "o": [
+    "Follow it, and ask if something isn't clear",
+    "Ignore it if the tool is free",
+    "Use your private account to avoid the rule",
+    "Follow it only when a manager is in the room"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Rules often protect customers and data. If a rule doesn't work, raise it openly."
+  },
+  {
+   "id": "b080",
+   "t": "safe",
+   "q": "How can you make a text safer before you give it to AI?",
+   "o": [
+    "Remove names and details that identify people",
+    "Change the font and the text size",
+    "Send it late at night",
+    "Add the word \"secret\" at the top"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Share only what the task needs. Even then, check that you're allowed to share it."
+  },
+  {
+   "id": "b081",
+   "t": "safe",
+   "q": "Where can you usually find out how an AI tool uses your data?",
+   "o": [
+    "In its privacy policy and settings",
+    "In the colour of its logo",
+    "In the first answer it gives you",
+    "In the number of people who use it"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Look for whether your chats are stored or used for training, and whether you can change that."
+  },
+  {
+   "id": "b082",
+   "t": "safe",
+   "q": "Who is responsible when you send a report with an AI mistake in it?",
+   "o": [
+    "You are, because you decided to send it",
+    "Nobody, because an AI wrote it",
+    "The person who reads the report",
+    "The internet provider that you use"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "AI can help with the work, but it can't take responsibility for it."
+  },
+  {
+   "id": "b083",
+   "t": "safe",
+   "q": "What is a deepfake?",
+   "o": [
+    "A realistic fake image, video or voice made with AI",
+    "A very old photo that was repaired by hand",
+    "A search result that appears on the last page",
+    "A password that is easy to guess"
+   ],
+   "u": "/use-ai/create",
+   "e": "Deepfakes can show people saying or doing things that never happened."
+  },
+  {
+   "id": "b084",
+   "t": "safe",
+   "q": "You get a voice message from your boss asking for an urgent payment. What should you do?",
+   "o": [
+    "Call back on a number you already know",
+    "Pay quickly, because the voice sounds right",
+    "Reply to the message and ask if it's real",
+    "Ask an AI tool if your boss is honest"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Voices can be copied with AI. Check through a separate channel that you trust."
+  },
+  {
+   "id": "b085",
+   "t": "safe",
+   "q": "When should you tell people that you used AI?",
+   "o": [
+    "When it matters to them or when a rule requires it",
+    "Never, because it makes your work look weak",
+    "Only when the AI has made a mistake",
+    "Always, even if AI only corrected one letter"
+   ],
+   "u": "/use-ai/create",
+   "e": "Think about what your reader expects. Some schools, employers and laws have clear rules."
+  },
+  {
+   "id": "b086",
+   "t": "safe",
+   "q": "Who owns the copyright in an AI generated picture?",
+   "o": [
+    "It depends on the country, the tool and your own input",
+    "Always the person who wrote the prompt",
+    "Always the AI, because it made the picture",
+    "Nobody, in any country and in every case"
+   ],
+   "u": "/use-ai/create",
+   "e": "The rules differ and are still developing. Read the tool's terms and get advice for important work."
+  },
+  {
+   "id": "b087",
+   "t": "safe",
+   "q": "Why can AI be unfair to some groups of people?",
+   "o": [
+    "It can learn unfair patterns from old data",
+    "It chooses people that it likes",
+    "It only works for people who pay",
+    "It treats everyone exactly the same, which is unfair"
+   ],
+   "u": "/use-ai/hr",
+   "e": "Past decisions can contain bias. A model trained on them can repeat it."
+  },
+  {
+   "id": "b088",
+   "t": "use",
+   "q": "What is vibe coding?",
+   "o": [
+    "Building software by telling AI what you want",
+    "Writing code while you listen to your favourite music",
+    "Checking code that another developer in your team wrote",
+    "Teaching an AI model to recognise feelings in a voice"
+   ],
+   "u": "/use-ai/create",
+   "e": "You describe the software in plain words and AI writes the code. You still need to test it."
+  },
+  {
+   "id": "b089",
+   "t": "sys",
+   "q": "What's the main difference between a chatbot and an AI agent?",
+   "o": [
+    "An agent can take actions with tools",
+    "A chatbot can only use short words",
+    "An agent never makes mistakes",
+    "A chatbot always costs more money"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "A chatbot mostly answers. An agent can also do things, such as search, edit files or send messages."
+  },
+  {
+   "id": "b090",
+   "t": "sys",
+   "q": "Which task is typical for an AI agent?",
+   "o": [
+    "Searching several sites and filling in a table",
+    "Showing the time on a phone",
+    "Printing one page when you press a button",
+    "Playing a song from a list that you made"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "The task needs several steps and tools, and each step depends on the last result."
+  },
+  {
+   "id": "b091",
+   "t": "sys",
+   "q": "Why should a person approve some of an agent's actions?",
+   "o": [
+    "Some actions can't be undone",
+    "Agents can't work without a person typing",
+    "It makes the agent write longer answers",
+    "Agents are not allowed to use the internet"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "Sending, paying and deleting can cause real damage. Approval gives you a chance to stop a mistake."
+  },
+  {
+   "id": "b092",
+   "t": "sys",
+   "q": "What is a tool for an AI agent?",
+   "o": [
+    "Something it can use, such as search or a calendar",
+    "A physical object in a repair shop",
+    "The keyboard of the person who uses it",
+    "A setting that changes the colour of the chat"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "Tools let the model get information or take actions outside the chat."
+  },
+  {
+   "id": "b093",
+   "t": "sys",
+   "q": "Why do companies connect AI to their own documents?",
+   "o": [
+    "So that answers can use the company's own information",
+    "So that the documents become shorter",
+    "So that employees can stop writing documents",
+    "So that the AI can sell the documents online"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "A general model doesn't know a company's internal rules or products."
+  },
+  {
+   "id": "b094",
+   "t": "sys",
+   "q": "What can you do with many open models that you can't do with closed ones?",
+   "o": [
+    "Download them and run them on your own computers",
+    "Use them without any electricity",
+    "Be certain that they never make mistakes",
+    "Use them without reading a licence"
+   ],
+   "u": "/articles/what-open-source-ai-means",
+   "e": "With a closed model, you use the company's service. You can't download the model itself."
+  },
+  {
+   "id": "b095",
+   "t": "sys",
+   "q": "Why might you choose a smaller AI model?",
+   "o": [
+    "It can be faster and cheaper for simple tasks",
+    "It always gives more accurate answers",
+    "It knows about events in the future",
+    "It doesn't need a prompt"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "The biggest model isn't always the best choice. Match the model to the task."
+  },
+  {
+   "id": "b096",
+   "t": "sys",
+   "q": "What's the best way to choose an AI tool for your work?",
+   "o": [
+    "Test a few on your own tasks",
+    "Choose the one with the longest name",
+    "Choose the one that was in the news yesterday",
+    "Use as many tools as you can at once"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "Your own tasks tell you more than adverts or general rankings."
+  },
+  {
+   "id": "b097",
+   "t": "sys",
+   "q": "What is an AI benchmark?",
+   "o": [
+    "A test used to compare models",
+    "A chair for people who train models",
+    "The price of a model for one month",
+    "A rule that every AI company must follow"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "A benchmark is a fixed set of tasks with a score. It doesn't show how a model will do on your work."
+  },
+  {
+   "id": "b098",
+   "t": "sys",
+   "q": "A company says its own model is the best. What should you look for?",
+   "o": [
+    "Independent tests and results on your own tasks",
+    "The size of the company's office",
+    "The number of colours in its chart",
+    "How often the advert appears"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "A company chooses which results to show. Independent tests give you a better picture."
+  },
+  {
+   "id": "b099",
+   "t": "how",
+   "q": "What is a diffusion model best known for?",
+   "o": [
+    "Creating images by removing noise step by step",
+    "Sending news about AI to many people",
+    "Translating long documents one page at a time",
+    "Counting objects in a photo very quickly"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "It starts from random noise and refines it, step by step, into a picture."
+  },
+  {
+   "id": "b100",
+   "t": "how",
+   "q": "What is a frontier model?",
+   "o": [
+    "One of the most advanced AI models at the time",
+    "A model that only works near a country's border",
+    "The first version of a model before any training",
+    "A free model that runs on a simple phone without the internet"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "The word describes the strongest models available, so the list changes often."
+  }
+ ],
+ "deeper": [
+  {
+   "id": "c001",
+   "t": "sys",
+   "q": "What is RAG (retrieval augmented generation)?",
+   "o": [
+    "It finds relevant documents and gives them to the model before it answers",
+    "It trains the model again on your documents each time you ask a question",
+    "It asks a second model to correct the grammar and tone of the first answer",
+    "It makes a model smaller so that it can run on a phone or a laptop"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "RAG adds a search step. The model answers with the right documents in front of it, but it can still make mistakes."
+  },
+  {
+   "id": "c002",
+   "t": "sys",
+   "q": "What is an embedding?",
+   "o": [
+    "A list of numbers that represents meaning",
+    "A video or image placed inside a web page",
+    "A hidden rule that blocks unsafe answers",
+    "A copy of a model saved on your computer"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "Embeddings turn text into numbers. Texts with similar meanings end up close together, which makes search by meaning possible."
+  },
+  {
+   "id": "c003",
+   "t": "how",
+   "q": "What happens when you raise a model's temperature setting?",
+   "o": [
+    "The answers become more varied",
+    "The answers become more accurate",
+    "The model runs on more computers",
+    "The model reads longer documents"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "A higher temperature makes less likely words more likely to be chosen. That adds variety, not accuracy."
+  },
+  {
+   "id": "c004",
+   "t": "sys",
+   "q": "What is fine tuning?",
+   "o": [
+    "Training an existing model further on chosen examples",
+    "Writing a longer prompt with clearer instructions",
+    "Checking an answer for small mistakes before you use it",
+    "Choosing the cheapest model that can do the job"
+   ],
+   "u": "/articles/how-fine-tuning-works",
+   "e": "Fine tuning changes the model itself. A prompt only changes what you ask it."
+  },
+  {
+   "id": "c005",
+   "t": "sys",
+   "q": "A company releases a model with open weights. What do you know for sure?",
+   "o": [
+    "You can get the trained model, but maybe not its training data",
+    "You can see every document that was used to train the model",
+    "You can use it for any purpose, with no licence conditions",
+    "You can trust that its answers were checked by the public"
+   ],
+   "u": "/articles/what-open-source-ai-means",
+   "e": "Open weights means the trained numbers are available. The data, the training method and the licence are separate questions."
+  },
+  {
+   "id": "c006",
+   "t": "how",
+   "q": "What does attention do in a transformer model?",
+   "o": [
+    "It weighs how much each token matters to the others",
+    "It keeps the user interested in the conversation",
+    "It chooses which questions the model should refuse",
+    "It removes the words that the model thinks are wrong"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Attention helps the model use context. It's how a model can work out what a word such as \"it\" refers to."
+  },
+  {
+   "id": "c007",
+   "t": "safe",
+   "q": "What is prompt injection?",
+   "o": [
+    "Hidden instructions in content that try to control the AI",
+    "Adding many examples to a prompt to improve the answer",
+    "Sending the same prompt to several models at once",
+    "Loading a prompt automatically when a page opens"
+   ],
+   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "e": "A web page, email or file can contain instructions meant for the AI. This matters most when the AI can take actions."
+  },
+  {
+   "id": "c008",
+   "t": "how",
+   "q": "What makes a reasoning model different?",
+   "o": [
+    "It does extra work on a problem before it answers",
+    "It only answers questions about logic and maths",
+    "It asks a human expert when it is not sure",
+    "It always shows the true reason for its answer"
+   ],
+   "u": "/articles/how-reasoning-models-work",
+   "e": "Reasoning models use more computing at answer time. This helps with multi step problems, but costs more and takes longer."
+  },
+  {
+   "id": "c009",
+   "t": "how",
+   "q": "What is overfitting?",
+   "o": [
+    "A model does well on training data but badly on new data",
+    "A model is too large for the computer that it runs on",
+    "A prompt has more text than the context window allows",
+    "An answer is longer than the user asked for"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "An overfitted model has memorised its examples. It hasn't learned the pattern behind them."
+  },
+  {
+   "id": "c010",
+   "t": "sys",
+   "q": "What is the Model Context Protocol (MCP) for?",
+   "o": [
+    "Connecting AI apps to tools and data in a standard way",
+    "Measuring how much context a model can remember",
+    "Protecting a model's weights from being copied",
+    "Translating prompts from one language to another"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "MCP is an open standard. It lets AI apps connect to outside tools and data without a new custom link each time."
+  },
+  {
+   "id": "c011",
+   "t": "how",
+   "q": "What did the 2017 paper \"Attention Is All You Need\" introduce?",
+   "o": [
+    "The transformer architecture",
+    "The first chatbot for the public",
+    "Reinforcement learning from games",
+    "The first model that could create images from text"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Most modern language models are based on the transformer."
+  },
+  {
+   "id": "c012",
+   "t": "how",
+   "q": "What is pretraining?",
+   "o": [
+    "Learning general patterns from a very large set of data",
+    "Testing a model for safety just before it's released to the public",
+    "Writing the first system prompt for a new chatbot",
+    "Cleaning the data before a person looks at it"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Pretraining gives a language model its general abilities. Later training shapes how it behaves."
+  },
+  {
+   "id": "c013",
+   "t": "how",
+   "q": "What is the main aim of post-training?",
+   "o": [
+    "To make a model more useful and better at following instructions",
+    "To make a model's training data public",
+    "To delete everything that it learned from books and websites",
+    "To move a model from one data centre to another"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "A pretrained model continues text. Post-training turns it into something that works like an assistant."
+  },
+  {
+   "id": "c014",
+   "t": "how",
+   "q": "What does RLHF stand for?",
+   "o": [
+    "Reinforcement learning from human feedback",
+    "Real language handling framework for models",
+    "Repeated learning on hidden facts",
+    "Reduced loss for high frequency"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "People compare or rate answers, and the model is trained towards the ones they prefer."
+  },
+  {
+   "id": "c015",
+   "t": "how",
+   "q": "What is one known risk of training a model on human preferences?",
+   "o": [
+    "It may learn to please people instead of being correct",
+    "It may slowly lose the ability to write in full sentences",
+    "It may stop working after a fixed number of chats",
+    "It may only answer the people who trained it"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "People often prefer confident or agreeable answers. This can lead to flattery, also called sycophancy."
+  },
+  {
+   "id": "c016",
+   "t": "how",
+   "q": "What are a model's parameters?",
+   "o": [
+    "The internal numbers that are set during training",
+    "The rules that a company gives to its users and partners",
+    "The words that a user types in a prompt",
+    "The countries where a model is available"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Weights are the main kind of parameter. Large models can have billions of them."
+  },
+  {
+   "id": "c017",
+   "t": "how",
+   "q": "Does a model with more parameters always give better answers?",
+   "o": [
+    "No, data, training and design matter too",
+    "Yes, quality depends only on size",
+    "No, smaller models are always better",
+    "Yes, but only for answers in English"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Size can help, but well trained smaller models can beat larger ones on many tasks."
+  },
+  {
+   "id": "c018",
+   "t": "how",
+   "q": "What is inference?",
+   "o": [
+    "Running a trained model to get an output",
+    "Collecting examples to train a new model",
+    "Changing the weights of a model to reduce its mistakes",
+    "Explaining a model's decision to a customer"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Training builds the model. Inference is when you use it."
+  },
+  {
+   "id": "c019",
+   "t": "how",
+   "q": "Why do many models need more tokens for some languages than for others?",
+   "o": [
+    "Their tokenisers split some languages into more pieces",
+    "Some languages have no grammar rules",
+    "Some languages contain more facts than others",
+    "Providers add extra tokens for each country where they sell"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "If a language was rare in the data, its words are often split into more pieces. This can cost more."
+  },
+  {
+   "id": "c020",
+   "t": "how",
+   "q": "What does \"top p\" sampling do?",
+   "o": [
+    "It chooses from the most likely tokens up to a set total probability",
+    "It picks the most popular answer from earlier users",
+    "It puts the most important point of the answer in the first line of the reply",
+    "It allows only the single most likely token each time"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "It cuts off the unlikely options, then chooses from the group that's left."
+  },
+  {
+   "id": "c021",
+   "t": "how",
+   "q": "What is a system prompt?",
+   "o": [
+    "Instructions that set how an AI app should behave",
+    "A message that appears when the computer crashes",
+    "The first question that a new user asks in a chat app",
+    "A list of errors for the technical team"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "The app's maker usually writes it. It can set the role, the rules and the tone."
+  },
+  {
+   "id": "c022",
+   "t": "how",
+   "q": "What is few shot prompting?",
+   "o": [
+    "Giving the model a few examples in the prompt",
+    "Asking the same question only a few times",
+    "Using a prompt with only a few words",
+    "Letting only a few people use a model at first"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "The examples show the pattern you want. With no examples, it's called zero shot."
+  },
+  {
+   "id": "c023",
+   "t": "how",
+   "q": "What does zero shot mean?",
+   "o": [
+    "Asking for a task without giving any examples",
+    "Getting no answer from the model after several tries",
+    "Using a model that has no training data",
+    "Setting the temperature to zero"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "The model uses only your instruction and what it learned during training."
+  },
+  {
+   "id": "c024",
+   "t": "how",
+   "q": "Why can a language model state old information as if it were current?",
+   "o": [
+    "It learned from data up to a certain date",
+    "It prefers older sources because they are longer and clearer",
+    "It reads the date from your computer",
+    "It's told to avoid all recent topics"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "Without search, the model may not know that something has changed."
+  },
+  {
+   "id": "c025",
+   "t": "how",
+   "q": "What does \"grounding\" an answer mean?",
+   "o": [
+    "Basing it on specific sources that are given to the model",
+    "Making it shorter so that it's easy to read",
+    "Asking the model to answer in a serious and professional tone",
+    "Running the model on a computer in your office"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "Grounding lets you compare the answer with a source. It lowers the risk of invented facts."
+  },
+  {
+   "id": "c026",
+   "t": "how",
+   "q": "A model has a huge context window. What can still go wrong?",
+   "o": [
+    "It can miss details in the middle of a long text",
+    "It can only read text that's written in one language at a time",
+    "It forgets its training when the window is full",
+    "It can no longer produce short answers"
+   ],
+   "u": "/articles/what-is-a-large-language-model",
+   "e": "Being able to fit a text isn't the same as using every part of it well."
+  },
+  {
+   "id": "c027",
+   "t": "how",
+   "q": "What is chain of thought prompting?",
+   "o": [
+    "Asking a model to work through steps before it answers",
+    "Linking several chatbots together in a row",
+    "Sending a prompt to one friend after another",
+    "Asking a model to continue a story without ever stopping"
+   ],
+   "u": "/articles/how-reasoning-models-work",
+   "e": "Working through steps can improve answers on problems that have several parts."
+  },
+  {
+   "id": "c028",
+   "t": "how",
+   "q": "When is a reasoning model most likely to be worth its extra cost?",
+   "o": [
+    "For a hard problem with several steps",
+    "For changing a date format",
+    "For a short greeting to a colleague",
+    "For repeating a sentence in capital letters"
+   ],
+   "u": "/articles/how-reasoning-models-work",
+   "e": "Simple tasks rarely need the extra thinking time."
+  },
+  {
+   "id": "c029",
+   "t": "how",
+   "q": "What is test time compute?",
+   "o": [
+    "Computing power used while the model is answering",
+    "The time needed to install a model on a laptop",
+    "The number of public tests that a model passed last year",
+    "Computing power used to collect training data"
+   ],
+   "u": "/articles/how-reasoning-models-work",
+   "e": "Reasoning models use more of it to work through a problem."
+  },
+  {
+   "id": "c030",
+   "t": "how",
+   "q": "Why are maths and code useful for training reasoning models?",
+   "o": [
+    "The final answer can often be checked automatically",
+    "They need no training data at all",
+    "They never contain any mistakes",
+    "They are the only subjects that models can learn"
+   ],
+   "u": "/articles/how-reasoning-models-work",
+   "e": "A clear right or wrong result gives a strong signal for training."
+  },
+  {
+   "id": "c031",
+   "t": "how",
+   "q": "What does an activation function do in a neural network?",
+   "o": [
+    "It lets the network learn patterns that aren't straight lines",
+    "It turns on the computers that are needed when training begins",
+    "It checks if the user has paid for the model",
+    "It chooses which data should be deleted"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Without it, many layers would act like one simple layer."
+  },
+  {
+   "id": "c032",
+   "t": "how",
+   "q": "What is backpropagation used for?",
+   "o": [
+    "Working out how each weight added to the error",
+    "Sending the answer back to the user faster",
+    "Making a copy of the training data for safety",
+    "Moving a trained model back to an older version if it fails"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Training uses that information to adjust the weights."
+  },
+  {
+   "id": "c033",
+   "t": "how",
+   "q": "What does a loss function measure?",
+   "o": [
+    "How far the model's output is from the target",
+    "How much money a company loses on a model",
+    "How many users stop using an AI tool each month",
+    "How much data is lost when a file is copied"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Training tries to make the loss smaller."
+  },
+  {
+   "id": "c034",
+   "t": "how",
+   "q": "What is gradient descent?",
+   "o": [
+    "Changing weights in small steps to reduce the error",
+    "Making a model smaller by removing its layers",
+    "Sorting the training data from the easiest to the most difficult",
+    "Lowering the price of a model after its release"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Each step moves the weights in a direction that should lower the loss."
+  },
+  {
+   "id": "c035",
+   "t": "how",
+   "q": "What is a learning rate that's too high likely to do?",
+   "o": [
+    "Make training jump around and fail to settle",
+    "Make the model learn perfectly in one step",
+    "Make the training data larger",
+    "Make the model refuse new examples"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "The steps are too big, so training can jump past good values."
+  },
+  {
+   "id": "c036",
+   "t": "how",
+   "q": "Why are GPUs widely used to train neural networks?",
+   "o": [
+    "They can do many calculations at the same time",
+    "They store more photos and videos than other computer parts",
+    "They are the only chips that can multiply numbers",
+    "They stop models from learning wrong facts"
+   ],
+   "u": "/articles/what-are-neural-networks",
+   "e": "Training needs a huge number of similar calculations, which GPUs run in parallel."
+  },
+  {
+   "id": "c037",
+   "t": "how",
+   "q": "Why do teams keep some data separate for testing?",
+   "o": [
+    "To see how the model does on examples it hasn't seen",
+    "To make the training finish earlier",
+    "To hide the weaker results from the public and the press",
+    "To have a copy if the main computer fails"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "Testing on training data can make a model look better than it is."
+  },
+  {
+   "id": "c038",
+   "t": "how",
+   "q": "What is underfitting?",
+   "o": [
+    "The model is too simple to learn the pattern",
+    "The model has memorised every training example",
+    "The model has too much text in its context window to read",
+    "The model is used by too few people"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "An underfitted model does badly even on its training data."
+  },
+  {
+   "id": "c039",
+   "t": "how",
+   "q": "What is reinforcement learning?",
+   "o": [
+    "Learning from rewards after taking actions",
+    "Learning by reading the same data twice",
+    "Learning from labels written by experts only",
+    "Learning how to make a computer stronger"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "The system tries actions and learns which ones lead to better results."
+  },
+  {
+   "id": "c040",
+   "t": "how",
+   "q": "What does precision tell you about a spam filter?",
+   "o": [
+    "How many of the emails it marked as spam really were spam",
+    "How many spam emails it managed to find out of all the spam that arrived",
+    "How quickly it checks a new email",
+    "How many emails it can store in one folder"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "Low precision means that good emails are wrongly marked as spam."
+  },
+  {
+   "id": "c041",
+   "t": "how",
+   "q": "What does recall tell you about a spam filter?",
+   "o": [
+    "How much of all the spam it managed to find",
+    "How many of the marked emails really were spam",
+    "How often users opened their spam folder",
+    "How well it remembers old passwords"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "Low recall means that a lot of spam gets through."
+  },
+  {
+   "id": "c042",
+   "t": "how",
+   "q": "What is a mixture of experts model?",
+   "o": [
+    "A model that uses only some of its parts for each token",
+    "A model that was checked by a group of human experts",
+    "Several chatbots that vote on the best answer",
+    "A model that learned only from expert textbooks"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Only the chosen parts, called experts, do the work. This lets a large model run with less computing."
+  },
+  {
+   "id": "c043",
+   "t": "how",
+   "q": "What is data drift?",
+   "o": [
+    "Real world data slowly becomes different from the training data",
+    "Files move to another folder without permission",
+    "A model gives longer answers every month",
+    "Training data is translated from English into several other languages"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "A model can get worse when the world changes, so its results need watching."
+  },
+  {
+   "id": "c044",
+   "t": "how",
+   "q": "What is transfer learning?",
+   "o": [
+    "Using what a model learned on one task to help with another",
+    "Moving a model's files to a new server",
+    "Letting one employee teach AI to a colleague",
+    "Sending training data between two countries under a contract"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "It often needs less data than training a new model from the beginning."
+  },
+  {
+   "id": "c045",
+   "t": "how",
+   "q": "What is synthetic data?",
+   "o": [
+    "Data created artificially instead of collected from real events",
+    "Data that was typed by hand",
+    "Data about clothes and materials",
+    "Data that has been deleted by mistake and restored from a backup"
+   ],
+   "u": "/articles/what-is-machine-learning",
+   "e": "It can help when real data is rare or private, but it can also copy mistakes from its source."
+  },
+  {
+   "id": "c046",
+   "t": "how",
+   "q": "What does a discriminative model do?",
+   "o": [
+    "It tells categories apart",
+    "It creates new examples of each category",
+    "It refuses to work with some users",
+    "It explains why two pictures are beautiful"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "It learns the difference between groups. A generative model learns to create examples."
+  },
+  {
+   "id": "c047",
+   "t": "how",
+   "q": "Why do image models often struggle with exact text or counts?",
+   "o": [
+    "They learn how pictures look, not strict rules",
+    "They are not allowed to use letters",
+    "They can only draw objects that have names",
+    "They work only in black and white"
+   ],
+   "u": "/articles/what-is-generative-ai",
+   "e": "Newer models are better at this, but exact details still need checking."
+  },
+  {
+   "id": "c048",
+   "t": "how",
+   "q": "How do many vision models prepare an image for a transformer?",
+   "o": [
+    "They cut it into small patches and turn them into vectors",
+    "They ask a person to describe it first",
+    "They change it into a black and white sketch with fewer details",
+    "They read the file name to guess what it shows"
+   ],
+   "u": "/articles/how-multimodal-ai-works",
+   "e": "Each patch is treated a little like a token in a text."
+  },
+  {
+   "id": "c049",
+   "t": "how",
+   "q": "What does contrastive training teach a model about images and captions?",
+   "o": [
+    "Which images and captions belong together",
+    "Which image has the strongest colours",
+    "How to make a caption longer",
+    "How to delete images without captions"
+   ],
+   "u": "/articles/how-multimodal-ai-works",
+   "e": "Matching pairs are pulled closer together, and wrong pairs are pushed apart."
+  },
+  {
+   "id": "c050",
+   "t": "how",
+   "q": "A model describes an object that isn't in the photo. What's a likely reason?",
+   "o": [
+    "It expected the object from similar scenes",
+    "The photo was sent from a mobile phone",
+    "It can see behind the objects in a photo",
+    "The photo had too few words in it"
+   ],
+   "u": "/articles/how-multimodal-ai-works",
+   "e": "A model can lean on what usually appears together, instead of what's really in the picture."
+  },
+  {
+   "id": "c051",
+   "t": "how",
+   "q": "What is query rewriting in AI search?",
+   "o": [
+    "Changing your question into better search queries",
+    "Correcting the spelling on the pages that it finds",
+    "Asking you to write your question again",
+    "Saving your question so that the next user gets it faster"
+   ],
+   "u": "/articles/ai-search-engines-explained",
+   "e": "One question can become several searches before any page is read."
+  },
+  {
+   "id": "c052",
+   "t": "how",
+   "q": "What is reranking?",
+   "o": [
+    "Putting search results in a better order for the question",
+    "Giving each user a level that is based on their search skills",
+    "Deleting every page that has no links",
+    "Showing the oldest results first"
+   ],
+   "u": "/articles/ai-search-engines-explained",
+   "e": "A second step looks more carefully at the results and moves the most useful ones up."
+  },
+  {
+   "id": "c053",
+   "t": "how",
+   "q": "Why isn't the Turing test a good test for AGI?",
+   "o": [
+    "It tests convincing conversation, not general ability",
+    "It can only be used with robots that are able to speak",
+    "It was written before computers could play games",
+    "It takes many years to finish one test"
+   ],
+   "u": "/articles/what-is-agi",
+   "e": "A system can sound human and still fail at simple tasks."
+  },
+  {
+   "id": "c054",
+   "t": "how",
+   "q": "What does the \"scaling\" view of AI progress say?",
+   "o": [
+    "More data, computing and size will keep improving models",
+    "Every company should use the same model",
+    "AI should first be tested in small countries before large ones",
+    "Models should become smaller every year"
+   ],
+   "u": "/articles/what-is-agi",
+   "e": "Others think that something important is still missing. The question isn't settled."
+  },
+  {
+   "id": "c055",
+   "t": "sys",
+   "q": "What is chunking in a RAG system?",
+   "o": [
+    "Splitting documents into smaller parts for search",
+    "Removing the largest documents from a library",
+    "Joining several short answers into one long answer",
+    "Paying for documents in several parts"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "Chunks that are too big or too small can make the search worse."
+  },
+  {
+   "id": "c056",
+   "t": "sys",
+   "q": "What does a vector database do well?",
+   "o": [
+    "It finds items with a similar meaning",
+    "It draws graphics for a website",
+    "It keeps passwords and payment details safe from attackers",
+    "It trains a language model from the beginning"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "It stores embeddings and quickly finds the ones that are closest to your question."
+  },
+  {
+   "id": "c057",
+   "t": "sys",
+   "q": "Why can a RAG system still invent something?",
+   "o": [
+    "The model still writes the answer and can go beyond the text",
+    "It's not allowed to read the documents",
+    "It always ignores the documents that it finds",
+    "It answers only from its training data"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "Good sources lower the risk. They don't remove it."
+  },
+  {
+   "id": "c058",
+   "t": "sys",
+   "q": "What is hybrid search?",
+   "o": [
+    "Combining keyword search with search by meaning",
+    "Searching with two people at the same time",
+    "Using the same search engine on both a phone and a laptop",
+    "Searching free pages and paid pages separately"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "Keywords are good for exact names and codes. Search by meaning is good for different wording."
+  },
+  {
+   "id": "c059",
+   "t": "sys",
+   "q": "Why might you ask a RAG assistant to say \"I don't know\"?",
+   "o": [
+    "So that it doesn't guess when the documents have no answer",
+    "So that users ask fewer questions",
+    "So that it uses more tokens and gives longer answers every time",
+    "So that the documents never need an update"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "A clear \"not found\" is more useful than an invented answer."
+  },
+  {
+   "id": "c060",
+   "t": "sys",
+   "q": "Your RAG assistant gives old answers. The search works well. What's the likely cause?",
+   "o": [
+    "The documents in the library are out of date",
+    "The answers are too short",
+    "The model has too many parameters",
+    "The users ask their questions too politely"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "RAG can only be as current as its documents."
+  },
+  {
+   "id": "c061",
+   "t": "sys",
+   "q": "When is fine tuning a good choice?",
+   "o": [
+    "When you need a consistent style or behaviour at scale",
+    "When you need today's news in every answer",
+    "When you have no examples of good results",
+    "When a clear prompt already works well"
+   ],
+   "u": "/articles/how-fine-tuning-works",
+   "e": "Try prompting first. Fine tuning costs more work and needs good examples."
+  },
+  {
+   "id": "c062",
+   "t": "sys",
+   "q": "What is LoRA used for?",
+   "o": [
+    "Fine tuning a model by training only a small set of extra weights",
+    "Sending training data over long distances from one data centre to another one",
+    "Checking if a text was written by a model",
+    "Giving a chatbot a longer memory for names"
+   ],
+   "u": "/articles/how-fine-tuning-works",
+   "e": "It's cheaper than updating every weight in a large model."
+  },
+  {
+   "id": "c063",
+   "t": "sys",
+   "q": "What is catastrophic forgetting?",
+   "o": [
+    "A model loses earlier skills when it learns something new",
+    "A user forgets the password for an AI tool",
+    "A chatbot deletes all of its old chats after an update",
+    "A company loses its training data in a fire"
+   ],
+   "u": "/articles/how-fine-tuning-works",
+   "e": "Training on narrow examples can damage abilities that the model had before."
+  },
+  {
+   "id": "c064",
+   "t": "sys",
+   "q": "What is distillation in AI?",
+   "o": [
+    "Training a smaller model to copy a larger one",
+    "Removing private data from a prompt",
+    "Mixing two models by adding their names together",
+    "Cooling the computers in a data centre"
+   ],
+   "u": "/articles/how-fine-tuning-works",
+   "e": "The smaller model can be faster and cheaper, while keeping some of the larger one's ability."
+  },
+  {
+   "id": "c065",
+   "t": "sys",
+   "q": "What does quantisation do to a model?",
+   "o": [
+    "It stores the weights with less precision, so the model is smaller",
+    "It counts how many questions a model has answered",
+    "It adds more layers to the network, so the model is more accurate",
+    "It divides the training data between two companies"
+   ],
+   "u": "/articles/how-fine-tuning-works",
+   "e": "The model needs less memory. It may lose a little quality."
+  },
+  {
+   "id": "c066",
+   "t": "sys",
+   "q": "What is the basic loop of an AI agent?",
+   "o": [
+    "Look, decide, act, then use the result for the next step",
+    "Ask, wait, sleep, then start again the next day",
+    "Read, print, save, then close the program",
+    "Train, test, release, then train again"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "The loop continues until the goal is reached or a limit stops it."
+  },
+  {
+   "id": "c067",
+   "t": "sys",
+   "q": "Why should an agent have a step limit?",
+   "o": [
+    "It stops the agent from repeating itself and wasting money",
+    "It makes every step more accurate",
+    "It helps the agent to remember its training",
+    "It lets the agent take more actions without asking for approval"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "Agents can get stuck and try the same thing again and again."
+  },
+  {
+   "id": "c068",
+   "t": "sys",
+   "q": "What is tool calling?",
+   "o": [
+    "The model asks for a tool to be used, and the app runs it",
+    "A person phones the support team of an AI company",
+    "The model builds a new tool from the beginning",
+    "The app chooses the cheapest model for every new user who signs in"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "The model writes a structured request. The surrounding software decides whether to run it."
+  },
+  {
+   "id": "c069",
+   "t": "sys",
+   "q": "What does \"human in the loop\" mean?",
+   "o": [
+    "A person reviews or approves steps in an AI process",
+    "A person sits in a data centre at all times",
+    "A chatbot uses a human name and a photo",
+    "An AI is trained only on texts written by one person"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "It's most useful where mistakes are expensive or can't be undone."
+  },
+  {
+   "id": "c070",
+   "t": "sys",
+   "q": "What is structured output?",
+   "o": [
+    "An answer in a fixed format, such as named fields",
+    "A long answer with many headings",
+    "An answer that was checked and signed by an engineer",
+    "A picture that shows how a building was made"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "A fixed format lets other software read and check the result."
+  },
+  {
+   "id": "c071",
+   "t": "sys",
+   "q": "Why are logs important in an AI workflow?",
+   "o": [
+    "They let you trace what happened when something goes wrong",
+    "They make the model answer in fewer words",
+    "They stop the model from inventing facts",
+    "They are the only way to train a new model"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "Save the input, the output and the actions, so you can find the step that failed."
+  },
+  {
+   "id": "c072",
+   "t": "sys",
+   "q": "An agent gets an error from a tool. What's a good design?",
+   "o": [
+    "It tries a limited number of times, then asks a person",
+    "It repeats the same step until it works",
+    "It continues with the next step as if this one had worked correctly",
+    "It deletes the task and reports success"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "A failed step should be visible. Hidden errors spread to later steps."
+  },
+  {
+   "id": "c073",
+   "t": "sys",
+   "q": "Why do many people say that open weights and open source AI are different?",
+   "o": [
+    "Open weights alone don't include all you need to rebuild the model",
+    "Open weights are always more expensive",
+    "Open source models can't be downloaded",
+    "Open weights are only for students"
+   ],
+   "u": "/articles/what-open-source-ai-means",
+   "e": "Rebuilding a model also needs information about the data, the code and the training."
+  },
+  {
+   "id": "c074",
+   "t": "sys",
+   "q": "What should you check before you use an open model in a product?",
+   "o": [
+    "Its licence",
+    "The colour of its logo",
+    "The number of letters in its name",
+    "The time of day it was released"
+   ],
+   "u": "/articles/what-open-source-ai-means",
+   "e": "Some licences limit commercial use, certain purposes or very large companies."
+  },
+  {
+   "id": "c075",
+   "t": "sys",
+   "q": "What is one advantage of running a model on your own computers?",
+   "o": [
+    "Your data can stay inside your organisation",
+    "The model will never need any updates",
+    "The model will always beat the largest models",
+    "You don't need any technical knowledge to set it up"
+   ],
+   "u": "/articles/what-open-source-ai-means",
+   "e": "You get more control, but you also take on the cost, the security and the maintenance."
+  },
+  {
+   "id": "c076",
+   "t": "sys",
+   "q": "Why are output tokens often more expensive than input tokens?",
+   "o": [
+    "Output is created one token at a time, which uses more computing",
+    "Output is always longer than the input",
+    "Output has to be checked by a person before the provider can send it to you",
+    "Output is saved forever by the provider"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "The model can read input tokens together, but it must write output step by step."
+  },
+  {
+   "id": "c077",
+   "t": "sys",
+   "q": "What is an API?",
+   "o": [
+    "A way for one program to use another",
+    "A type of AI that works without data",
+    "A test that every AI model must pass before release",
+    "An official licence for people who use AI"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "With an API, your own software can send a request to a model and get the answer back."
+  },
+  {
+   "id": "c078",
+   "t": "sys",
+   "q": "What is latency?",
+   "o": [
+    "The time you wait for a response",
+    "The amount that you pay for each token",
+    "The number of languages a model knows",
+    "The age of a model's training data"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "Low latency matters for live chat. It matters less for work that runs overnight."
+  },
+  {
+   "id": "c079",
+   "t": "sys",
+   "q": "What does prompt caching do?",
+   "o": [
+    "It reuses work on repeated input, which can save time and money",
+    "It hides your prompts from the other people who work in your team",
+    "It corrects spelling mistakes before the model reads them",
+    "It saves the best answer and shows it to every user"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "It helps when many requests start with the same long text."
+  },
+  {
+   "id": "c080",
+   "t": "sys",
+   "q": "What is a rate limit?",
+   "o": [
+    "A limit on how much you can use a service in a period of time",
+    "The highest score that a model is allowed to get in a public benchmark test",
+    "The longest word that a model can write",
+    "The lowest price that a provider may charge"
+   ],
+   "u": "/best/best-large-language-models",
+   "e": "If you send too many requests, the service may refuse some of them for a while."
+  },
+  {
+   "id": "c081",
+   "t": "check",
+   "q": "What is benchmark saturation?",
+   "o": [
+    "Top models all score so high that the test no longer separates them",
+    "A test has so many questions that nobody can finish it",
+    "A model has used all of its available tokens before the end of the test",
+    "A company has published too many results in one year"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "When everyone gets close to 100%, you need a harder test."
+  },
+  {
+   "id": "c082",
+   "t": "check",
+   "q": "What is an \"eval\" in AI work?",
+   "o": [
+    "A repeatable test of how well a system does a task",
+    "A short name for an expensive licence",
+    "A list of the people who built a model",
+    "A message that warns users about rising costs"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "Good evals use realistic examples and clear rules for a right answer."
+  },
+  {
+   "id": "c083",
+   "t": "check",
+   "q": "Why is a private test set useful?",
+   "o": [
+    "The model is less likely to have seen the questions before",
+    "It makes the model run more cheaply",
+    "It's always easier than a public test",
+    "It lets you skip checking the answers"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "Public questions can end up in training data. Private ones are safer."
+  },
+  {
+   "id": "c084",
+   "t": "check",
+   "q": "What is a weakness of asking one AI model to grade another?",
+   "o": [
+    "The judge can be biased, for example towards longer answers",
+    "The two models will always give exactly the same score as each other",
+    "The first model learns from the grade at once",
+    "It works only if both models are free"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "AI judges can save time, but compare some of their grades with human ones."
+  },
+  {
+   "id": "c085",
+   "t": "check",
+   "q": "People prefer answer A to answer B. What does that prove?",
+   "o": [
+    "People liked it more, but it may not be more accurate",
+    "Answer A contains more true facts",
+    "Answer B was written by an older model",
+    "Answer A was checked against a source"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "Style, length and confidence can influence what people prefer."
+  },
+  {
+   "id": "c086",
+   "t": "check",
+   "q": "Why should you test a prompt again after the AI model is updated?",
+   "o": [
+    "The same prompt can behave differently",
+    "The old prompt is deleted automatically",
+    "Updates always make every answer worse at first",
+    "Prompts work only once in each model"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "A new version can change the tone, the format or the accuracy."
+  },
+  {
+   "id": "c087",
+   "t": "check",
+   "q": "What is a regression test for a prompt?",
+   "o": [
+    "Checking that a change didn't break what worked before",
+    "Asking the model to go back to one of its older answers",
+    "Testing whether the prompt works in other languages too",
+    "Measuring how fast the model replies to a short prompt"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "A new prompt can fix one case and break another, so you run your old test cases again."
+  },
+  {
+   "id": "c088",
+   "t": "check",
+   "q": "What is a golden dataset in AI testing?",
+   "o": [
+    "Test cases with answers that people have checked",
+    "The largest dataset that was used to train a model",
+    "A list of the most expensive AI models and their prices",
+    "Answers that the model itself said were good"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "You compare the AI's answers with these trusted ones each time you change something."
+  },
+  {
+   "id": "c089",
+   "t": "check",
+   "q": "How can you test the search step of a RAG system on its own?",
+   "o": [
+    "Check if it finds the right documents for known questions",
+    "Ask the model if it liked the documents that it received",
+    "Count how many documents are stored in the whole library",
+    "Check if the final answer is polite and well written"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "Testing search and answers separately shows you which part has the problem."
+  },
+  {
+   "id": "c090",
+   "t": "check",
+   "q": "What does faithfulness mean for a RAG answer?",
+   "o": [
+    "The given documents support the answer",
+    "The answer always agrees with what the user believes",
+    "The answer copies the writing style of the documents",
+    "The answer is the same each time you ask the question"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "A faithful answer adds nothing that the documents don't support. It can still be wrong if the documents are wrong."
+  },
+  {
+   "id": "c091",
+   "t": "check",
+   "q": "What is automation bias?",
+   "o": [
+    "Trusting a computer's answer too easily",
+    "Choosing older machines over new ones",
+    "Training a model on too many examples from one place",
+    "Writing prompts that favour one company"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "People can stop checking when a system usually seems right."
+  },
+  {
+   "id": "c092",
+   "t": "check",
+   "q": "Why isn't an AI detector enough to prove that a person used AI?",
+   "o": [
+    "It gives a probability and can be wrong",
+    "It reads only the first word of a text",
+    "It works only on texts that are more than a year old",
+    "It can tell you which person typed the text"
+   ],
+   "u": "/articles/how-to-check-ai-output",
+   "e": "Human texts can be flagged by mistake, so a score alone isn't proof."
+  },
+  {
+   "id": "c093",
+   "t": "check",
+   "q": "What does it mean when an AI citation has \"unsupported attribution\"?",
+   "o": [
+    "The source is real, but it doesn't say what the AI claims",
+    "The source is written by an unknown person",
+    "The link opens in a different language",
+    "The source is a page that asks you to pay before you can read the rest"
+   ],
+   "u": "/articles/ai-search-engines-explained",
+   "e": "The page exists, so the mistake is easy to miss. Look for the exact claim."
+  },
+  {
+   "id": "c094",
+   "t": "safe",
+   "q": "What is indirect prompt injection?",
+   "o": [
+    "Harmful instructions hidden in a page or file that the AI reads",
+    "A user asking the same question in another way",
+    "A prompt that's sent through a mobile phone",
+    "An instruction that the user forgot to include"
+   ],
+   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "e": "The user may never see the instruction, but the AI can still read it."
+  },
+  {
+   "id": "c095",
+   "t": "safe",
+   "q": "What is a jailbreak in AI?",
+   "o": [
+    "A prompt that tries to get around a model's safety rules",
+    "A model that's copied to a phone without a licence",
+    "A failure that shuts down a whole data centre for a day",
+    "A free version of a paid AI tool"
+   ],
+   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "e": "It targets the model's rules. Prompt injection often attacks an app through content that it reads."
+  },
+  {
+   "id": "c096",
+   "t": "safe",
+   "q": "What does \"least privilege\" mean for an AI agent?",
+   "o": [
+    "Giving it only the access that its task needs",
+    "Giving it the cheapest model available",
+    "Letting only one person speak to it",
+    "Giving it no instructions, so that it can't misunderstand"
+   ],
+   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "e": "If something goes wrong, limited access means limited damage."
+  },
+  {
+   "id": "c097",
+   "t": "safe",
+   "q": "Which agent has the highest risk from hidden instructions?",
+   "o": [
+    "One that reads outside content, has private data and can send messages",
+    "One that only turns your own notes into a list",
+    "One that has no internet access and no tools",
+    "One that only translates text that you typed"
+   ],
+   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "e": "The risk grows when an agent reads untrusted content, sees private data and can send it somewhere."
+  },
+  {
+   "id": "c098",
+   "t": "safe",
+   "q": "What is AI alignment about?",
+   "o": [
+    "Making AI systems act as people intend",
+    "Placing robots in a straight line",
+    "Making all AI models give the same answer",
+    "Formatting the text in an AI answer"
+   ],
+   "u": "/articles/what-is-artificial-intelligence",
+   "e": "It's about goals and behaviour, especially as systems become more capable."
+  },
+  {
+   "id": "c099",
+   "t": "safe",
+   "q": "How does the EU AI Act treat different AI systems?",
+   "o": [
+    "It has stricter rules for uses with higher risks",
+    "It bans all AI that was made outside Europe",
+    "It has the same rules for every system",
+    "It applies only to robots in factories"
+   ],
+   "u": "/news/eu-ai-act-high-risk-deadline-moved",
+   "e": "The law is based on risk. Check the official text for current dates and duties."
+  },
+  {
+   "id": "c100",
+   "t": "safe",
+   "q": "Why isn't removing \"gender\" from the data always enough to make a model fair?",
+   "o": [
+    "Other data can still point to it",
+    "The model will find it on the internet and add it back",
+    "A model can't work without this information",
+    "Fair models are not allowed to use any data"
+   ],
+   "u": "/use-ai/hr",
+   "e": "Details such as job history or clubs can act as a proxy for the thing you removed."
+  }
+ ],
+ "hard": [
+  {
+   "id": "d001",
+   "t": "sys",
+   "q": "An AI agent does well on short tasks, but often fails on long ones. What's the most likely reason?",
+   "o": [
+    "Small errors in early steps build up",
+    "The model forgets its training after several steps",
+    "The tools become slower each time they're used",
+    "Long tasks always need a higher temperature"
+   ],
+   "u": "/articles/how-ai-agents-work",
+   "e": "Each step depends on the ones before it, so one small mistake can spoil the rest. Shorter tasks and checks between the steps help."
+  },
+  {
+   "id": "d002",
+   "t": "sys",
+   "q": "You send many more documents to the model in each RAG request, and the answers get worse. What's the most likely reason?",
+   "o": [
+    "The useful passage gets lost among weaker ones",
+    "The model starts to train on the extra documents",
+    "The embeddings change each time you send a document",
+    "The model can only read one document at a time"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "More context isn't always better. Fewer, more relevant passages often give better answers."
+  },
+  {
+   "id": "d003",
+   "t": "sys",
+   "q": "A company chatbot uses RAG and gives a wrong answer. The right document is in the library, but it wasn't sent to the model. What do you fix first?",
+   "o": [
+    "The search step that chooses the documents",
+    "The temperature, so that answers vary less",
+    "The model, by moving to a larger one",
+    "The prompt, by asking it to be more accurate"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "The model never saw the right document. A better model or prompt can't use information that isn't there."
+  },
+  {
+   "id": "d004",
+   "t": "sys",
+   "q": "Your prices change every week, and an AI assistant must quote them correctly. What is the best approach?",
+   "o": [
+    "Look up the current prices each time someone asks",
+    "Fine tune the model on the new prices each week",
+    "Tell the model in the prompt to be very accurate",
+    "Choose a model with a larger context window"
+   ],
+   "u": "/articles/retrieval-augmented-generation",
+   "e": "For facts that change often, look them up when they're needed. Fine tuning is better for changing behaviour than for storing fresh facts."
+  },
+  {
+   "id": "d005",
+   "t": "check",
+   "q": "A model does very well on a public test, but badly on your own similar questions. What should you suspect first?",
+   "o": [
+    "The public test questions were in its training data",
+    "The temperature was too low during the public test",
+    "Your questions use too few tokens for the model",
+    "The public test was harder than your questions"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "This is called contamination. A model can do well on a test it has already seen. Your own private test tells you more."
+  },
+  {
+   "id": "d006",
+   "t": "safe",
+   "q": "An AI agent reads your emails and can also send them. What protects you best from hidden instructions in an email?",
+   "o": [
+    "Limit its actions, and approve each email before it's sent",
+    "Tell the agent in its prompt to ignore bad instructions",
+    "Use a larger model, because it's harder to trick",
+    "Lower the temperature, so that it follows its rules"
+   ],
+   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "e": "Prompts and better models can help, but they can fail. Limits and approval still protect you when the AI is tricked."
+  },
+  {
+   "id": "d007",
+   "t": "how",
+   "q": "You set a model's temperature to 0. What can you expect?",
+   "o": [
+    "Less random answers that can still be wrong",
+    "Correct answers, because the guessing is gone",
+    "A clear warning when the model isn't sure",
+    "The same answer from every other model"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Temperature controls randomness, not truth. A model can give the same wrong answer every time."
+  },
+  {
+   "id": "d008",
+   "t": "sys",
+   "q": "Your AI app sends the same long instructions with every request. How can you cut the cost and keep the instructions?",
+   "o": [
+    "Put them first and use prompt caching",
+    "Put them last and raise the temperature",
+    "Split them across several smaller requests",
+    "Fine tune the model again before each request"
+   ],
+   "u": "/articles/how-language-models-work",
+   "e": "Prompt caching reuses the work on an identical beginning. So the fixed part goes first, and the part that changes goes last."
+  },
+  {
+   "id": "d009",
+   "t": "check",
+   "q": "A reasoning model shows its steps before the answer. The steps look logical. What does that tell you?",
+   "o": [
+    "Not enough: the steps may not show how it really got there",
+    "The answer is right, because every step makes sense",
+    "The model checked each of its steps against a real source",
+    "The model would give the same steps if you asked again"
+   ],
+   "u": "/articles/how-reasoning-models-work",
+   "e": "The visible steps can be useful, but they aren't a guaranteed record. Check the answer itself."
+  },
+  {
+   "id": "d010",
+   "t": "check",
+   "q": "You change the prompt, the model and the search settings together, and the answers improve. What's the problem?",
+   "o": [
+    "You can't tell which change helped",
+    "The changes will cancel each other out later",
+    "The model must be trained again before you test it",
+    "A prompt can't be changed once search is added"
+   ],
+   "u": "/articles/how-ai-models-are-evaluated",
+   "e": "One of the changes may even have made things worse. Change one thing at a time and run the same tests."
+  }
+ ]
+}

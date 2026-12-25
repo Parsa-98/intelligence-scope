@@ -1,8 +1,10 @@
 ---
+// The AI Skills Test: 40 questions in four rings of a round maze.
+// Screens: src/scripts/skills-test.js. Scoring: src/lib/skills-test.js.
+// Questions: src/data/skills-test-bank.json.
 import Layout from "../layouts/Layout.astro";
-import Arrow from "../components/Arrow.astro";
 import { crumbsFor } from "../data/site.js";
-import { QUESTIONS, LEVELS } from "../lib/skills-test.js";
+import { ROUNDS, RING_LINES } from "../lib/skills-test.js";
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
@@ -10,565 +12,274 @@ const jsonld = {
   name: "AI Skills Test: What's Your AI Level?",
   url: new URL("/ai-skills-test", site).href,
 };
-const levelList = ["beginner", "literate", "fluent", "native"].map((k) => LEVELS[k].name);
 ---
 
 <Layout
   title="AI Skills Test: What's Your AI Level? | Thinking Gravity"
-  description="Take a free AI skills test. Answer 10 questions to find out if you're a beginner, AI literate, AI fluent or AI native, and what to learn next."
+  description="Take a free AI skills test. Answer 40 questions to find out if you're a beginner, AI literate, AI fluent or AI native, and what to learn next."
   keywords="AI skills test, AI level test, AI literacy test, AI fluency, AI native"
   activeNav="start"
   crumbs={crumbsFor("start", "AI Skills Test")}
   jsonld={jsonld}
 >
-  <section class="shell page-head">
-    <p class="eyebrow">AI Skills Test</p>
-    <h1>What's your AI level?</h1>
-    <p class="lede">
-      Answer 10 questions about how you use AI today. You'll get your level, one
-      strength, one gap and one page to read next. It's free. You don't need an
-      email address, and your answers aren't saved.
-    </p>
-    <button class="btn" type="button" id="tg-start">
-      Start the test
-      <Arrow />
-    </button>
-    <noscript>
-      <p class="nojs">The test needs JavaScript. You can still read how the levels work below.</p>
-    </noscript>
-  </section>
-
-  <!-- the test: one question at a time. Everything runs in this page; nothing is stored or sent. -->
-  <section class="shell quiz" id="tg-quiz" aria-label="AI skills test" hidden>
-    <form class="quiz-card" id="tg-form" novalidate>
-      <div class="bar" aria-hidden="true"><span id="tg-bar"></span></div>
-      {
-        QUESTIONS.map((q, i) => (
-          <fieldset class="q" data-q={i} data-shuffle={q.shuffle === false ? "no" : "yes"} hidden>
-            <legend>
-              <span class="progress">Question {i + 1} of {QUESTIONS.length}</span>
-              <span class="q-text" tabindex="-1">{q.text}</span>
-            </legend>
-            <div class="opts">
-              {q.options.map((o, j) => (
-                <label class="opt">
-                  <input type="radio" name={`q${i + 1}`} value={j} />
-                  <span>{o.text}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        ))
-      }
-      <p class="err" id="tg-err" role="alert"></p>
-      <div class="quiz-nav">
-        <button class="btn-plain" type="button" id="tg-back">Back</button>
-        <button class="btn" type="submit" id="tg-next">Next</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="shell result-wrap" id="tg-result" aria-label="Your result" hidden>
-    <div class="result">
-      <p class="eyebrow">Your result</p>
-      <h2 id="tg-level" tabindex="-1"></h2>
-      <p class="r-text" id="tg-level-text"></p>
-      <p class="r-lowered" id="tg-lowered" hidden></p>
-      <a class="btn" id="tg-main" href="/start"><span></span><Arrow /></a>
-
-      <div class="sg">
-        <div class="sg-item" id="tg-strength" hidden>
-          <h3>Your strength: <span></span></h3>
-          <p></p>
-        </div>
-        <div class="sg-item" id="tg-gap" hidden>
-          <h3>Your gap: <span></span></h3>
-          <p></p>
-          <a href="/start">Read this next</a>
+  <div class="tg-test" id="ai-test">
+    <div class="shell stage" id="stage">
+      <div id="panel">
+        <!-- the opening screen, also drawn by the script; here so it shows straight away -->
+        <div class="in">
+          <p class="kick">Free AI skills test</p>
+          <h1 style="margin-top:18px">Can you reach <em>the centre?</em></h1>
+          <p class="lead">
+            Answer 40 questions and find out if you're a beginner, AI literate,
+            AI fluent or AI native. The maze has four rings, and each one is
+            harder than the last.
+          </p>
+          <div class="row">
+            <button class="btn" id="start">Start the test <span aria-hidden="true">→</span></button>
+            <span class="count">Free. No email.</span>
+          </div>
+          <ol class="rings">
+            {ROUNDS.map((r, i) => (
+              <li><b>{r[0]}</b><span>{RING_LINES[i]}</span></li>
+            ))}
+          </ol>
+          <noscript><p class="lead">The test needs JavaScript. You can still read how the levels work below.</p></noscript>
         </div>
       </div>
-
-      <h3 class="ch-head">The three challenges</h3>
-      <ol class="ch" id="tg-challenges"></ol>
-
-      <div class="r-actions">
-        <button class="btn-plain" type="button" id="tg-again">Take it again</button>
-        <button class="btn-plain" type="button" id="tg-copy">Copy link</button>
-        <span class="copied" id="tg-copied" role="status"></span>
-      </div>
-      <p class="note">This test is a learning guide, not a certificate.</p>
+      <div class="art"><div class="maze" id="maze"></div></div>
     </div>
-  </section>
 
-  <!-- readable without taking the test, by people, search engines and AI tools -->
-  <section class="shell about-test prose">
-    <h2>What are the four AI skill levels?</h2>
-    <p>There is no single official scale. We use four levels, based on what people do with AI.</p>
-    <ul>
-      <li><strong>{levelList[0]}:</strong> has tried AI a few times, or never.</li>
-      <li><strong>{levelList[1]}:</strong> uses AI for simple tasks and knows it can be wrong.</li>
-      <li><strong>{levelList[2]}:</strong> uses AI regularly, gives it good context and checks the answers.</li>
-      <li><strong>{levelList[3]}:</strong> builds repeatable AI workflows, tests them and knows what not to give AI.</li>
-    </ul>
+    <div class="shell" id="after" hidden></div>
 
-    <h2>What does AI native mean?</h2>
-    <p>
-      Being AI native means AI is a normal part of how you work. You use
-      repeatable workflows, check the results and decide which tasks should stay
-      with a person. It doesn't mean you can code.
-    </p>
-
-    <h2>How is the test scored?</h2>
-    <p>
-      Seven questions are about your habits, and three are small challenges. You
-      can't reach AI native with habits alone. You also need to spot mistakes,
-      because checking is part of using AI well.
-    </p>
-
-    <h2>Is this an official AI certificate?</h2>
-    <p>
-      No. It's a free guide that helps you choose what to learn next. Don't use
-      it to hire or grade other people.
-    </p>
-  </section>
+    <!-- readable without taking the test, by people, search engines and AI tools -->
+    <div class="shell" id="about">
+      <section class="sec prose-t">
+        <h2>What are the four <em>AI skill levels?</em></h2>
+        <p style="margin-top:16px">There is no single official scale. We use four levels, based on what people know and what they do with AI.</p>
+        <dl class="levels">
+          <div><dt>Beginner</dt><dd>Has tried AI a few times, or never.</dd></div>
+          <div><dt>AI literate</dt><dd>Knows the basics and uses AI for simple tasks.</dd></div>
+          <div><dt>AI fluent</dt><dd>Uses AI regularly, understands how it works and checks the answers.</dd></div>
+          <div><dt>AI native</dt><dd>Builds repeatable AI workflows, tests them and knows what not to give AI.</dd></div>
+        </dl>
+        <h3>What does AI native mean?</h3>
+        <p>Being AI native means AI is a normal part of how you work. You use repeatable workflows, check the results and decide which tasks should stay with a person. It doesn't mean you can code.</p>
+        <h3>How is the test scored?</h3>
+        <p>You can get 100 points: 20 for your habits, 50 for what you know and 30 for the hard questions. To reach AI native, you need 80 points, strong habits and at least six hard questions right.</p>
+        <h3>Can I take the test again?</h3>
+        <p>Yes. The 20 knowledge questions come from a bank of 200, and you won't see the same one again in your first five tries. The habit and hard questions stay the same.</p>
+        <h3>Is this an official AI certificate?</h3>
+        <p>No. It's a free guide that helps you choose what to learn next. Don't use it to hire or grade other people.</p>
+      </section>
+    </div>
+    <p class="sr" aria-live="polite" id="live"></p>
+  </div>
 </Layout>
 
 <script>
-  import { QUESTIONS, LEVELS, score, loweredText } from "../lib/skills-test.js";
-
-  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const startBtn = $<HTMLButtonElement>("tg-start");
-  const quiz = $("tg-quiz");
-  const form = $<HTMLFormElement>("tg-form");
-  const fieldsets = Array.from(form.querySelectorAll<HTMLFieldSetElement>("fieldset.q"));
-  const err = $("tg-err");
-  const back = $<HTMLButtonElement>("tg-back");
-  const next = $<HTMLButtonElement>("tg-next");
-  const bar = $("tg-bar");
-  const result = $("tg-result");
-  let current = 0;
-
-  // answers to every question but the first are shown in a fresh random order
-  function shuffle(fs: HTMLFieldSetElement) {
-    if (fs.dataset.shuffle === "no") return;
-    const box = fs.querySelector(".opts")!;
-    const opts = Array.from(box.children);
-    for (let i = opts.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [opts[i], opts[j]] = [opts[j], opts[i]];
-    }
-    opts.forEach((o) => box.appendChild(o));
-  }
-
-  function chosen(i: number): number | null {
-    const input = fieldsets[i].querySelector<HTMLInputElement>("input:checked");
-    return input ? Number(input.value) : null;
-  }
-
-  function show(i: number) {
-    current = i;
-    fieldsets.forEach((fs, k) => (fs.hidden = k !== i));
-    err.textContent = "";
-    back.hidden = i === 0;
-    next.textContent = i === QUESTIONS.length - 1 ? "See my result" : "Next";
-    bar.style.width = `${((i + 1) / QUESTIONS.length) * 100}%`;
-    fieldsets[i].querySelector<HTMLElement>(".q-text")!.focus();
-  }
-
-  function begin() {
-    form.reset();
-    fieldsets.forEach(shuffle);
-    result.hidden = true;
-    quiz.hidden = false;
-    startBtn.hidden = true;
-    show(0);
-  }
-
-  startBtn.addEventListener("click", begin);
-  back.addEventListener("click", () => current > 0 && show(current - 1));
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (chosen(current) === null) {
-      err.textContent = "Choose an answer to go on.";
-      fieldsets[current].querySelector<HTMLInputElement>("input")?.focus();
-      return;
-    }
-    if (current < QUESTIONS.length - 1) show(current + 1);
-    else finish();
-  });
-
-  // clear the error as soon as an answer is picked
-  form.addEventListener("change", () => (err.textContent = ""));
-
-  function finish() {
-    const answers = QUESTIONS.map((_, i) => chosen(i) as number);
-    const r = score(answers);
-    const level = LEVELS[r.level as keyof typeof LEVELS];
-
-    $("tg-level").textContent = `Your level: ${level.name}`;
-    $("tg-level-text").textContent = level.text;
-    const lowered = $("tg-lowered");
-    lowered.hidden = !r.lowered;
-    lowered.textContent = r.lowered ? loweredText(level.name) : "";
-    const main = $<HTMLAnchorElement>("tg-main");
-    main.href = level.button.href;
-    main.querySelector("span")!.textContent = level.button.label;
-
-    const strength = $("tg-strength");
-    strength.hidden = !r.strength;
-    if (r.strength) {
-      strength.querySelector("h3 span")!.textContent = r.strength.name;
-      strength.querySelector("p")!.textContent = r.strength.strength;
-    }
-    const gap = $("tg-gap");
-    gap.hidden = !r.gap;
-    if (r.gap) {
-      gap.querySelector("h3 span")!.textContent = r.gap.name;
-      gap.querySelector("p")!.textContent = r.gap.gap;
-      gap.querySelector("a")!.href = r.gap.gapLink;
-    }
-
-    const list = $("tg-challenges");
-    list.textContent = "";
-    for (const c of r.challenges) {
-      const li = document.createElement("li");
-      const q = document.createElement("p");
-      q.className = "ch-q";
-      q.textContent = c.question;
-      const yours = document.createElement("p");
-      yours.className = c.right ? "ch-you is-right" : "ch-you is-wrong";
-      yours.textContent = c.right ? `You chose the right answer: ${c.answer}` : `You chose: ${c.chosen}. The right answer: ${c.answer}`;
-      const why = document.createElement("p");
-      why.className = "ch-why";
-      why.textContent = c.explanation;
-      li.append(q, yours, why);
-      list.appendChild(li);
-    }
-
-    quiz.hidden = true;
-    result.hidden = false;
-    $("tg-copied").textContent = "";
-    $("tg-level").focus();
-  }
-
-  $("tg-again").addEventListener("click", begin);
-
-  // copies the test's own address only: the result is never in the link
-  $("tg-copy").addEventListener("click", async () => {
-    const url = `${location.origin}/ai-skills-test`;
-    const status = $("tg-copied");
-    try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = "Link copied.";
-    } catch {
-      status.textContent = `Copy this link: ${url}`;
-    }
-  });
+  import "../scripts/skills-test.js";
 </script>
 
-<style>
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    height: 54px;
-    margin-top: 2rem;
-    padding: 0 1.6rem;
-    border: 0;
-    border-radius: 9px;
-    background: var(--blue);
-    color: #fff;
-    font: 600 1rem var(--font-ui);
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background 0.18s ease;
+<!-- Global, because the screens are drawn by the script and so miss Astro's
+     scoped attributes. Every rule is kept inside .tg-test. -->
+<style is:global>
+  body:has(.tg-test) {
+    background: #fff9ea;
   }
 
-  .btn:hover {
-    background: var(--blue-dark);
+  body:has(.tg-test) .site-header {
+    border-bottom: 1px solid rgb(8 63 52 / 0.18);
   }
 
-  .btn:focus-visible,
-  .btn-plain:focus-visible,
-  .opt:has(input:focus-visible) {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
+  .tg-test {
+    --bg: #fff9ea;
+    --sand: #ffecc8;
+    --ink: #083f34;
+    --acc: #07513f;
+    --mute: #39564e;
+    --kick: #96341b;
+    --line: #94a99a;
+    --dark: #073f35;
+    --gold: #ffcf87;
+    --card: #fff6df;
+    --red: #c8372d;
+    color: var(--ink);
+    font: 400 17px/1.6 var(--font-ui);
   }
 
-  .btn[hidden] {
-    display: none;
-  }
-
-  .btn-plain {
-    display: inline-flex;
-    align-items: center;
-    height: 48px;
-    padding: 0 1.2rem;
-    border: 1px solid #d8e2ee;
-    border-radius: 9px;
-    background: #fff;
-    color: var(--navy);
-    font: 500 1rem var(--font-ui);
-    cursor: pointer;
-    transition: border-color 0.16s ease, color 0.16s ease;
-  }
-
-  .btn-plain:hover {
-    border-color: #c9dcf1;
-    color: var(--blue);
-  }
-
-  .btn-plain[hidden] {
-    display: none;
-  }
-
-  .nojs {
-    margin-top: 1.5rem;
-    color: var(--slate);
-  }
-
-  /* ------------------------------------------------ the test */
-  .quiz,
-  .result-wrap {
-    padding-top: 2.5rem;
-  }
-
-  .quiz-card,
-  .result {
-    max-width: 780px;
-    padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 2.25rem;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
-  }
-
-  .bar {
-    height: 6px;
-    margin-bottom: 1.75rem;
-    border-radius: 999px;
-    background: #e3eaf3;
-    overflow: hidden;
-  }
-
-  .bar span {
-    display: block;
-    width: 0;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--blue);
-    transition: width 0.25s ease;
-  }
-
-  .q {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-
-  .q legend {
-    display: block;
-    padding: 0;
-  }
-
-  .progress {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--slate);
-  }
-
-  .q-text {
-    display: block;
-    margin-top: 0.6rem;
+  .tg-test h1,
+  .tg-test h2,
+  .tg-test h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-    line-height: 1.22;
-    color: var(--navy);
-    outline: none;
-  }
-
-  .opts {
-    display: grid;
-    gap: 0.7rem;
-    margin-top: 1.6rem;
-  }
-
-  .opt {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.85rem;
-    padding: 1rem 1.1rem;
-    border: 1px solid #d8e2ee;
-    border-radius: 12px;
-    background: #fff;
-    font-size: 1.0625rem;
-    line-height: 1.45;
-    cursor: pointer;
-    transition: border-color 0.16s ease, background 0.16s ease;
-  }
-
-  .opt:hover {
-    border-color: #b7cfea;
-  }
-
-  .opt:has(input:checked) {
-    border-color: var(--blue);
-    background: #f1f7ff;
-  }
-
-  .opt input {
-    flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    margin: 0.15rem 0 0;
-    accent-color: var(--blue);
-  }
-
-  .err {
-    min-height: 1.5rem;
-    margin: 1rem 0 0;
-    color: #b3261e;
-    font-weight: 500;
-  }
-
-  .quiz-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .quiz-nav .btn {
-    margin: 0 0 0 auto;
-  }
-
-  /* ------------------------------------------------ result */
-  .result h2 {
-    margin-top: 0.75rem;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    outline: none;
-  }
-
-  .r-text {
-    margin: 1rem 0 0;
-    font-size: 1.1875rem;
-    line-height: 1.6;
-    color: #22364f;
-  }
-
-  .r-lowered {
-    margin: 1rem 0 0;
-    padding: 0.9rem 1.1rem;
-    border-left: 3px solid var(--blue);
-    background: #fff;
-    color: #22364f;
-  }
-
-  .sg {
-    display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  @media (min-width: 640px) {
-    .sg {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .sg-item {
-    padding: 1.2rem 1.3rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-  }
-
-  .sg-item[hidden] {
-    display: none;
-  }
-
-  .sg-item h3,
-  .ch-head {
-    font-size: 1.2rem;
-  }
-
-  .sg-item p {
-    margin: 0.5rem 0 0;
-    color: var(--slate);
-  }
-
-  .sg-item a {
-    display: inline-block;
-    margin-top: 0.6rem;
-    font-weight: 600;
-  }
-
-  .ch-head {
-    margin-top: 2.25rem;
-  }
-
-  .ch {
-    margin: 1rem 0 0;
-    padding-left: 1.3rem;
-  }
-
-  .ch :global(li) {
-    padding: 0.4rem 0 0.9rem;
-  }
-
-  .ch :global(.ch-q) {
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     margin: 0;
-    font-weight: 600;
-    color: var(--navy);
+    color: var(--ink);
+    text-wrap: balance;
   }
 
-  .ch :global(.ch-you) {
-    margin: 0.35rem 0 0;
-  }
+  .tg-test p { margin: 0; }
+  .tg-test a { color: inherit; }
+  .tg-test button { font: inherit; color: inherit; cursor: pointer; }
 
-  .ch :global(.is-right) {
-    color: #1c6b43;
-  }
-
-  .ch :global(.is-wrong) {
-    color: #9a3412;
-  }
-
-  .ch :global(.ch-why) {
-    margin: 0.35rem 0 0;
-    color: var(--slate);
-  }
-
-  .r-actions {
-    display: flex;
-    flex-wrap: wrap;
+  .tg-test .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
     align-items: center;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
+    min-height: min(820px, 94vh);
+    padding-block: 40px;
   }
 
-  .copied {
-    color: var(--slate);
-    font-size: 0.9375rem;
+  .tg-test .kick {
+    font: 600 12.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--kick);
   }
 
-  .note {
-    margin: 1.5rem 0 0;
-    font-size: 0.875rem;
-    color: var(--slate);
+  .tg-test h1 { font-size: clamp(46px, 6vw, 80px); }
+  .tg-test h1 em,
+  .tg-test h2 em { font-style: italic; }
+
+  .tg-test .lead { color: var(--mute); font-size: 18px; max-width: 30em; margin-top: 22px; }
+
+  .tg-test .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--acc);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 16px 28px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 22px -10px #07513f99;
+    transition: transform 0.15s, background 0.15s;
   }
 
-  /* ------------------------------------------------ text below */
-  .about-test {
-    max-width: 44rem;
-    padding-top: var(--section);
+  .tg-test .btn:hover { background: #0a634d; transform: translateY(-1px); }
+  .tg-test .btn:active { transform: none; }
+  .tg-test .btn[disabled] { opacity: 0.35; box-shadow: none; cursor: not-allowed; transform: none; }
+
+  .tg-test .link {
+    background: none;
+    border: 0;
+    padding: 10px 4px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
   }
 
-  .about-test h2:first-child {
-    margin-top: 0;
+  .tg-test :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+  .tg-test [tabindex="-1"]:focus { outline: none; }
+
+  .tg-test .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
+
+  .tg-test .rings { list-style: none; padding: 0; margin: 34px 0 0; border-top: 1px solid var(--line); max-width: 33em; }
+  .tg-test .rings li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #94a99a66; align-items: baseline; }
+  .tg-test .rings b { font: italic 400 21px var(--font-display); min-width: 9.2em; }
+  .tg-test .rings span { color: var(--mute); font-size: 15px; }
+
+  .tg-test .maze { position: relative; width: 100%; max-width: 600px; margin: auto; }
+  .tg-test .maze svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* question */
+  .tg-test .qtop { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 26px; }
+  .tg-test .count { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 15px; white-space: nowrap; }
+  .tg-test fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .tg-test legend { padding: 0; font: 400 clamp(27px, 2.7vw, 37px)/1.16 var(--font-display); letter-spacing: -0.015em; text-wrap: pretty; }
+  .tg-test .opts { display: grid; gap: 11px; margin-top: 26px; }
+
+  .tg-test .opt {
+    position: relative;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1.4px solid #94a99a99;
+    border-radius: 16px;
+    background: var(--card);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    line-height: 1.4;
+  }
+
+  .tg-test .opt:hover { border-color: var(--acc); transform: translateX(3px); }
+  .tg-test .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .tg-test .opt i { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.4px solid var(--line); display: grid; place-items: center; font: normal 600 13px var(--font-ui); }
+  .tg-test .opt:has(input:checked) { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .tg-test .opt:has(input:checked) i { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .tg-test .opt:has(input:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+  .tg-test .opt.un { background: none; border-style: dashed; color: var(--mute); }
+
+  .tg-test .in { animation: tg-in 0.35s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  @keyframes tg-in { from { opacity: 0; transform: translateY(12px); } }
+
+  /* gate */
+  .tg-test .gate { background: var(--dark); color: #fff7e2; border-radius: 28px; padding: clamp(28px, 4vw, 52px); }
+  .tg-test .gate .kick { color: var(--gold); }
+  .tg-test .gate h2 { font-size: clamp(38px, 4.4vw, 60px); margin: 16px 0; color: #fff7e2; }
+  .tg-test .gate p { color: #d9e5d8; max-width: 27em; }
+  .tg-test .gate .btn { background: var(--gold); color: var(--ink); box-shadow: none; }
+  .tg-test .gate .btn:hover { background: #ffe0ad; }
+
+  /* result */
+  .tg-test .score { font: 400 clamp(72px, 9vw, 124px)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .tg-test .score small { font-size: 0.3em; color: var(--mute); letter-spacing: 0; }
+  .tg-test .note { background: var(--sand); border-radius: 16px; padding: 16px 20px; margin-top: 22px; font-size: 16px; }
+  .tg-test .trail { margin: 28px 0 0; max-width: 34em; }
+  .tg-test .bar { position: relative; height: 12px; border-radius: 9px; background: linear-gradient(90deg, var(--sand) 0 35%, #dfe2b2 35% 60%, #a9c07e 60% 80%, #5f8f3a 80%); }
+  .tg-test .bar i { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: var(--red); border: 3px solid var(--bg); transform: translate(-50%, -50%); box-shadow: 0 2px 6px #0004; }
+  .tg-test .names { display: grid; grid-template-columns: 35fr 25fr 20fr 20fr; font-size: 13px; margin-top: 12px; color: var(--mute); }
+  .tg-test .names .on { color: var(--ink); font-weight: 600; }
+
+  .tg-test section.sec { border-top: 1px solid #94a99a88; padding: 64px 0; }
+  .tg-test .sec h2 { font-size: clamp(34px, 3.8vw, 50px); }
+  .tg-test .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; margin-top: 32px; }
+  .tg-test .top { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid #94a99a66; }
+  .tg-test .top .t { grid-column: 1 / -1; height: 8px; border-radius: 8px; background: #94a99a44; overflow: hidden; }
+  .tg-test .top .t i { display: block; height: 100%; background: #5f8f3a; border-radius: 8px; }
+  .tg-test .top span { font-variant-numeric: tabular-nums; color: var(--mute); }
+  .tg-test .next a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #94a99a66; text-decoration: none; font: 400 23px/1.25 var(--font-display); }
+  .tg-test .next a:hover { color: var(--kick); }
+  .tg-test .next small { display: block; font: 400 15px var(--font-ui); color: var(--mute); margin-top: 4px; }
+
+  .tg-test details { border-bottom: 1px solid #94a99a66; }
+  .tg-test summary { cursor: pointer; padding: 17px 0; font-weight: 600; line-height: 1.4; }
+  .tg-test details p { padding: 0 0 10px; color: var(--mute); max-width: 46em; }
+  .tg-test details p b { color: var(--ink); }
+  .tg-test details .l { padding-bottom: 18px; }
+
+  .tg-test .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; margin: 26px 0 0; }
+  .tg-test .levels div { padding: 18px 0; border-top: 1px solid #94a99a66; }
+  .tg-test .levels dt { font: italic 400 25px var(--font-display); }
+  .tg-test .levels dd { margin: 4px 0 0; color: var(--mute); }
+  .tg-test .prose-t h3 { font-size: 28px; margin: 36px 0 8px; }
+  .tg-test .prose-t p { max-width: 42em; color: var(--mute); }
+
+  .tg-test .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tg-test [hidden] { display: none !important; }
+
+  @media (max-width: 900px) {
+    .tg-test .stage { grid-template-columns: 1fr; gap: 22px; align-items: start; min-height: 0; padding-block: 24px 48px; }
+    .tg-test .art { order: -1; }
+    .tg-test .maze { max-width: 340px; }
+    .tg-test .play .maze,
+    .tg-test .stage.play .maze { max-width: 190px; }
+    .tg-test .cols,
+    .tg-test .levels { grid-template-columns: 1fr; }
+    .tg-test .opt { padding: 13px 14px; }
+    .tg-test .names { font-size: 11.5px; }
+    .tg-test .rings li { flex-direction: column; gap: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-test *,
+    .tg-test *::before,
+    .tg-test *::after { animation: none !important; transition: none !important; }
   }
 </style>
