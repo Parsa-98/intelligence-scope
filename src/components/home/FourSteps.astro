@@ -36,7 +36,7 @@ const steps = [
 
 <section class="tg-steps" aria-labelledby="steps-heading" data-walker-says="No rush. Understanding first makes the rest much easier.">
   <div class="shell">
-    <h2 id="steps-heading">Understand it first. <em>Then use it.</em></h2>
+    <h2 id="steps-heading">Understand it first. Then use it.</h2>
 
     <ol class="steps">
       {steps.map((s) => (
@@ -62,17 +62,14 @@ const steps = [
 
   h2 {
     margin: 0 0 44px;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(2.3rem, 4.2vw, 3.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    font-size: var(--fs-page);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
     color: inherit;
   }
 
-  h2 em {
-    font-style: italic;
-  }
 
   .steps {
     display: grid;
@@ -106,16 +103,17 @@ const steps = [
     align-items: baseline;
     gap: 10px;
     margin: 20px 0 8px;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: 1.75rem;
-    letter-spacing: -0.025em;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
+    letter-spacing: 0;
     color: inherit;
   }
 
   .n {
     font-style: italic;
-    font-size: 1.1rem;
+    font-size: var(--fs-body);
     color: var(--tg-kick);
   }
 
@@ -127,7 +125,7 @@ const steps = [
 
   p {
     margin: 0;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: var(--tg-mute);
   }

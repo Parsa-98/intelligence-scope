@@ -121,13 +121,13 @@ import Logo from "./Logo.astro";
 
   h2 {
     margin: 1.5rem 0 0;
-    font-size: clamp(2rem, 3.4vw, 3.1rem);
-    line-height: 1.1;
+    font-size: var(--fs-h2);
+    line-height: 1.16;
   }
 
   .sub {
     margin: 0.9rem 0 0;
-    font-size: 1.0625rem;
+    font-size: var(--fs-body);
     color: var(--slate);
   }
 
@@ -146,8 +146,10 @@ import Logo from "./Logo.astro";
     border: 1px solid #d8e2ee;
     border-radius: 9px;
     background: #fff;
-    font-family: var(--font-ui);
-    font-size: 1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
     color: var(--navy);
   }
 
@@ -172,9 +174,10 @@ import Logo from "./Logo.astro";
     border-radius: 9px;
     background: var(--blue);
     color: #fff;
-    font-family: var(--font-ui);
-    font-size: 1rem;
+    font-family: var(--font-body);
     font-weight: 600;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
     cursor: pointer;
     transition: background 0.18s ease;
   }
@@ -198,7 +201,8 @@ import Logo from "./Logo.astro";
     align-items: center;
     gap: 0.6rem;
     margin: 1.35rem 0 0;
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: var(--slate);
   }
 

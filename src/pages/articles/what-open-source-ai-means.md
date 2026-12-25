@@ -21,7 +21,7 @@ faq:
     a: "Open weights means the trained model's parameters are public and can be downloaded and run on your own hardware. Open source, in the sense established by decades of software use, would additionally mean the training data and procedure are public enough that the model could be rebuilt from scratch, which is far rarer than the label suggests."
   - q: "Can I use an open weights model commercially?"
     a: "It depends entirely on the licence, not on the fact that the weights are downloadable. Many releases attach acceptable use policies, scale thresholds that require a separate commercial agreement, or restrictions on using the model's output to train competing models, any one of which limits commercial use even though the weights themselves are free to download."
-  - q: "Why don't AI companies release their training data?"
+  - q: "Why don’t AI companies release their training data?"
     a: "Mainly for two reasons. Legal exposure over copyrighted material used in training is significant, and the specific mix and cleaning of data is a large part of what makes one model behave differently from another, so it tends to be treated as a competitive asset. This is why weights are shared far more often than the data behind them."
   - q: "Is a model still open source if the licence restricts how I can use it?"
     a: "Not in the sense defined by the Open Source Initiative, which requires that a licence not discriminate against particular fields of use. A restriction on certain applications or on the scale of usage may be a reasonable business decision, but it means the accurate term is something other than open source, typically open weights under a custom licence."

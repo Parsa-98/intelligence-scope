@@ -15,7 +15,7 @@ import Arrow from "../Arrow.astro";
     decoding="async"
   />
   <div class="shell copy">
-    <h2 id="scene-heading">Every path begins<br />with <em>a question.</em></h2>
+    <h2 id="scene-heading">Every path begins<br />with a question.</h2>
     <a class="tg-jump" href="/contact">Ask Thinking Gravity <Arrow width={18} /></a>
   </div>
 </section>
@@ -56,17 +56,14 @@ import Arrow from "../Arrow.astro";
 
   h2 {
     margin: 0;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(2.5rem, 4.4vw, 3.7rem);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    font-size: var(--fs-page);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
     color: inherit;
   }
 
-  h2 em {
-    font-style: italic;
-  }
 
   .tg-scene .tg-jump {
     margin-top: 23px;

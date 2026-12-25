@@ -26,7 +26,7 @@ const first = endings[0];
 <section class="tg-next" aria-labelledby="next-heading" data-walker-says="Try coffee. Same sentence, different ending.">
   <div class="shell grid">
     <div class="intro">
-      <h2 id="next-heading">What comes<br /><em>next?</em></h2>
+      <h2 id="next-heading">What comes<br />next?</h2>
       <p class="lede">
         A language model writes by guessing which word comes next, over and
         over. The words before it decide the guess. Pick a different first
@@ -72,22 +72,19 @@ const first = endings[0];
 
   h2 {
     margin: 0 0 24px;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(2.8rem, 5vw, 4.1rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: var(--fs-page);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
     color: inherit;
   }
 
-  h2 em {
-    font-style: italic;
-  }
 
   .lede {
     max-width: 30em;
     margin: 0;
-    font-size: 1.2rem;
+    font-size: var(--fs-read);
     line-height: 1.52;
     color: rgb(255 255 255 / 0.84);
   }
@@ -113,17 +110,21 @@ const first = endings[0];
   }
 
   .count {
-    font: italic 400 1.05rem var(--font-display);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-style: italic;
+    font-size: var(--fs-small);
+    line-height: 1.5;
   }
 
   h3 {
     min-height: 2.5em;
     margin: 28px 0 24px;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
-    line-height: 1.25;
-    letter-spacing: -0.03em;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
+    letter-spacing: 0;
     color: inherit;
   }
 
@@ -157,7 +158,9 @@ const first = endings[0];
     border-radius: 40px;
     background: none;
     color: var(--tg-acc);
-    font: 400 1.2rem var(--font-display);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--fs-body);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
   }
@@ -174,7 +177,7 @@ const first = endings[0];
 
   .note {
     margin: 24px 0 0;
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: #375448;
   }

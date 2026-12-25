@@ -17,7 +17,7 @@ takeaways:
   - "Retrieval ranks pages by popularity and optimisation as well as accuracy, so a widely repeated error can outrank a correct but less-linked source and get stated as fact."
   - "Checking an AI answer takes about thirty seconds: open a citation and search for the specific claim, check the dates, rephrase the question, and treat unsourced precise figures as high risk."
 faq:
-  - q: "Why does an AI search answer cite a source that doesn't actually support the claim?"
+  - q: "Why does an AI search answer cite a source that doesn’t actually support the claim?"
     a: "Because the citation is generated alongside the answer as likely text, not traced back to where the claim came from. The cited page is often real and on topic, it simply does not contain the specific sentence being attributed to it, which is the most common and hardest to spot failure in AI search."
   - q: "How is AI search different from a regular search engine?"
     a: "Only the final stage differs. Query understanding, retrieval against an index and reranking of candidate pages are largely the same technology conventional search has used for years. The new part is synthesis, where a language model reads the top passages and writes an answer with citations attached, instead of leaving you a list of links to read yourself."

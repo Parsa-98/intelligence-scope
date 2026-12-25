@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Footer from "../components/Footer.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Fonts from "../components/Fonts.astro";
 import { sections } from "../data/site.js";
 
 const {
@@ -47,7 +48,9 @@ const baseGraph = [
 ];
 
 const isHome = (Astro.url.pathname.replace(/\/$/, "") || "/") === "/";
-if (!isHome && !(crumbs && crumbs.length)) {
+// the 404 page stands in for any missing address: no trail, no canonical of its own
+const isNotFound = /^\/404(\.html)?\/?$/.test(Astro.url.pathname);
+if (!isHome && !isNotFound && !(crumbs && crumbs.length)) {
   throw new Error(`No breadcrumbs for ${Astro.url.pathname}: pass crumbs={crumbsFor(...)} to Layout`);
 }
 const breadcrumbLd = !isHome && crumbs
@@ -77,14 +80,14 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
-    <link rel="canonical" href={canonical} />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:site_name" content="Thinking Gravity" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!isNotFound && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -97,12 +100,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <Fonts />
 
     <script
       type="application/ld+json"
@@ -133,8 +131,23 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
         --line: #e6ecf3;
         --canvas: #fafcff;
 
-        --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-        --font-ui: "Inter", -apple-system, "Segoe UI", Helvetica, sans-serif;
+        /* Type. See TYPOGRAPHY.md: headings in Caprasimo, everything else in Figtree.
+           Use these names and sizes everywhere; never write a font or size by hand. */
+        --font-head: "Caprasimo", "Caprasimo Fallback", Georgia, serif;
+        --font-body: "Figtree", "Figtree Fallback", system-ui, sans-serif;
+        --font-code: ui-monospace, "SFMono-Regular", Menlo, monospace; /* real code and copyable prompts only */
+
+        --fs-home: clamp(2.5rem, 1.37rem + 4.83vw, 4.75rem);
+        --fs-page: clamp(2.125rem, 1.43rem + 2.95vw, 3.5rem);
+        --fs-article: clamp(1.9375rem, 1.4rem + 2.28vw, 3rem);
+        --fs-h2: clamp(1.625rem, 1.31rem + 1.34vw, 2.25rem);
+        --fs-h3: clamp(1.3125rem, 1.19rem + 0.54vw, 1.5625rem);
+        --fs-h4: 1.1875rem;
+        --fs-read: 1.1875rem;
+        --fs-body: 1.125rem;
+        --fs-label: 1rem;
+        --fs-small: 0.9375rem;
+        --fs-ui: 1.0625rem; /* menus, buttons and tables, from the type table */
 
         --container: 1280px;
         --gutter: 40px;
@@ -176,22 +189,56 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
         margin: 0;
         background: #fff;
         color: var(--navy);
-        font-family: var(--font-ui);
-        font-size: 1rem;
-        line-height: 1.6;
+        font: 400 var(--fs-body) / 1.6 var(--font-body);
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
 
+      /* Caprasimo has one weight. Never bold, never italic, never below 19px. */
       h1,
       h2,
       h3 {
-        font-family: var(--font-display);
-        font-weight: 500;
-        letter-spacing: -0.016em;
-        line-height: 1.14;
+        font-family: var(--font-head);
+        font-weight: 400;
+        font-style: normal;
+        font-synthesis: none;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
         margin: 0;
         color: var(--navy);
+      }
+
+      h1 {
+        font-size: var(--fs-page);
+        line-height: 1.06;
+      }
+
+      h2 {
+        font-size: var(--fs-h2);
+        line-height: 1.16;
+      }
+
+      h3 {
+        font-size: var(--fs-h3);
+        line-height: 1.24;
+        letter-spacing: 0;
+      }
+
+      h4 {
+        margin: 0;
+        font: 700 var(--fs-h4) / 1.35 var(--font-body);
+      }
+
+      /* the whole heading uses one style */
+      :is(h1, h2, h3) :is(em, i) {
+        font-style: normal;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: var(--font-body);
       }
 
       a {
@@ -230,12 +277,9 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
         padding: 0 var(--gutter);
       }
 
+      /* small labels above headings */
       .eyebrow {
-        font-family: var(--font-ui);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        font: 600 var(--fs-label) / 1.3 var(--font-body);
         color: var(--slate);
       }
 
@@ -248,14 +292,14 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       }
 
       .sec-head h2 {
-        font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+        font-size: var(--fs-h2);
       }
 
       .sec-head p {
         margin: 0.9rem 0 0;
         max-width: 58ch;
         color: var(--slate);
-        font-size: 1.0625rem;
+        font-size: var(--fs-body);
         line-height: 1.6;
       }
 
@@ -263,9 +307,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
         display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        font-family: var(--font-ui);
-        font-size: 0.9375rem;
-        font-weight: 500;
+        font: 600 var(--fs-ui) / 1.3 var(--font-body);
         text-decoration: none;
         white-space: nowrap;
       }
@@ -288,36 +330,42 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 
       .page-head h1 {
         margin: 1rem 0 0;
-        font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+        font-size: var(--fs-page);
+        line-height: 1.06;
       }
 
       .page-head .lede {
         margin: 1.35rem 0 0;
-        font-size: 1.1875rem;
+        font-size: var(--fs-read);
         line-height: 1.6;
         color: var(--slate);
       }
 
       /* long-form body copy, shared by articles and standard pages */
       .prose {
-      font-size: 1.125rem;
-      line-height: 1.75;
+      font-size: var(--fs-read);
+      line-height: 1.7;
       color: #22364f;
       }
 
       .prose > p:first-of-type {
-      font-size: 1.1875rem;
+      font-size: var(--fs-read);
       }
 
       .prose h2 {
-      font-size: 1.75rem;
-      line-height: 1.22;
+      font-size: var(--fs-h2);
+      line-height: 1.16;
       margin: 3rem 0 0;
       }
 
       .prose h3 {
-      font-size: 1.3125rem;
+      font-size: var(--fs-h3);
+      line-height: 1.24;
       margin: 2.25rem 0 0;
+      }
+
+      .prose h4 {
+      margin: 1.75rem 0 0;
       }
 
       .prose p {
@@ -339,7 +387,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       }
 
       .prose strong {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--navy);
       }
 
@@ -351,9 +399,8 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       margin: 2.4rem 0 0;
       padding: 0.15rem 0 0.15rem 1.5rem;
       border-left: 3px solid var(--blue);
-      font-family: var(--font-display);
-      font-size: 1.3125rem;
-      line-height: 1.5;
+      font-size: var(--fs-read);
+      line-height: 1.7;
       color: var(--navy);
       }
 
@@ -362,7 +409,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       }
 
       .prose code {
-      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-family: var(--font-code);
       font-size: 0.9em;
       background: #eef3f9;
       padding: 0.12em 0.4em;
@@ -403,9 +450,8 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       margin-top: 0.9rem;
       padding-top: 0.8rem;
       border-top: 1px solid var(--line);
-      font-family: var(--font-ui);
-      font-size: 0.8125rem;
-      line-height: 1.55;
+      font-size: var(--fs-small);
+      line-height: 1.5;
       color: var(--slate);
       }
 
@@ -428,17 +474,15 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .prose .copy-box-title,
       .prose .note-card-title {
       margin: 0 0 0.6rem;
-      font-family: var(--font-ui);
-      font-size: 0.875rem;
-      font-weight: 600;
+      font: 600 var(--fs-label) / 1.3 var(--font-body);
       color: var(--navy);
       }
 
       .prose .copy-box pre {
       margin: 0;
       white-space: pre-wrap;
-      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-      font-size: 0.9rem;
+      font-family: var(--font-code);
+      font-size: 0.9em;
       line-height: 1.6;
       color: #22364f;
       user-select: all;
@@ -451,7 +495,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       border: 1px solid var(--line);
       border-radius: 12px;
       background: #fff;
-      font-size: 1.0625rem;
+      font-size: var(--fs-body);
       }
 
       .prose .note-card ul {
@@ -465,9 +509,8 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .prose .note-card.is-ai {
       background: #fbf6e8;
       border-color: #eadfbf;
-      font-family: var(--font-display);
-      font-size: 1.1875rem;
-      line-height: 1.6;
+      font-size: var(--fs-read);
+      line-height: 1.7;
       }
 
       /* answers that stay closed until the reader asks */
@@ -481,8 +524,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .prose details.answers summary {
       cursor: pointer;
       padding: 1rem 1.4rem;
-      font-family: var(--font-ui);
-      font-weight: 600;
+      font: 600 var(--fs-ui) / 1.3 var(--font-body);
       color: var(--blue);
       list-style-position: inside;
       }
@@ -532,7 +574,6 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       }
 
       .prose .download a {
-      font-family: var(--font-ui);
       font-weight: 600;
       }
 
@@ -556,25 +597,21 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       width: 100%;
       min-width: 480px;
       border-collapse: collapse;
-      font-family: var(--font-ui);
-      font-size: 0.9375rem;
+      font: 400 var(--fs-ui) / 1.5 var(--font-body);
       }
 
       .prose thead th {
       text-align: left;
       padding: 0.7rem 0.9rem;
       border-bottom: 2px solid var(--navy);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--slate);
+      font-weight: 700;
+      color: var(--navy);
       white-space: nowrap;
       }
 
       .prose tbody th {
       text-align: left;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--navy);
       }
 
@@ -609,7 +646,6 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .prose tbody td,
       .prose tbody th {
       padding: 0.65rem 0.6rem;
-      font-size: 0.875rem;
       }
       }
 

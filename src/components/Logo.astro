@@ -38,12 +38,15 @@ const markW = Math.round((markH * 159) / 192); // artwork is 159 x 192
     height: auto;
   }
 
+  /* the site name is set in the heading font, like a heading */
   .name {
-    font-family: var(--font-display, Georgia, serif);
-    font-weight: 600;
-    font-size: calc(var(--logo-w) * 0.118);
-    line-height: 0.92;
-    letter-spacing: -0.02em;
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-style: normal;
+    font-synthesis: none;
+    font-size: max(1.1875rem, calc(var(--logo-w) * 0.118));
+    line-height: 0.95;
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
 </style>

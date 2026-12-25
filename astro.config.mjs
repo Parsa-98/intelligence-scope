@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // keep noindex pages out of the sitemap
-      filter: (page) => !/\/(thanks|search)\/?$/.test(page),
+      filter: (page) => !/\/(thanks|search|404)\/?$/.test(page),
     }),
   ],
   // Astro's HTML compressor was eating the space between a word and an inline

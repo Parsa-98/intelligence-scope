@@ -9,7 +9,7 @@ import { ROUNDS, RING_LINES } from "../lib/skills-test.js";
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "WebPage",
-  name: "AI Skills Test: What's Your AI Level?",
+  name: "AI Skills Test: What’s Your AI Level?",
   url: new URL("/ai-skills-test", site).href,
 };
 ---
@@ -28,7 +28,7 @@ const jsonld = {
         <!-- the opening screen, also drawn by the script; here so it shows straight away -->
         <div class="in">
           <p class="kick">Free AI skills test</p>
-          <h1 style="margin-top:18px">Can you reach <em>the centre?</em></h1>
+          <h1 style="margin-top:18px">Can you reach the centre?</h1>
           <p class="lead">
             Answer 40 questions and find out if you're a beginner, AI literate,
             AI fluent or AI native. The maze has four rings, and each one is
@@ -54,7 +54,7 @@ const jsonld = {
     <!-- readable without taking the test, by people, search engines and AI tools -->
     <div class="shell" id="about">
       <section class="sec prose-t">
-        <h2>What are the four <em>AI skill levels?</em></h2>
+        <h2>What are the four AI skill levels?</h2>
         <p style="margin-top:16px">There is no single official scale. We use four levels, based on what people know and what they do with AI.</p>
         <dl class="levels">
           <div><dt>Beginner</dt><dd>Has tried AI a few times, or never.</dd></div>
@@ -104,16 +104,18 @@ const jsonld = {
     --card: #fff6df;
     --red: #c8372d;
     color: var(--ink);
-    font: 400 17px/1.6 var(--font-ui);
+    font: 400 var(--fs-body)/1.6 var(--font-body);
   }
 
   .tg-test h1,
   .tg-test h2,
   .tg-test h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
     line-height: 1.08;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    font-synthesis: none;
+    font-style: normal;
     margin: 0;
     color: var(--ink);
     text-wrap: balance;
@@ -133,17 +135,13 @@ const jsonld = {
   }
 
   .tg-test .kick {
-    font: 600 12.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
+    font: 600 var(--fs-label)/1.3 var(--font-body);
     color: var(--kick);
   }
 
-  .tg-test h1 { font-size: clamp(46px, 6vw, 80px); }
-  .tg-test h1 em,
-  .tg-test h2 em { font-style: italic; }
+  .tg-test h1 { font-size: clamp(40px, 5.2vw, 70px); }
 
-  .tg-test .lead { color: var(--mute); font-size: 18px; max-width: 30em; margin-top: 22px; }
+  .tg-test .lead { color: var(--mute); font-size: var(--fs-body); max-width: 30em; margin-top: 22px; }
 
   .tg-test .btn {
     display: inline-flex;
@@ -158,6 +156,8 @@ const jsonld = {
     text-decoration: none;
     box-shadow: 0 10px 22px -10px #07513f99;
     transition: transform 0.15s, background 0.15s;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
   }
 
   .tg-test .btn:hover { background: #0a634d; transform: translateY(-1px); }
@@ -172,6 +172,8 @@ const jsonld = {
     text-decoration: underline;
     text-underline-offset: 5px;
     text-decoration-thickness: 1px;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
   }
 
   .tg-test :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px; }
@@ -181,17 +183,17 @@ const jsonld = {
 
   .tg-test .rings { list-style: none; padding: 0; margin: 34px 0 0; border-top: 1px solid var(--line); max-width: 33em; }
   .tg-test .rings li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #94a99a66; align-items: baseline; }
-  .tg-test .rings b { font: italic 400 21px var(--font-display); min-width: 9.2em; }
-  .tg-test .rings span { color: var(--mute); font-size: 15px; }
+  .tg-test .rings b { font: 400 var(--fs-h4)/1.3 var(--font-head); font-synthesis: none; min-width: 9.2em; }
+  .tg-test .rings span { color: var(--mute); font-size: var(--fs-small); }
 
   .tg-test .maze { position: relative; width: 100%; max-width: 600px; margin: auto; }
   .tg-test .maze svg { display: block; width: 100%; height: auto; overflow: visible; }
 
   /* question */
   .tg-test .qtop { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 26px; }
-  .tg-test .count { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 15px; white-space: nowrap; }
+  .tg-test .count { font-variant-numeric: tabular-nums; color: var(--mute); font-size: var(--fs-small); white-space: nowrap; }
   .tg-test fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  .tg-test legend { padding: 0; font: 400 clamp(27px, 2.7vw, 37px)/1.16 var(--font-display); letter-spacing: -0.015em; text-wrap: pretty; }
+  .tg-test legend { padding: 0; font: 400 clamp(24px, 2.3vw, 31px)/1.22 var(--font-head); font-synthesis: none; letter-spacing: -0.005em; text-wrap: pretty; }
   .tg-test .opts { display: grid; gap: 11px; margin-top: 26px; }
 
   .tg-test .opt {
@@ -210,7 +212,7 @@ const jsonld = {
 
   .tg-test .opt:hover { border-color: var(--acc); transform: translateX(3px); }
   .tg-test .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .tg-test .opt i { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.4px solid var(--line); display: grid; place-items: center; font: normal 600 13px var(--font-ui); }
+  .tg-test .opt i { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.4px solid var(--line); display: grid; place-items: center; font: normal 600 var(--fs-small)/1 var(--font-body); }
   .tg-test .opt:has(input:checked) { background: var(--acc); border-color: var(--acc); color: #fff; }
   .tg-test .opt:has(input:checked) i { background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .tg-test .opt:has(input:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
@@ -222,31 +224,31 @@ const jsonld = {
   /* gate */
   .tg-test .gate { background: var(--dark); color: #fff7e2; border-radius: 28px; padding: clamp(28px, 4vw, 52px); }
   .tg-test .gate .kick { color: var(--gold); }
-  .tg-test .gate h2 { font-size: clamp(38px, 4.4vw, 60px); margin: 16px 0; color: #fff7e2; }
+  .tg-test .gate h2 { font-size: clamp(34px, 3.8vw, 52px); margin: 16px 0; color: #fff7e2; }
   .tg-test .gate p { color: #d9e5d8; max-width: 27em; }
   .tg-test .gate .btn { background: var(--gold); color: var(--ink); box-shadow: none; }
   .tg-test .gate .btn:hover { background: #ffe0ad; }
 
   /* result */
-  .tg-test .score { font: 400 clamp(72px, 9vw, 124px)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  .tg-test .score small { font-size: 0.3em; color: var(--mute); letter-spacing: 0; }
-  .tg-test .note { background: var(--sand); border-radius: 16px; padding: 16px 20px; margin-top: 22px; font-size: 16px; }
+  .tg-test .score { font: 400 clamp(68px, 8vw, 108px)/1 var(--font-head); font-synthesis: none; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tg-test .score small { font: 400 max(var(--fs-small), 0.3em) var(--font-body); color: var(--mute); letter-spacing: 0; }
+  .tg-test .note { background: var(--sand); border-radius: 16px; padding: 16px 20px; margin-top: 22px; font-size: var(--fs-label); }
   .tg-test .trail { margin: 28px 0 0; max-width: 34em; }
   .tg-test .bar { position: relative; height: 12px; border-radius: 9px; background: linear-gradient(90deg, var(--sand) 0 35%, #dfe2b2 35% 60%, #a9c07e 60% 80%, #5f8f3a 80%); }
   .tg-test .bar i { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: var(--red); border: 3px solid var(--bg); transform: translate(-50%, -50%); box-shadow: 0 2px 6px #0004; }
-  .tg-test .names { display: grid; grid-template-columns: 35fr 25fr 20fr 20fr; font-size: 13px; margin-top: 12px; color: var(--mute); }
+  .tg-test .names { display: grid; grid-template-columns: 35fr 25fr 20fr 20fr; gap: 6px; font-size: var(--fs-small); line-height: 1.3; margin-top: 12px; color: var(--mute); }
   .tg-test .names .on { color: var(--ink); font-weight: 600; }
 
   .tg-test section.sec { border-top: 1px solid #94a99a88; padding: 64px 0; }
-  .tg-test .sec h2 { font-size: clamp(34px, 3.8vw, 50px); }
+  .tg-test .sec h2 { font-size: clamp(28px, 3.1vw, 40px); }
   .tg-test .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; margin-top: 32px; }
   .tg-test .top { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid #94a99a66; }
   .tg-test .top .t { grid-column: 1 / -1; height: 8px; border-radius: 8px; background: #94a99a44; overflow: hidden; }
   .tg-test .top .t i { display: block; height: 100%; background: #5f8f3a; border-radius: 8px; }
   .tg-test .top span { font-variant-numeric: tabular-nums; color: var(--mute); }
-  .tg-test .next a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #94a99a66; text-decoration: none; font: 400 23px/1.25 var(--font-display); }
+  .tg-test .next a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #94a99a66; text-decoration: none; font: 400 21px/1.25 var(--font-head); font-synthesis: none; }
   .tg-test .next a:hover { color: var(--kick); }
-  .tg-test .next small { display: block; font: 400 15px var(--font-ui); color: var(--mute); margin-top: 4px; }
+  .tg-test .next small { display: block; font: 400 var(--fs-small) var(--font-body); color: var(--mute); margin-top: 4px; }
 
   .tg-test details { border-bottom: 1px solid #94a99a66; }
   .tg-test summary { cursor: pointer; padding: 17px 0; font-weight: 600; line-height: 1.4; }
@@ -256,9 +258,9 @@ const jsonld = {
 
   .tg-test .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; margin: 26px 0 0; }
   .tg-test .levels div { padding: 18px 0; border-top: 1px solid #94a99a66; }
-  .tg-test .levels dt { font: italic 400 25px var(--font-display); }
+  .tg-test .levels dt { font: 400 23px/1.3 var(--font-head); font-synthesis: none; }
   .tg-test .levels dd { margin: 4px 0 0; color: var(--mute); }
-  .tg-test .prose-t h3 { font-size: 28px; margin: 36px 0 8px; }
+  .tg-test .prose-t h3 { font-size: 24px; margin: 36px 0 8px; }
   .tg-test .prose-t p { max-width: 42em; color: var(--mute); }
 
   .tg-test .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -273,7 +275,6 @@ const jsonld = {
     .tg-test .cols,
     .tg-test .levels { grid-template-columns: 1fr; }
     .tg-test .opt { padding: 13px 14px; }
-    .tg-test .names { font-size: 11.5px; }
     .tg-test .rings li { flex-direction: column; gap: 2px; }
   }
 

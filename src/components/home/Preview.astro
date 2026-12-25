@@ -84,11 +84,11 @@ const { heading, blurb, items, ctaLabel, ctaHref, variant = "light" } =
 
   .row-title {
     display: block;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.25rem, 1.75vw, 1.6rem);
-    line-height: 1.22;
-    letter-spacing: -0.014em;
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
+    letter-spacing: 0;
     color: var(--navy);
     transition: color 0.16s ease;
   }
@@ -102,7 +102,7 @@ const { heading, blurb, items, ctaLabel, ctaHref, variant = "light" } =
     margin-top: 0.6rem;
     max-width: 62ch;
     color: var(--slate);
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.6;
   }
 
@@ -205,7 +205,7 @@ const { heading, blurb, items, ctaLabel, ctaHref, variant = "light" } =
     }
 
     .row-sum {
-      font-size: 0.9375rem;
+      font-size: var(--fs-body);
     }
   }
 

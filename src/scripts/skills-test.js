@@ -128,10 +128,12 @@ const show = (h, focus) => {
   }
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+// headings use curly apostrophes (see TYPOGRAPHY.md)
+const curly = (s) => s.replace(/(\w)'(\w)/g, "$1\u2019$2");
 
 // the opening screen. The same markup is in the page HTML, so it shows before this runs.
 export const homeHtml = () =>
-  `<p class="kick">Free AI skills test</p><h1 style="margin-top:18px">Can you reach <em>the centre?</em></h1><p class="lead">Answer 40 questions and find out if you're a beginner, AI literate, AI fluent or AI native. The maze has four rings, and each one is harder than the last.</p><div class="row"><button class="btn" id="start">Start the test <span aria-hidden="true">→</span></button><span class="count">Free. No email.</span></div><ol class="rings">${ROUNDS.map((r, i) => `<li><b>${r[0]}</b><span>${RING_LINES[i]}</span></li>`).join("")}</ol>`;
+  `<p class="kick">Free AI skills test</p><h1 style="margin-top:18px">Can you reach the centre?</h1><p class="lead">Answer 40 questions and find out if you're a beginner, AI literate, AI fluent or AI native. The maze has four rings, and each one is harder than the last.</p><div class="row"><button class="btn" id="start">Start the test <span aria-hidden="true">→</span></button><span class="count">Free. No email.</span></div><ol class="rings">${ROUNDS.map((r, i) => `<li><b>${r[0]}</b><span>${RING_LINES[i]}</span></li>`).join("")}</ol>`;
 
 function home() {
   $("#stage").classList.remove("play");
@@ -152,7 +154,7 @@ function gate() {
   const r = S.i / 10, R0 = ROUNDS[r];
   go(S.i - 0.5);
   show(
-    `<div class="gate"><p class="kick">Ring ${r + 1} of 4</p><h2 id="hd"><em>${R0[0]}</em></h2><p>${R0[3]}</p><div class="row"><button class="btn" id="on">${r ? "Go through the gate" : "Enter the maze"} <span aria-hidden="true">→</span></button></div></div>`,
+    `<div class="gate"><p class="kick">Ring ${r + 1} of 4</p><h2 id="hd">${R0[0]}</h2><p>${R0[3]}</p><div class="row"><button class="btn" id="on">${r ? "Go through the gate" : "Enter the maze"} <span aria-hidden="true">→</span></button></div></div>`,
     "#hd"
   );
   $("#on").onclick = () => {
@@ -165,7 +167,7 @@ function question() {
   const x = S.q[S.i], q = byId[x.id], v = S.a[S.i];
   go(S.i);
   show(
-    `<div class="qtop"><p class="kick">Ring ${x.r + 1}: ${ROUNDS[x.r][0]}</p><span class="count">${S.i + 1} of 40</span></div><form><fieldset><legend id="hd">${esc(q.q)}</legend><div class="opts">${x.ord
+    `<div class="qtop"><p class="kick">Ring ${x.r + 1}: ${ROUNDS[x.r][0]}</p><span class="count">${S.i + 1} of 40</span></div><form><fieldset><legend id="hd">${curly(esc(q.q))}</legend><div class="opts">${x.ord
       .map(
         (o, n) =>
           `<label class="opt${o < 0 ? " un" : ""}"><input type="radio" name="o" value="${o}"${v === o ? " checked" : ""}><i aria-hidden="true">${o < 0 ? "?" : "ABCD"[n]}</i><span>${o < 0 ? "I'm not sure" : esc(q.o[o])}</span></label>`
@@ -206,7 +208,7 @@ function result() {
       ? `You scored enough points for ${LV[g.raw][0]}, but ${g.raw === 3 && g.rs[0] >= 14 ? "you need at least six hard questions right" : "that level also needs stronger everyday habits"}. That's why your level is ${L[0]}.`
       : "";
   show(
-    `<p class="kick">You reached the centre</p><h1 id="hd" style="margin:16px 0 20px">You're ${g.l ? "" : "a "}<em>${g.l ? L[0] : "beginner"}</em></h1><p class="score"><span id="n">${still ? g.total : 0}</span><small> out of 100</small></p><div class="trail"><div class="bar"><i style="left:${g.total}%"></i></div><div class="names" aria-hidden="true">${LV.map((x, i) => `<span class="${i === g.l ? "on" : ""}">${x[0]}</span>`).join("")}</div></div>${why ? `<p class="note">${why}</p>` : ""}<p class="lead">${L[1]}</p><div class="row"><a class="btn" href="${L[3]}">${L[2]} <span aria-hidden="true">→</span></a><button class="link" id="copy">Copy my result</button><button class="link" id="again">Try again</button></div>`,
+    `<p class="kick">You reached the centre</p><h1 id="hd" style="margin:16px 0 20px">You’re ${g.l ? "" : "a "}${g.l ? L[0] : "beginner"}</h1><p class="score"><span id="n">${still ? g.total : 0}</span><small> out of 100</small></p><div class="trail"><div class="bar"><i style="left:${g.total}%"></i></div><div class="names" aria-hidden="true">${LV.map((x, i) => `<span class="${i === g.l ? "on" : ""}">${x[0]}</span>`).join("")}</div></div>${why ? `<p class="note">${why}</p>` : ""}<p class="lead">${L[1]}</p><div class="row"><a class="btn" href="${L[3]}">${L[2]} <span aria-hidden="true">→</span></a><button class="link" id="copy">Copy my result</button><button class="link" id="again">Try again</button></div>`,
     "#hd"
   );
   if (!still) {
@@ -231,12 +233,12 @@ function result() {
   const miss = S.q.map((x, i) => [x, S.a[i]]).filter(([x, a]) => x.r && a !== 0);
   const links = [];
   for (const [k] of [...ts].reverse()) if (links.length < 3 && TOPICS[k][1] !== L[3]) links.push([k, TOPICS[k][1]]);
-  $("#after").innerHTML = `<section class="sec"><h2>Where you're strong, <em>and what to learn next</em></h2><div class="cols"><div>${ts
+  $("#after").innerHTML = `<section class="sec"><h2>Where you’re strong, and what to learn next</h2><div class="cols"><div>${ts
     .map(([k, p]) => `<div class="top"><strong>${TOPICS[k][0]}</strong><span>${Math.round(p * 100)}%</span><div class="t"><i style="width:${p * 100}%"></i></div></div>`)
     .join("")}</div><div class="next">${links
     .map(([k, u]) => `<a href="${u}"><span>${TOPICS[k][0]}<small>${Math.round((T[k].g / T[k].m) * 100) >= 80 ? "Go even deeper" : "One of your weaker topics"}</small></span><span aria-hidden="true">→</span></a>`)
     .join("")}</div></div></section>
- <section class="sec"><h2>${miss.length ? `${miss.length} to <em>look at again</em>` : "You missed <em>nothing</em>"}</h2><div style="margin-top:26px">${miss
+ <section class="sec"><h2>${miss.length ? `${miss.length} to look at again` : "You missed nothing"}</h2><div style="margin-top:26px">${miss
    .map(([x, a]) => {
      const q = byId[x.id];
      return `<details><summary>${esc(q.q)}</summary>${

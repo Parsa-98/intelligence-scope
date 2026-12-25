@@ -31,7 +31,7 @@ const cards = [
 <section class="tg-start" aria-labelledby="start-heading" data-walker-says="New to all this? The first card is where I started too.">
   <div class="shell">
     <div class="head">
-      <h2 id="start-heading">Where would you <em>like to start?</em></h2>
+      <h2 id="start-heading">Where would you like to start?</h2>
       <a class="all" href="/search">
         Browse all articles
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"></path></svg>
@@ -77,17 +77,14 @@ const cards = [
 
   h2 {
     margin: 0;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(2.4rem, 4.4vw, 3.9rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    font-size: var(--fs-page);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
     color: inherit;
   }
 
-  h2 em {
-    font-style: italic;
-  }
 
   .all {
     display: inline-flex;
@@ -130,11 +127,11 @@ const cards = [
 
   h3 {
     margin: 24px 0 12px;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(1.7rem, 2.4vw, 2.2rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
+    letter-spacing: 0;
     color: inherit;
   }
 
@@ -146,7 +143,7 @@ const cards = [
 
   .text {
     margin: 0;
-    font-size: 1.08rem;
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: var(--tg-mute);
   }

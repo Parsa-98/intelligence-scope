@@ -22,7 +22,7 @@ faq:
     a: "AGI stands for artificial general intelligence, a hypothetical system able to handle any intellectual task a person can, transferring competence between domains instead of being trained separately for each one. No agreed test exists for confirming a system has reached it, which is a large part of why the term gets used more confidently than it is understood."
   - q: "Has AGI already been achieved?"
     a: "No system in deployment today meets even a rough version of the definition, because current systems do not reliably transfer a skill learned in one domain to an unrelated one without retraining. Claims that AGI has arrived usually rely on a narrower, unstated definition than the one most people mean, such as passing a particular exam."
-  - q: "Why can't researchers agree on a test for AGI?"
+  - q: "Why can’t researchers agree on a test for AGI?"
     a: "Every proposed test runs into one of two problems: benchmark saturation, where models improve until they beat the test without clearly gaining the underlying capability, or contamination, where test material has leaked into training data and inflates the score. Because the test keeps failing, the definition it was meant to operationalise never gets settled either."
   - q: "When will AGI arrive?"
     a: "Nobody can answer this reliably, because predictions about when AGI arrives are downstream of an unresolved disagreement about what AGI actually is. Two people confidently naming different decades are often describing different events, not disagreeing about the timing of the same one."

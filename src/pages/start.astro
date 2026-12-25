@@ -154,8 +154,8 @@ const jsonld = {
   .test-box p {
     margin: 0;
     max-width: 34ch;
-    font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-read);
     line-height: 1.35;
     color: var(--navy);
   }
@@ -173,6 +173,8 @@ const jsonld = {
     text-decoration: none;
     white-space: nowrap;
     transition: background 0.18s ease;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
   }
 
   .btn:hover {
@@ -231,8 +233,9 @@ const jsonld = {
     border-radius: 50%;
     background: var(--navy);
     color: #fff;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-family: var(--font-head);
+    font-size: var(--fs-h3);
+    line-height: 1.24;
   }
 
   .step-body {
@@ -242,8 +245,8 @@ const jsonld = {
   }
 
   .step h3 {
-    font-size: 1.35rem;
-    line-height: 1.25;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
   }
 
   .step-link {
@@ -282,6 +285,8 @@ const jsonld = {
     margin-top: auto;
     padding-top: 1rem;
     color: var(--blue);
+    font-size: var(--fs-ui);
+    line-height: 1.3;
   }
 
   .jobs {
@@ -301,7 +306,9 @@ const jsonld = {
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--navy);
-    font-size: 0.9375rem;
+    font-weight: 600;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
     text-decoration: none;
     transition: border-color 0.16s ease, color 0.16s ease;
   }
@@ -313,7 +320,7 @@ const jsonld = {
 
   .after {
     margin: 2rem 0 0;
-    font-size: 1.0625rem;
+    font-size: var(--fs-body);
     color: var(--slate);
   }
 </style>

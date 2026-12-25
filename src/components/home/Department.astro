@@ -201,11 +201,10 @@ const d = dept;
   }
 
   .d-name {
-    font-family: var(--font-display);
-    line-height: 1.2;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--fs-h4);
+    line-height: 1.35;
   }
 
   .d-tag {
@@ -213,9 +212,9 @@ const d = dept;
     margin-left: auto;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: var(--fs-label);
+    line-height: 1.3;
     white-space: nowrap;
   }
 
@@ -332,8 +331,8 @@ const d = dept;
     align-items: center;
     gap: 0.5rem;
     padding: 0.32rem 0;
-    font-size: 0.8125rem;
-    line-height: 1.3;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: #4d6076;
   }
 
@@ -367,9 +366,9 @@ const d = dept;
     padding: 0.1rem 0.4rem;
     border-radius: 999px;
     background: #fdf0ef;
-    font-size: 0.625rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: var(--fs-label);
+    line-height: 1.3;
     color: #b4553f;
   }
 
@@ -414,8 +413,9 @@ const d = dept;
 
   .docs-n {
     margin-left: 0.2rem;
-    font-size: 0.6875rem;
     font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: #8d9db1;
   }
 
@@ -426,8 +426,9 @@ const d = dept;
     padding: 0.22rem 0.5rem;
     border-radius: 6px;
     background: #f2f5f9;
-    font-size: 0.6875rem;
     font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: #6b7c92;
   }
 
@@ -462,9 +463,9 @@ const d = dept;
     align-items: center;
     gap: 0.45rem;
     margin: 0 0 0.75rem;
-    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
+    font-size: var(--fs-label);
+    line-height: 1.3;
     color: var(--blue);
   }
 
@@ -514,14 +515,16 @@ const d = dept;
   }
 
   .j-label {
-    font-size: 0.8125rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: #3c4f66;
   }
 
   .j-status {
     margin-left: auto;
-    font-size: 0.6875rem;
     font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: var(--blue);
     white-space: nowrap;
   }
@@ -572,8 +575,9 @@ const d = dept;
     border: 1px solid #cfe3fa;
     border-radius: 999px;
     background: #fff;
-    font-size: 0.6875rem;
     font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: var(--blue);
     white-space: nowrap;
     animation: rise 0.5s ease both;
@@ -616,7 +620,8 @@ const d = dept;
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: #46596f;
   }
 
@@ -632,8 +637,9 @@ const d = dept;
     align-items: center;
     gap: 0.5rem;
     margin-top: 1rem;
-    font-size: 0.875rem;
     font-weight: 600;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
     text-decoration: none;
     color: var(--blue);
   }
@@ -666,9 +672,10 @@ const d = dept;
     border: 1px dashed #c4d5e8;
     border-radius: 9px;
     background: #fff;
-    font-family: var(--font-ui);
-    font-size: 0.8125rem;
+    font-family: var(--font-body);
     font-weight: 600;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
     color: #47617f;
     cursor: pointer;
     transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -687,8 +694,8 @@ const d = dept;
   }
 
   .add-plus {
-    font-size: 1rem;
     line-height: 1;
+    font-size: 1rem;
   }
 
   .dept[data-state="ai-enabled"] .add,
@@ -699,7 +706,8 @@ const d = dept;
 
   .d-state {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: var(--slate);
     text-align: center;
   }

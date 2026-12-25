@@ -29,7 +29,8 @@ const { items = [], heading = "Frequently asked questions" } = Astro.props;
   }
 
   .faq h2 {
-    font-size: 1.625rem;
+    font-size: var(--fs-h2);
+    line-height: 1.16;
   }
 
   .faq dl {
@@ -42,16 +43,16 @@ const { items = [], heading = "Frequently asked questions" } = Astro.props;
   }
 
   .faq dt {
-    font-family: var(--font-display);
-    font-size: 1.1875rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
     color: var(--navy);
   }
 
   .faq dd {
     margin: 0.6rem 0 0;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.7;
     color: #33465e;
   }

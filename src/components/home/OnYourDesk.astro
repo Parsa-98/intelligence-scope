@@ -13,7 +13,7 @@ const guides = [
 <section class="tg-desk" aria-labelledby="desk-heading" data-walker-says="Pick the job you did today and try it with AI.">
   <div class="shell grid">
     <div>
-      <h2 id="desk-heading">What’s on<br /><em>your desk?</em></h2>
+      <h2 id="desk-heading">What’s on<br />your desk?</h2>
       <p class="lede">
         Four jobs most people do every week. Each guide walks you from the
         first prompt to checking what comes back.
@@ -57,22 +57,19 @@ const guides = [
 
   h2 {
     margin: 0 0 18px;
-    font-family: var(--font-display);
+    font-family: var(--font-head);
     font-weight: 400;
-    font-size: clamp(2.6rem, 4.6vw, 3.9rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: var(--fs-page);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
     color: inherit;
   }
 
-  h2 em {
-    font-style: italic;
-  }
 
   .lede {
     max-width: 23em;
     margin: 0;
-    font-size: 1.1rem;
+    font-size: var(--fs-body);
     line-height: 1.55;
     color: var(--tg-mute);
   }
@@ -86,7 +83,7 @@ const guides = [
     margin: 28px 0 0;
     padding-top: 18px;
     border-top: 1px solid var(--tg-line);
-    font-size: 0.95rem;
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: var(--tg-mute);
   }
@@ -94,8 +91,8 @@ const guides = [
   .check a {
     display: block;
     margin-top: 4px;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
     color: var(--tg-ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -128,20 +125,28 @@ const guides = [
   }
 
   .list i {
-    font: italic 400 1.5rem var(--font-display);
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-style: normal;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
     color: var(--tg-kick);
   }
 
   .list strong {
     display: block;
-    font: 400 1.8rem/1.15 var(--font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: 1.24;
+    letter-spacing: 0;
   }
 
   .list small {
     display: block;
     margin-top: 7px;
-    font-size: 1rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: var(--tg-mute);
   }
 
@@ -175,7 +180,8 @@ const guides = [
     }
 
     .list strong {
-      font-size: 1.5rem;
+      font-size: var(--fs-h3);
+      line-height: 1.24;
     }
   }
 </style>

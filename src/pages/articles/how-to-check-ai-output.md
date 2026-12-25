@@ -181,7 +181,7 @@ Your version isn't always the right one, either. Sometimes the AI catches someth
 
 You don't need to do this every day. Do it when you build the workflow, when you change the prompt or the AI tool, and when the work is high risk.
 
-## Can you check AI output if you don't know the topic?
+## Can you check AI output if you don’t know the topic?
 
 Yes, partly. Without being an expert, you can still check AI output for 4 things:
 

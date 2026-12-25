@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
-title: "What Is Artificial Intelligence? A Beginner's Guide to How AI Works"
+title: "What Is Artificial Intelligence? A Beginner’s Guide to How AI Works"
 short: "What is AI"
 description: "Half of Americans have now used an AI chatbot. Here is what artificial intelligence actually is, in plain English, and the one distinction that makes headlines readable."
 cluster: "AI Basics"
