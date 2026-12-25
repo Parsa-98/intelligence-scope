@@ -27,7 +27,6 @@
 .gl-more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.3,1)}.gl-more>div{overflow:hidden;min-height:0;padding-left:32px}
 .gl-js>div .gl-steps>li:not(.on) .gl-more{grid-template-rows:0fr}.gl-js>div .gl-steps>li:not(.on) .gl-more>div{visibility:hidden}
 .gl-more ul{margin:14px 0 0;padding:0;list-style:none}.gl-more li{position:relative;margin:0 0 7px;padding-left:20px}.gl-more li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--gl-red)}
-.gl-ex{margin:14px 0 6px;padding-top:12px;border-top:1px solid #94a99a88;color:var(--gl-mute)}.gl-ex strong{color:var(--gl-ink)}
 .gl-link{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-weight:600;color:var(--gl-ink);text-decoration:none}.gl-link:hover{color:var(--gl-kick)}.gl-link svg{width:20px;height:12px;transition:transform .2s}.gl-link:hover svg{transform:translateX(4px)}
 @media(max-width:900px){.gl-grid{grid-template-columns:minmax(0,1fr)}.gl-art{position:static;width:100%;max-width:520px;margin:0 auto}.gl-nm{font-size:30px}.gl-no{font-size:24px}.gl-steps>li{padding:16px 14px}.gl-top{text-align:left}}
 @media(prefers-reduced-motion:reduce){.gl *{transition:none!important}}
@@ -46,7 +45,6 @@
 <p class="gl-short">We gather the best sources on one AI question.</p>
 <div class="gl-more"><div>
 <ul><li>Official documentation from the AI company</li><li>Research papers and independent benchmarks</li><li>Real prompts, with the answers they gave</li></ul>
-<p class="gl-ex"><strong>Example:</strong> We ask, “Can AI summarise a 50-page report?” Then we collect what the AI company says, what researchers found and some real summaries.</p>
 </div></div>
 </li>
 <li>
@@ -54,7 +52,6 @@
 <p class="gl-short">We check if each claim is reliable and up to date.</p>
 <div class="gl-more"><div>
 <ul><li>Which AI model and version was tested?</li><li>Who ran the test: the AI company or someone independent?</li><li>Is the source real, or did an AI invent it?</li></ul>
-<p class="gl-ex"><strong>Example:</strong> A test of an old model can’t tell us how well today’s model summarises a report.</p>
 </div></div>
 </li>
 <li>
@@ -62,7 +59,6 @@
 <p class="gl-short">We work out what the results mean, and what they don’t prove.</p>
 <div class="gl-more"><div>
 <ul><li>What the benchmark measured, and what it left out</li><li>Where the model fails, for example with hallucinations</li><li>Whether a different prompt could change the result</li></ul>
-<p class="gl-ex"><strong>Example:</strong> A high score on short texts doesn’t prove that the model can handle 50 pages.</p>
 </div></div>
 </li>
 <li>
@@ -70,7 +66,6 @@
 <p class="gl-short">We turn what we learned into steps you can follow.</p>
 <div class="gl-more"><div>
 <ul><li>A prompt you can copy</li><li>A simple way to check the AI output</li><li>The parts a person should still do</li></ul>
-<p class="gl-ex"><strong>Example:</strong> Ask AI to summarise one chapter at a time. Then check every number against the report.</p>
 </div></div>
 </li>
 <li>
@@ -78,7 +73,6 @@
 <p class="gl-short">We test the guide with a real AI tool and improve it.</p>
 <div class="gl-more"><div>
 <ul><li>We run the same prompt more than once, because answers can change</li><li>We compare the AI output with work done by a person</li><li>We update the guide when a new model changes the result</li></ul>
-<p class="gl-ex"><strong>Example:</strong> When a new model comes out, we try the same report again. Then the loop starts over.</p>
 </div></div>
 </li>
 </ol>
