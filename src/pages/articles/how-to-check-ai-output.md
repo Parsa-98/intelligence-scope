@@ -42,7 +42,7 @@ To check AI output, find the claims that could be wrong and compare them with th
 
 ## Why do AI hallucinations look so convincing?
 
-AI hallucinations look convincing because AI tools write by predicting likely words. A made up answer can be as smooth as a true one, so good grammar and a confident tone tell you nothing about accuracy. Our guide explains [how AI tools produce text](/articles/how-language-models-work).
+AI hallucinations look convincing because AI tools write by predicting likely words. A made up answer can be as smooth as a true one, so good grammar and a confident tone tell you nothing about accuracy. Our guide explains [how AI tools produce text](/articles/how-language-models-work/).
 
 The harder problem is us. In a [2026 study by Marcoccia, Quattrociocchi and Capraro](https://arxiv.org/abs/2607.13562), people were asked difficult questions about small details in films. The researchers chose questions the AI usually got wrong. Without AI, people said "I don't know" 44% of the time. With AI advice in front of them, that fell to 3%.
 
@@ -113,7 +113,7 @@ Here's an example we caught while writing this page. News stories about the film
 
 Then we opened [the paper](https://arxiv.org/abs/2607.13562). The accuracy figures combine 3 of its experiments. The confidence figures come from only one, and they're average scores on a scale from 0 to 100, not a share of people. The numbers were real. The sentence joining them left that out.
 
-Checking an AI search result and short on time? Use our [quick citation check](/articles/ai-search-engines-explained#how-to-check-an-ai-answer-in-thirty-seconds).
+Checking an AI search result and short on time? Use our [quick citation check](/articles/ai-search-engines-explained/#how-to-check-an-ai-answer-in-thirty-seconds).
 
 ## What should you check in each type of AI output?
 
@@ -266,4 +266,4 @@ Keep this card next to your screen:
 
 <p class="download"><a href="/downloads/thinking-gravity-ai-checking-card.pdf" download>Download the AI checking card (PDF)</a></p>
 
-Ready to use this on real work? Try it with our guides to [using AI at work](/use-ai/work) and [using AI for marketing](/use-ai/marketing).
+Ready to use this on real work? Try it with our guides to [using AI at work](/use-ai/work/) and [using AI for marketing](/use-ai/marketing/).

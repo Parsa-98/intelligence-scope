@@ -1,9 +1,13 @@
 ---
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
+import Byline from "../components/Byline.astro";
 import { crumbsFor } from "../data/site.js";
 import Arrow from "../components/Arrow.astro";
-import { bySlug, formatDate } from "../lib/posts.js";
+import EndLinks from "../components/EndLinks.astro";
+// Loaded when the page renders, not when this file loads: posts.js reads every
+// content page, and a page that uses this layout must finish loading first.
+const { bySlug, formatDate } = await import("../lib/posts.js");
 
 const {
   title,
@@ -48,9 +52,9 @@ const graph = {
   image: new URL(image, site).href,
   datePublished: updated,
   dateModified: updated,
-  author: { "@type": "Organization", name: "Thinking Gravity" },
+  author: { "@type": "Person", name: "Parsa Abbasi", url: new URL("/about/", site).href },
   publisher: { "@id": new URL("/#organization", site).href },
-  mainEntityOfPage: new URL(here || "/", site).href,
+  mainEntityOfPage: new URL(here + "/", site).href,
   articleSection: "Use AI",
   keywords,
 };
@@ -83,7 +87,7 @@ const jsonld = faq.length
       <p class="eyebrow">{eyebrow}</p>
       <h1>{heading}</h1>
       <p class="lede">{lede}</p>
-      <p class="stamp">Reviewed {formatDate(updated)}</p>
+      <p class="stamp"><Byline /> <span class="sep" aria-hidden="true">&middot;</span> Reviewed {formatDate(updated)}</p>
     </div>
 
     <figure class="head-art">
@@ -101,6 +105,7 @@ const jsonld = faq.length
 
     <div class="prose">
       <slot />
+      <EndLinks />
     </div>
   </section>
 
@@ -176,7 +181,7 @@ const jsonld = faq.length
     margin: 1.4rem 0 0;
     font-size: var(--fs-small);
     line-height: 1.5;
-    color: #8b9bad;
+    color: #7f948a;
   }
 
   .head-art img {
@@ -236,7 +241,7 @@ const jsonld = faq.length
     padding: 0.6rem 0;
     font-size: var(--fs-body);
     line-height: 1.4;
-    color: #46596f;
+    color: #39564e;
     text-decoration: none;
   }
 

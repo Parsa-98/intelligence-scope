@@ -27,7 +27,7 @@ import Logo from "./Logo.astro";
           class="form"
           name="newsletter"
           method="POST"
-          action="/thanks"
+          action="/thanks/"
           data-netlify="true"
           data-netlify-honeypot="company"
         >
@@ -89,9 +89,10 @@ import Logo from "./Logo.astro";
     gap: 2rem;
     align-items: center;
     padding: 3rem 2rem;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+    border: 1px solid #94a99a88;
+    border-radius: 4px;
+    background: #fff6df; /* the card colour of the homepage sections */
+    color: #083f34;
   }
 
   @media (min-width: 900px) {
@@ -120,6 +121,7 @@ import Logo from "./Logo.astro";
   }
 
   h2 {
+    color: #083f34;
     margin: 1.5rem 0 0;
     font-size: var(--fs-h2);
     line-height: 1.16;
@@ -128,7 +130,7 @@ import Logo from "./Logo.astro";
   .sub {
     margin: 0.9rem 0 0;
     font-size: var(--fs-body);
-    color: var(--slate);
+    color: #39564e;
   }
 
   .form {
@@ -143,22 +145,22 @@ import Logo from "./Logo.astro";
     min-width: 0;
     height: 58px;
     padding: 0 1.15rem;
-    border: 1px solid #d8e2ee;
-    border-radius: 9px;
+    border: 1.5px solid #94a99a;
+    border-radius: 999px;
     background: #fff;
     font-family: var(--font-body);
     font-weight: 600;
     font-size: var(--fs-ui);
     line-height: 1.3;
-    color: var(--navy);
+    color: #083f34;
   }
 
   input::placeholder {
-    color: #9aa8b8;
+    color: #6b8178;
   }
 
   input:focus {
-    outline: 2px solid var(--blue);
+    outline: 3px solid #c8372d;
     outline-offset: 1px;
     border-color: transparent;
   }
@@ -171,8 +173,8 @@ import Logo from "./Logo.astro";
     height: 58px;
     padding: 0 1.75rem;
     border: 0;
-    border-radius: 9px;
-    background: var(--blue);
+    border-radius: 999px;
+    background: #07513f;
     color: #fff;
     font-family: var(--font-body);
     font-weight: 600;
@@ -183,7 +185,7 @@ import Logo from "./Logo.astro";
   }
 
   button:hover {
-    background: var(--blue-dark);
+    background: #0a634d;
   }
 
   button svg {
@@ -203,14 +205,14 @@ import Logo from "./Logo.astro";
     margin: 1.35rem 0 0;
     font-size: var(--fs-small);
     line-height: 1.5;
-    color: var(--slate);
+    color: #39564e;
   }
 
   .note svg {
     width: 21px;
     height: 21px;
     flex: none;
-    color: #8fa3ba;
+    color: #6b8178;
   }
 
   .visually-hidden {

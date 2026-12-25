@@ -134,11 +134,11 @@ AI projects move scope more than ordinary software does, because you frequently 
 
 Four questions separate the firms who have shipped this work from the ones who have sold it.
 
-**"What is your evaluation set, and who builds it?"** A real answer describes a fixed collection of representative cases with known good outputs, built early, and kept away from whoever is tuning the system. A vague answer about testing and QA means the project's progress will be demonstrated through demos, which is the same as not being measured. Our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated) covers why this matters more than any benchmark.
+**"What is your evaluation set, and who builds it?"** A real answer describes a fixed collection of representative cases with known good outputs, built early, and kept away from whoever is tuning the system. A vague answer about testing and QA means the project's progress will be demonstrated through demos, which is the same as not being measured. Our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers why this matters more than any benchmark.
 
-**"What will you do when the model is not the problem?"** Most failures in production come from retrieval, data quality and process, not from the model. A partner who cannot discuss [retrieval augmented generation](/articles/retrieval-augmented-generation) in specifics is a partner who will reach for a bigger model when the answer is better data.
+**"What will you do when the model is not the problem?"** Most failures in production come from retrieval, data quality and process, not from the model. A partner who cannot discuss [retrieval augmented generation](/articles/retrieval-augmented-generation/) in specifics is a partner who will reach for a bigger model when the answer is better data.
 
-**"Which model would you use, and what would change your mind?"** The answer should include a cost argument, and it should reference more than one vendor. Our roundup of [large language models worth running in production](/best/best-large-language-models) sets out how far apart the options are on price for the same job. A partner who has not thought about that is about to spend your budget on defaults.
+**"Which model would you use, and what would change your mind?"** The answer should include a cost argument, and it should reference more than one vendor. Our roundup of [large language models worth running in production](/best/best-large-language-models/) sets out how far apart the options are on price for the same job. A partner who has not thought about that is about to spend your budget on defaults.
 
 **"Show me a project that went badly."** Every firm with real delivery history has one. The ones who answer this well describe what they misjudged and what they changed. The ones who cannot are either very new or not telling you the truth, and both are useful things to learn in a first meeting.
 
@@ -156,4 +156,4 @@ Whoever builds the system, keep the measurement.
 
 Own the evaluation set. Own the definition of a good answer. Own the dashboard that says whether the thing is working this month. It is a small amount of work, it is the cheapest insurance available in this market, and it is the difference between the seven per cent who can demonstrate a return and the half who cannot.
 
-If you take one thing from this page, take that. The partner you choose matters considerably less than whether you can tell, six months in, that you chose correctly. For where to start once the system is live, our [operations guide](/use-ai/operations) covers the day to day of running AI inside a working team.
+If you take one thing from this page, take that. The partner you choose matters considerably less than whether you can tell, six months in, that you chose correctly. For where to start once the system is live, our [operations guide](/use-ai/operations/) covers the day to day of running AI inside a working team.

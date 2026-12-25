@@ -3,12 +3,12 @@
 // The site's sections. Every page names the one it belongs to (or none), and
 // the menu, breadcrumbs and search labels all read their names from here.
 export const sections = {
-  start: { label: "Start Here", href: "/start" },
-  learn: { label: "Learn", href: "/learn" },
-  "use-ai": { label: "Use AI", href: "/use-ai" },
-  best: { label: "Best Picks", href: "/best" },
-  news: { label: "AI News", href: "/news" },
-  about: { label: "About", href: "/about" },
+  start: { label: "Start Here", href: "/#start" },
+  learn: { label: "Learn", href: "/learn/" },
+  "use-ai": { label: "Use AI", href: "/use-ai/" },
+  best: { label: "Best Picks", href: "/best/" },
+  news: { label: "AI News", href: "/news/" },
+  about: { label: "About", href: "/about/" },
 };
 
 /** The section an /articles/ page belongs to: Learn, except the checking article. */
@@ -38,29 +38,29 @@ export const footerSections = [
   {
     heading: "Explore",
     links: [
-      { label: "Start Here", href: "/start" },
-      { label: "AI Skills Test", href: "/ai-skills-test" },
-      { label: "Learn", href: "/learn" },
-      { label: "Use AI", href: "/use-ai" },
-      { label: "Best Picks", href: "/best" },
-      { label: "AI News", href: "/news" },
+      { label: "Start Here", href: "/#start" },
+      { label: "AI Skills Test", href: "/ai-skills-test/" },
+      { label: "Learn", href: "/learn/" },
+      { label: "Use AI", href: "/use-ai/" },
+      { label: "Best Picks", href: "/best/" },
+      { label: "AI News", href: "/news/" },
     ],
   },
   {
     heading: "About",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Editorial Policy", href: "/editorial-policy" },
-      { label: "Write for Us", href: "/write-for-us" },
-      { label: "Contact", href: "/contact" },
+      { label: "About", href: "/about/" },
+      { label: "Editorial Policy", href: "/editorial-policy/" },
+      { label: "Write for Us", href: "/write-for-us/" },
+      { label: "Contact", href: "/contact/" },
     ],
   },
   {
     heading: "Legal",
     links: [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms of Use", href: "/terms-of-use" },
-      { label: "Cookie Policy", href: "/cookie-policy" },
+      { label: "Privacy Policy", href: "/privacy-policy/" },
+      { label: "Terms of Use", href: "/terms-of-use/" },
+      { label: "Cookie Policy", href: "/cookie-policy/" },
     ],
   },
 ];

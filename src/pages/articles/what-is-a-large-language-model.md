@@ -55,7 +55,7 @@ Two things in that picture explain a great deal.
 
 **It does not read words.** It reads **tokens**, which are word fragments. Common words are one token; a rare name might be three. This is why models sometimes miscount letters in a word, and why two providers charging the same price per token can still produce different bills for the same text.
 
-**It never plans the sentence.** It produces one token, then reconsiders everything, then produces the next. The apparent coherence of a long answer is the accumulated effect of many local decisions, not a plan being executed. [How large language models actually work](/articles/how-language-models-work) covers the attention mechanism that makes those local decisions so well informed.
+**It never plans the sentence.** It produces one token, then reconsiders everything, then produces the next. The apparent coherence of a long answer is the accumulated effect of many local decisions, not a plan being executed. [How large language models actually work](/articles/how-language-models-work/) covers the attention mechanism that makes those local decisions so well informed.
 
 The architecture underneath is the transformer, introduced in the 2017 paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Nearly every model you have heard of descends from it.
 
@@ -77,7 +77,7 @@ Three comparisons clear up most of the remaining confusion.
 
 ## Four limits that follow from the mechanism
 
-**It makes things up, and the mechanism guarantees it.** The model produces likely text. A well-formed fabricated citation is extremely likely text. Grounding it in real sources through [retrieval](/articles/retrieval-augmented-generation) helps a great deal, and the pull toward fluent plausibility never entirely goes away.
+**It makes things up, and the mechanism guarantees it.** The model produces likely text. A well-formed fabricated citation is extremely likely text. Grounding it in real sources through [retrieval](/articles/retrieval-augmented-generation/) helps a great deal, and the pull toward fluent plausibility never entirely goes away.
 
 **Its knowledge has an end date.** Training finished at a point in time. Anything after that is unknown unless the system can search. Ask about last week and a model without search access will either say so or guess confidently.
 
@@ -112,8 +112,8 @@ Context is also how these models are billed. Providers charge per token, separat
   <figcaption>From twenty eight cents to fifty dollars for the same million tokens. The capability gap between the top and the bottom is real, and it is nowhere near that wide.</figcaption>
 </figure>
 
-If you are choosing between them for real work, [which model to use and what it costs](/best/best-large-language-models) takes that comparison apart properly.
+If you are choosing between them for real work, [which model to use and what it costs](/best/best-large-language-models/) takes that comparison apart properly.
 
 ---
 
-For the mechanism underneath, read [how large language models actually work](/articles/how-language-models-work). If you want to know why some models now pause and work through a problem before answering, [reasoning models](/articles/how-reasoning-models-work) are a separate development worth understanding.
+For the mechanism underneath, read [how large language models actually work](/articles/how-language-models-work/). If you want to know why some models now pause and work through a problem before answering, [reasoning models](/articles/how-reasoning-models-work/) are a separate development worth understanding.

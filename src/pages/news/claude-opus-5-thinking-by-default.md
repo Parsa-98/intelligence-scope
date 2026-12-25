@@ -69,11 +69,11 @@ Two things are worth holding on to.
 
 **A 96% on SWE-bench Verified does not mean 96% of your bugs.** Benchmark suites are curated. The tasks are well specified, the repositories are public, and the evaluation is automated. Your codebase is none of those things. Treat the score as evidence that a category of work got easier, not as a completion rate you can plan against.
 
-The number that should get more attention is Zapier AutomationBench at 26.0%. That benchmark is closer to what a business actually wants from an agent, and the best available model gets roughly a quarter of it right. Read alongside the headline scores, that is a useful corrective. For more on why these evaluations behave this way, our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated) covers what benchmark scores can and cannot support.
+The number that should get more attention is Zapier AutomationBench at 26.0%. That benchmark is closer to what a business actually wants from an agent, and the best available model gets roughly a quarter of it right. Read alongside the headline scores, that is a useful corrective. For more on why these evaluations behave this way, our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers what benchmark scores can and cannot support.
 
 ## What to do about it
 
-If you run anything agentic, test it. The reported gains are concentrated exactly where agent products live, and a 15 point jump on computer use is the difference between a demo and a feature. [How AI agents work](/articles/how-ai-agents-work) explains the loop these benchmarks are exercising.
+If you run anything agentic, test it. The reported gains are concentrated exactly where agent products live, and a 15 point jump on computer use is the difference between a demo and a feature. [How AI agents work](/articles/how-ai-agents-work/) explains the loop these benchmarks are exercising.
 
 If you run single turn generation, check your costs before and after. Default thinking is a sensible default for hard problems and a waste on "rewrite this paragraph". The `effort` parameter exists for that reason and it is now the parameter that decides your unit economics.
 

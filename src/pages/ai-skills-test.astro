@@ -10,7 +10,7 @@ const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "WebPage",
   name: "AI Skills Test: What’s Your AI Level?",
-  url: new URL("/ai-skills-test", site).href,
+  url: new URL("/ai-skills-test/", site).href,
 };
 ---
 
@@ -19,7 +19,7 @@ const jsonld = {
   description="Take a free AI skills test. Answer 40 questions to find out if you're a beginner, AI literate, AI fluent or AI native, and what to learn next."
   keywords="AI skills test, AI level test, AI literacy test, AI fluency, AI native"
   activeNav="start"
-  crumbs={crumbsFor("start", "AI Skills Test")}
+  crumbs={crumbsFor("", "AI Skills Test")}
   jsonld={jsonld}
 >
   <div class="tg-test" id="ai-test">

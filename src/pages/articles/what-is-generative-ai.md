@@ -49,15 +49,15 @@ A **discriminative** model learns the boundary between categories. Given an inpu
 
 A **generative** model learns the shape of the data itself. It builds an internal account of what typical examples look like, which is what lets it be asked for new ones.
 
-Learning a boundary is far easier than learning the whole distribution. That is why generative models arrived later and why they need so much more data and compute to train. [What machine learning is](/articles/what-is-machine-learning) covers the training process both kinds share.
+Learning a boundary is far easier than learning the whole distribution. That is why generative models arrived later and why they need so much more data and compute to train. [What machine learning is](/articles/what-is-machine-learning/) covers the training process both kinds share.
 
 ## The three families you will encounter
 
-**Language models** predict the next token in a sequence. Trained on enormous quantities of text, they can continue any prompt, which turns out to cover summarising, translating, drafting, answering and coding. All of it is the same operation underneath. [What a large language model is](/articles/what-is-a-large-language-model) takes that apart.
+**Language models** predict the next token in a sequence. Trained on enormous quantities of text, they can continue any prompt, which turns out to cover summarising, translating, drafting, answering and coding. All of it is the same operation underneath. [What a large language model is](/articles/what-is-a-large-language-model/) takes that apart.
 
 **Diffusion models** generate images, by an unusual route. During training the model watches images being progressively destroyed by added noise, and learns to reverse each step. To generate, you hand it pure noise and let it undo the damage repeatedly until an image appears. The prompt steers which direction the undoing takes.
 
-**Multimodal models** handle more than one kind of data in a shared representation, so text can describe an image or an image can be reasoned about in words. [How multimodal AI works](/articles/how-multimodal-ai-works) explains how three unrelated kinds of input end up in the same space.
+**Multimodal models** handle more than one kind of data in a shared representation, so text can describe an image or an image can be reasoned about in words. [How multimodal AI works](/articles/how-multimodal-ai-works/) explains how three unrelated kinds of input end up in the same space.
 
 | Family | Produces | Trained by |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ None of these are bugs somebody forgot to fix. They follow from how the thing wo
 - **Sameness.** Sampling from the middle of a distribution produces competent, average output. Distinctive results take deliberate effort.
 - **Copyright.** Training material includes copyrighted work, and the legal position varies by country and is still being argued.
 
-Retrieval is the main practical answer to the first one: give the model the actual source text at the moment of asking, rather than relying on what it absorbed in training. [Retrieval augmented generation](/articles/retrieval-augmented-generation) explains how that works.
+Retrieval is the main practical answer to the first one: give the model the actual source text at the moment of asking, rather than relying on what it absorbed in training. [Retrieval augmented generation](/articles/retrieval-augmented-generation/) explains how that works.
 
 ## Where it genuinely helps
 
@@ -103,4 +103,4 @@ First drafts. Summaries of documents you will still skim. Code you will review a
 
 ---
 
-For the mechanics underneath the text side, read [how large language models actually work](/articles/how-language-models-work). If you would rather start using it, the [creative guide](/use-ai/create) is written for exactly that.
+For the mechanics underneath the text side, read [how large language models actually work](/articles/how-language-models-work/). If you would rather start using it, the [creative guide](/use-ai/create/) is written for exactly that.

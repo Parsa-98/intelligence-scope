@@ -42,7 +42,7 @@ This piece is about the third one, which is the least understood and, as of this
 
 ## What fine tuning actually changes
 
-A trained model is a very large set of numbers, called weights, that were settled during training and then frozen. When you use the model, nothing about those numbers changes. That is [inference](/articles/what-is-machine-learning), and it is the same operation every time.
+A trained model is a very large set of numbers, called weights, that were settled during training and then frozen. When you use the model, nothing about those numbers changes. That is [inference](/articles/what-is-machine-learning/), and it is the same operation every time.
 
 Fine tuning unfreezes them.
 
@@ -72,7 +72,7 @@ The honest split is narrower than the marketing.
 
 This is the single most common expensive mistake in the field. A team wants the model to know their product, fine tunes it on their help centre, and ships something that confidently invents features in the house style.
 
-For knowledge, [retrieval augmented generation](/articles/retrieval-augmented-generation) is the correct tool, because it puts the actual text in front of the model at the moment of answering rather than hoping it absorbed it months ago.
+For knowledge, [retrieval augmented generation](/articles/retrieval-augmented-generation/) is the correct tool, because it puts the actual text in front of the model at the moment of answering rather than hoping it absorbed it months ago.
 
 | | Prompting | Retrieval | Fine tuning |
 | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ There is a commercial reading too, and it is worth stating rather than pretendin
 
 It did not die. It relocated.
 
-**Open weight models.** If you can download the weights, nobody can withdraw your ability to tune them. This is the strongest practical argument for the open weight ecosystem, and it is a different argument from the usual one about cost. [What open source AI actually means](/articles/what-open-source-ai-means) covers what "open" does and does not include here, because the distinction matters a great deal when your tuning pipeline depends on it.
+**Open weight models.** If you can download the weights, nobody can withdraw your ability to tune them. This is the strongest practical argument for the open weight ecosystem, and it is a different argument from the usual one about cost. [What open source AI actually means](/articles/what-open-source-ai-means/) covers what "open" does and does not include here, because the distinction matters a great deal when your tuning pipeline depends on it.
 
 **Enterprise platforms.** Google's tuning capability lives on in its enterprise agent platform rather than the developer API. Cloud providers offer tuning for hosted open weight models. The capability is intact; the entry requirements went up.
 
@@ -124,7 +124,7 @@ It did not die. It relocated.
 
 Work left to right across that first diagram, and only move when the current step has actually failed.
 
-**Start with the prompt, and measure.** Most reported fine tuning needs turn out to be an instruction that was never written clearly. Before anything else, build a small evaluation set of real cases with known good answers, because without it you cannot tell whether a change helped. [How AI models are evaluated](/articles/how-ai-models-are-evaluated) covers building one.
+**Start with the prompt, and measure.** Most reported fine tuning needs turn out to be an instruction that was never written clearly. Before anything else, build a small evaluation set of real cases with known good answers, because without it you cannot tell whether a change helped. [How AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers building one.
 
 **If the problem is missing knowledge, use retrieval.** No amount of tuning fixes a model that has never seen your data, and retrieval has the enormous advantage that updating your documents updates your answers immediately.
 
@@ -132,4 +132,4 @@ Work left to right across that first diagram, and only move when the current ste
 
 **Then check you can still get it.** On a hosted API, probably not any more. On open weights, yes, and you should cost the hosting before you start rather than after.
 
-The general lesson outlives the specific story. A capability that depends on one vendor continuing to offer it is a capability you are renting, and the terms can change with three months of notice on a documentation page. That applies to fine tuning today and to something else next year, which is worth remembering when you next read a [model comparison](/best/best-large-language-models) and choose where to build.
+The general lesson outlives the specific story. A capability that depends on one vendor continuing to offer it is a capability you are renting, and the terms can change with three months of notice on a documentation page. That applies to fine tuning today and to something else next year, which is worth remembering when you next read a [model comparison](/best/best-large-language-models/) and choose where to build.

@@ -11,7 +11,8 @@
 
 const collect = (modules) =>
   Object.values(modules)
-    .map((m) => ({ ...m.frontmatter, url: m.url }))
+    // every address ends with a slash, like the canonical tags and the sitemap
+    .map((m) => ({ ...m.frontmatter, url: m.url && m.url.replace(/\/?$/, "/") }))
     .filter((p) => p.title && !p.draft)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -22,7 +23,7 @@ export const posts = collect(
 );
 
 export const byCluster = (cluster) => posts.filter((p) => p.cluster === cluster);
-export const bySlug = (slug) => posts.find((p) => p.url?.endsWith("/" + slug));
+export const bySlug = (slug) => posts.find((p) => p.url?.endsWith("/" + slug + "/"));
 export const latest = (n = 6) => posts.slice(0, n);
 
 /** Articles related to `post`: same cluster first, then anything recent. */

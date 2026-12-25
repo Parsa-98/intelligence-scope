@@ -93,4 +93,4 @@ That is the kind of detail that gets lost in a headline and then costs somebody 
 
 Regulation moves slower than the technology it regulates, which is exactly why the dates keep moving. What has not changed is the direction: systems that make consequential decisions about people are going to have to explain themselves. The date that happens is now December 2027.
 
-If you are working out whether any of this touches what you are building, [how AI models are evaluated](/articles/how-ai-models-are-evaluated) covers the documentation problem underneath the compliance one, and [what artificial intelligence actually covers](/articles/what-is-artificial-intelligence) is the place to start if the definitions in the Act are new to you.
+If you are working out whether any of this touches what you are building, [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers the documentation problem underneath the compliance one, and [what artificial intelligence actually covers](/articles/what-is-artificial-intelligence/) is the place to start if the definitions in the Act are new to you.

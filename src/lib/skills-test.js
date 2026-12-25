@@ -27,19 +27,19 @@ export const RING_LINES = [
 ];
 
 export const TOPICS = {
-  use: ["Using AI well", "/use-ai/work"],
-  check: ["Checking AI output", "/articles/how-to-check-ai-output"],
-  how: ["How AI works", "/articles/how-language-models-work"],
-  sys: ["AI systems and agents", "/articles/how-ai-agents-work"],
-  safe: ["Safety and privacy", "/news/prompt-injection-still-breaks-ai-agents"],
+  use: ["Using AI well", "/use-ai/work/"],
+  check: ["Checking AI output", "/articles/how-to-check-ai-output/"],
+  how: ["How AI works", "/articles/how-language-models-work/"],
+  sys: ["AI systems and agents", "/articles/how-ai-agents-work/"],
+  safe: ["Safety and privacy", "/news/prompt-injection-still-breaks-ai-agents/"],
 };
 
 // name, text, button label, button link
 export const LV = [
-  ["Beginner", "You're at the start, and that's a good place to be. You don't need technical knowledge. Learn the few basic ideas first, then try AI on one small task.", "Start with step 1", "/start"],
-  ["AI literate", "You know the basics and can use AI for simple tasks. Your next step is trust: knowing which answers you can use and which you need to check.", "Learn to check AI output", "/articles/how-to-check-ai-output"],
-  ["AI fluent", "You understand AI and you know how to get good results. Now move from single prompts to work you can repeat in your own job.", "Choose the guide for your job", "/use-ai#by-job"],
-  ["AI native", "AI is part of how you work. You know how it works, you test it, and you know what to keep for yourself. Now improve one process, and help someone else learn.", "Improve your workflows", "/use-ai/operations"],
+  ["Beginner", "You're at the start, and that's a good place to be. You don't need technical knowledge. Learn the few basic ideas first, then try AI on one small task.", "Start with the basics", "/learn/"],
+  ["AI literate", "You know the basics and can use AI for simple tasks. Your next step is trust: knowing which answers you can use and which you need to check.", "Learn to check AI output", "/articles/how-to-check-ai-output/"],
+  ["AI fluent", "You understand AI and you know how to get good results. Now move from single prompts to work you can repeat in your own job.", "Choose the guide for your job", "/use-ai/#by-job"],
+  ["AI native", "AI is part of how you work. You know how it works, you test it, and you know what to keep for yourself. Now improve one process, and help someone else learn.", "Improve your workflows", "/use-ai/operations/"],
 ];
 
 export const shuffle = (a, rnd = Math.random) => {

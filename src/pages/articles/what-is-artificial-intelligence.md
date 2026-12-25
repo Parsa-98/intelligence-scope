@@ -61,7 +61,7 @@ Most of what people know, they cannot state. You recognise a friend's face in a 
 
 Machine learning removed the requirement. Instead of stating the rule, you supply examples and let the system find the pattern for itself. Show it enough labelled photographs and it works out what separates a cat from a dog, without anyone ever articulating the difference.
 
-That is the entire conceptual leap. Everything since has been scale and architecture. [What machine learning is](/articles/what-is-machine-learning) takes that mechanism apart properly.
+That is the entire conceptual leap. Everything since has been scale and architecture. [What machine learning is](/articles/what-is-machine-learning/) takes that mechanism apart properly.
 
 ## What "learning" means here, and what it does not
 
@@ -85,7 +85,7 @@ Almost every AI system in the world today is **narrow AI**: capable inside a def
   <figcaption>The first three lines are ordinary products you can buy today. The fourth is the research problem, and nothing on the market is close to it.</figcaption>
 </figure>
 
-**Artificial general intelligence**, or AGI, describes a system that could carry competence across arbitrary domains the way a person does. It does not exist. Researchers disagree sharply about whether current methods lead there at all. When you see a confident prediction of an arrival date, notice that the confidence cannot be coming from a measurement, because nobody has agreed on how you would test for it. [What AGI is, and why the definition keeps moving](/articles/what-is-agi) covers that argument.
+**Artificial general intelligence**, or AGI, describes a system that could carry competence across arbitrary domains the way a person does. It does not exist. Researchers disagree sharply about whether current methods lead there at all. When you see a confident prediction of an arrival date, notice that the confidence cannot be coming from a measurement, because nobody has agreed on how you would test for it. [What AGI is, and why the definition keeps moving](/articles/what-is-agi/) covers that argument.
 
 > The gap between "performs impressively on a task" and "understands the task" is where most public confusion about AI lives. A system can do the first without the second, and today's systems routinely do.
 
@@ -108,7 +108,7 @@ Three things changed, none of them a single breakthrough.
 
 The result is that capability now scales fairly predictably with resources invested. That is unusual in research, and it is why the field moves in visible jumps rather than gradual increments. It is also why the money arrived: according to [Stanford's 2026 AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report), global private investment in AI reached $344.66 billion in 2025, more than double the year before.
 
-Whether that spending produces a return is a separate question, and [the 2026 AI Index numbers](/news/ai-index-2026-what-the-numbers-say) treat it at length.
+Whether that spending produces a return is a separate question, and [the 2026 AI Index numbers](/news/ai-index-2026-what-the-numbers-say/) treat it at length.
 
 ## Three things to carry into any conversation about AI
 
@@ -116,8 +116,8 @@ Whether that spending produces a return is a separate question, and [the 2026 AI
 
 **Training data shapes behaviour.** Bias in what a system saw shows up in what it produces. That makes it a data problem before it is an algorithm problem.
 
-**Benchmarks are narrow.** A model scoring well on a test tells you it does well on that test. Anything beyond that has to be demonstrated separately, which is what [how AI models are evaluated](/articles/how-ai-models-are-evaluated) is about.
+**Benchmarks are narrow.** A model scoring well on a test tells you it does well on that test. Anything beyond that has to be demonstrated separately, which is what [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) is about.
 
 ---
 
-If a term here was new, that is the point of starting here. The next step is either [how machine learning works](/articles/what-is-machine-learning) if you want the mechanism, or the [practical guides](/use-ai) if you would rather start using it and come back for the theory later.
+If a term here was new, that is the point of starting here. The next step is either [how machine learning works](/articles/what-is-machine-learning/) if you want the mechanism, or the [practical guides](/use-ai/) if you would rather start using it and come back for the theory later.

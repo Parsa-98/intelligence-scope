@@ -92,13 +92,13 @@ The standard defence is to split your data before you start:
 - **Validation set**. Used while developing, to compare approaches and tune settings.
 - **Test set**. Locked away and used once, at the end, to get an honest number.
 
-If the test set leaks into training, every number you report becomes meaningless. This happens more often than anyone likes to admit, and it is one reason to treat published benchmark claims carefully. [How AI models are evaluated](/articles/how-ai-models-are-evaluated) goes further into why those numbers are so slippery.
+If the test set leaks into training, every number you report becomes meaningless. This happens more often than anyone likes to admit, and it is one reason to treat published benchmark claims carefully. [How AI models are evaluated](/articles/how-ai-models-are-evaluated/) goes further into why those numbers are so slippery.
 
 ## Features, and why deep learning changed things
 
 Classical machine learning depended on **feature engineering**: humans deciding which properties of the raw data to feed the model. For house prices you might supply floor area, number of bedrooms, distance to a station. Choosing well was a craft, and it capped how far the system could go.
 
-Deep learning removed that ceiling. A [neural network](/articles/what-are-neural-networks) with many layers learns its own features from raw input, building steadily more abstract representations as data passes through. Nobody tells an image model to look for edges, then textures, then shapes. That hierarchy appears because it is useful for the task.
+Deep learning removed that ceiling. A [neural network](/articles/what-are-neural-networks/) with many layers learns its own features from raw input, building steadily more abstract representations as data passes through. Nobody tells an image model to look for edges, then textures, then shapes. That hierarchy appears because it is useful for the task.
 
 ## Three questions that cut through most AI claims
 
@@ -110,4 +110,4 @@ Those three will get you further in a vendor meeting than any amount of vocabula
 
 ---
 
-Machine learning is the engine underneath nearly every system now described as AI. To see what that engine looks like inside, [neural networks](/articles/what-are-neural-networks) are the next step. [Large language models](/articles/what-is-a-large-language-model) are the largest thing anyone has yet built with one.
+Machine learning is the engine underneath nearly every system now described as AI. To see what that engine looks like inside, [neural networks](/articles/what-are-neural-networks/) are the next step. [Large language models](/articles/what-is-a-large-language-model/) are the largest thing anyone has yet built with one.

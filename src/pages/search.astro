@@ -2,20 +2,67 @@
 import { altFor } from "../data/illustrations.js";
 import Layout from "../layouts/Layout.astro";
 import { crumbsFor, articleSection, sections } from "../data/site.js";
-import { posts, formatDate } from "../lib/posts.js";
+import { formatDate } from "../lib/posts.js";
 
-// The whole archive is small, so search runs in the browser over a JSON blob.
-// No server, no third-party search service, no request per keystroke.
-const index = posts.map((p) => ({
-  t: p.title,
-  d: p.description,
-  u: p.url,
-  c: sections[articleSection(p.url)].label,
-  k: `${p.keyword} ${p.keywords}`,
-  dt: p.date,
-  r: p.readingTime,
-  i: p.image,
-}));
+// Search covers every article, guide, Best Picks page and news story, plus the
+// AI Skills Test. It runs in the browser: each page is listed in the HTML, and
+// each one carries the distinct words on that page, so a word that only appears
+// in the text (like "ChatGPT") still finds it. No server and no outside service.
+
+const md = import.meta.glob(["./articles/*.md", "./news/*.md", "./best/*.md"], { eager: true });
+const guides = import.meta.glob(["./use-ai/*.astro", "!./use-ai/index.astro"], { eager: true, query: "?raw", import: "default" });
+const testPage = import.meta.glob("./ai-skills-test.astro", { eager: true, query: "?raw", import: "default" });
+
+const slash = (u) => u.replace(/\/?$/, "/");
+const prop = (src, name) => (src.match(new RegExp(`\\s${name}="([^"]*)"`)) ?? [])[1] ?? "";
+// the words in a piece of text, lower case, each one once
+const words = (text) =>
+  [...new Set(
+    text
+      .replace(/<[^>]+>|\{[^}]*\}|&[a-z]+;|\]\([^)]*\)/g, " ")
+      .toLowerCase()
+      .normalize("NFKD")
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 1)
+  )].join(" ");
+
+const labelFor = (u) =>
+  u.startsWith("/news/") ? sections.news.label
+  : u.startsWith("/best/") ? sections.best.label
+  : u.startsWith("/use-ai/") ? sections["use-ai"].label
+  : sections[articleSection(u)].label;
+
+const order = ["Learn", "Use AI", "Best Picks", "AI News", "AI Skills Test"];
+
+const pages = [
+  ...Object.values(md)
+    .filter((m) => m.frontmatter.title && !m.frontmatter.draft)
+    .map((m) => {
+      const f = m.frontmatter;
+      const u = slash(m.url);
+      return {
+        t: f.title, d: f.description, u, c: labelFor(u), i: f.image,
+        dt: f.date, r: f.readingTime,
+        k: `${f.keyword ?? ""} ${f.keywords ?? ""} ${f.short ?? ""}`,
+        w: words(m.rawContent()),
+      };
+    }),
+  ...Object.entries(guides).map(([file, src]) => {
+    const u = "/use-ai/" + file.split("/").pop().replace(".astro", "") + "/";
+    return {
+      t: prop(src, "heading"), d: prop(src, "lede"), u, c: labelFor(u), i: prop(src, "image"),
+      k: prop(src, "keywords"),
+      w: words(src.split("\n---\n").pop()),
+    };
+  }),
+  ...Object.values(testPage).map((src) => ({
+    t: "AI Skills Test", d: prop(src, "description"), u: "/ai-skills-test/", c: "AI Skills Test",
+    i: "/img/home/brain-maze-ai.webp", k: prop(src, "keywords"),
+    w: words(src.split("\n---\n").pop()),
+  })),
+].sort((a, b) => order.indexOf(a.c) - order.indexOf(b.c) || (b.dt ? new Date(b.dt) : 0) - (a.dt ? new Date(a.dt) : 0));
+
+const index = pages.map(({ t, d, k, w, c }) => ({ t, d, k, w, c }));
 ---
 
 <Layout
@@ -28,39 +75,41 @@ const index = posts.map((p) => ({
 >
   <section class="shell page-head">
     <p class="eyebrow">Search</p>
-    <h1>Search the archive</h1>
+    <h1>What do you want to learn?</h1>
     <p class="lede">
-      Every article on the site, searchable by title, summary and topic. Results
-      update as you type.
+      Search every article, guide, Best Picks page and news story, and the AI
+      Skills Test. Results update as you type.
     </p>
 
     <form class="searchbox" role="search" onsubmit="return false">
-      <label class="vh" for="q">Search articles</label>
+      <label class="vh" for="q">Search the site</label>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="6.75" stroke="currentColor" stroke-width="1.7"></circle>
         <path d="M15.6 15.6 L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
       </svg>
-      <input id="q" type="search" placeholder="Try &ldquo;attention&rdquo;, &ldquo;agents&rdquo; or &ldquo;benchmarks&rdquo;" autocomplete="off" autofocus />
+      <input id="q" type="search" placeholder="Try &ldquo;marketing&rdquo;, &ldquo;ChatGPT&rdquo; or &ldquo;agents&rdquo;" autocomplete="off" autofocus />
     </form>
   </section>
 
   <section class="shell results-wrap">
-    <p class="count" id="count">{posts.length} articles</p>
+    <p class="count" id="count" aria-live="polite">{pages.length} pages</p>
     <ul class="results" id="results">
       {
-        posts.map((p) => (
+        pages.map((p) => (
           <li>
-            <a href={p.url}>
-              <span class="thumb"><img src={p.image} alt={altFor(p.image)} width="1200" height="675" loading="lazy" /></span>
+            <a href={p.u}>
+              <span class="thumb"><img src={p.i} alt={altFor(p.i)} width="1200" height="675" loading="lazy" /></span>
               <span class="body">
-                <span class="cat">{sections[articleSection(p.url)].label}</span>
-                <span class="title">{p.title}</span>
-                <span class="sum">{p.description}</span>
-                <span class="meta">
-                  <time datetime={p.date}>{formatDate(p.date)}</time>
-                  <span aria-hidden="true">&middot;</span>
-                  <span>{p.readingTime}</span>
-                </span>
+                <span class="cat">{p.c}</span>
+                <span class="title">{p.t}</span>
+                <span class="sum">{p.d}</span>
+                {p.dt && (
+                  <span class="meta">
+                    <time datetime={p.dt}>{formatDate(p.dt)}</time>
+                    {p.r && <span aria-hidden="true">&middot;</span>}
+                    {p.r && <span>{p.r}</span>}
+                  </span>
+                )}
               </span>
             </a>
           </li>
@@ -69,7 +118,7 @@ const index = posts.map((p) => ({
     </ul>
     <p class="empty" id="empty" hidden>
       Nothing matched that. Try a broader word, or browse
-      <a href="/start">Start Here</a>, <a href="/learn">Learn</a> or <a href="/use-ai">Use AI</a>.
+      <a href="/learn/">Learn</a>, <a href="/use-ai/">Use AI</a> or the <a href="/ai-skills-test/">AI Skills Test</a>.
     </p>
   </section>
 
@@ -80,31 +129,50 @@ const index = posts.map((p) => ({
     const empty = document.getElementById("empty");
     const items = Array.from(list.children);
 
-    const haystacks = index.map((p) =>
-      `${p.t} ${p.d} ${p.c} ${p.k}`.toLowerCase()
-    );
+    // A search word matches a whole word on the page or the start of one, never
+    // letters inside a word: "HR" finds "HR" but not "three".
+    const split = (text) =>
+      text.toLowerCase().normalize("NFKD").split(/[^a-z0-9]+/).filter(Boolean);
+    const pages = index.map((p) => ({
+      title: split(`${p.t} ${p.c}`),
+      key: split(`${p.d} ${p.k}`),
+      body: p.w.split(" "),
+    }));
+    const has = (list, term) => list.some((w) => w.startsWith(term));
+
+    function score(page, terms) {
+      let total = 0;
+      for (const term of terms) {
+        const s = has(page.title, term) ? 3 : has(page.key, term) ? 2 : has(page.body, term) ? 1 : 0;
+        if (!s) return 0; // every word must match somewhere
+        total += s;
+      }
+      return total;
+    }
 
     function run() {
-      const q = input.value.trim().toLowerCase();
-      const terms = q.split(/\s+/).filter(Boolean);
+      const raw = input.value.trim();
+      const terms = split(raw);
       let shown = 0;
-
-      items.forEach((li, i) => {
-        const hit = terms.length === 0 || terms.every((t) => haystacks[i].includes(t));
-        li.hidden = !hit;
-        if (hit) shown++;
-      });
+      const ranked = items.map((li, i) => ({ li, i, s: terms.length ? score(pages[i], terms) : 1 }));
+      ranked
+        .sort((a, b) => b.s - a.s || a.i - b.i)
+        .forEach(({ li, s }) => {
+          li.hidden = s === 0;
+          if (s) shown++;
+          list.appendChild(li);
+        });
 
       count.textContent =
-        q === ""
-          ? `${items.length} articles`
-          : `${shown} ${shown === 1 ? "result" : "results"} for “${input.value.trim()}”`;
+        terms.length === 0
+          ? `${items.length} pages`
+          : `${shown} ${shown === 1 ? "result" : "results"} for “${raw}”`;
       empty.hidden = shown !== 0;
     }
 
     input.addEventListener("input", run);
 
-    // support /search?q=term
+    // support /search/?q=term
     const params = new URLSearchParams(location.search);
     if (params.get("q")) {
       input.value = params.get("q");
@@ -135,7 +203,7 @@ const index = posts.map((p) => ({
     width: 100%;
     height: 60px;
     padding: 0 1.15rem 0 3.05rem;
-    border: 1px solid #d8e2ee;
+    border: 1px solid #ddd5ba;
     border-radius: 11px;
     background: #fff;
     font-family: var(--font-body);
@@ -146,7 +214,7 @@ const index = posts.map((p) => ({
   }
 
   .searchbox input::placeholder {
-    color: #9aa8b8;
+    color: #7f948a;
   }
 
   .searchbox input:focus {

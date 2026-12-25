@@ -1,0 +1,38 @@
+---
+// "By Parsa Abbasi", linked to the About page, with the link to how articles
+// are checked beside it. Used on every article, guide, news story and Best
+// Picks page, so the wording and links stay the same everywhere.
+---
+
+<span class="byline">
+  By <a href="/about/">Parsa Abbasi</a>
+  <span class="dot" aria-hidden="true">&middot;</span>
+  <a class="check" href="/editorial-policy/">How we check our articles</a>
+</span>
+
+<style>
+  .byline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.45em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:first-child {
+    font-weight: 600;
+  }
+
+  a:hover {
+    color: var(--blue);
+  }
+
+  .dot {
+    opacity: 0.6;
+  }
+</style>

@@ -59,7 +59,7 @@ Neurons are arranged in layers. Data enters the **input layer**, passes through 
 
 The useful thing about depth is that representations get progressively more abstract. In an image network, early layers respond to edges and colour gradients. Middle layers combine those into textures and simple shapes. Later layers respond to whole objects.
 
-Nobody designed that hierarchy. It appears because it happens to be an efficient way to solve the task, and that is exactly what separates deep learning from the [classical machine learning](/articles/what-is-machine-learning) that came before it, where a person chose the features by hand.
+Nobody designed that hierarchy. It appears because it happens to be an efficient way to solve the task, and that is exactly what separates deep learning from the [classical machine learning](/articles/what-is-machine-learning/) that came before it, where a person chose the features by hand.
 
 "Deep" simply means many layers. Modern networks run to dozens or hundreds.
 
@@ -105,7 +105,7 @@ The word network hides considerable variety. The arrangement of layers is called
 - **Feedforward networks** pass data straight through. The simplest case, still used for tabular data.
 - **Convolutional networks**, or CNNs, slide small filters across an image, which builds in the assumption that a pattern means the same thing wherever it appears. They dominated computer vision for a decade.
 - **Recurrent networks**, or RNNs, process sequences one step at a time while carrying a hidden state. Largely superseded for language work, though the idea still matters.
-- **Transformers** process a whole sequence at once and let every position attend to every other. Introduced in [Attention Is All You Need](https://arxiv.org/abs/1706.03762) in 2017, this is the architecture behind essentially every modern [large language model](/articles/what-is-a-large-language-model).
+- **Transformers** process a whole sequence at once and let every position attend to every other. Introduced in [Attention Is All You Need](https://arxiv.org/abs/1706.03762) in 2017, this is the architecture behind essentially every modern [large language model](/articles/what-is-a-large-language-model/).
 
 ## What they are bad at, and why
 
@@ -115,8 +115,8 @@ Being clear about the limits is more useful than listing successes.
 
 **They are hard to interpret.** Working out which of a billion weights produced a decision is genuinely difficult. Interpretability research is active and improving, and "why did it do that?" still often has no clean answer.
 
-**They fail strangely on unfamiliar input.** Small changes a person would not notice can flip a confident prediction. This is not a bug waiting to be patched so much as a property of how the function was fitted, and it is the reason [evaluation](/articles/how-ai-models-are-evaluated) is harder than it sounds.
+**They fail strangely on unfamiliar input.** Small changes a person would not notice can flip a confident prediction. This is not a bug waiting to be patched so much as a property of how the function was fitted, and it is the reason [evaluation](/articles/how-ai-models-are-evaluated/) is harder than it sounds.
 
 ---
 
-Neural networks are the substrate. [Machine learning](/articles/what-is-machine-learning) is the training method. [Large language models](/articles/what-is-a-large-language-model) are what you get when you build an enormous transformer and feed it most of the written internet.
+Neural networks are the substrate. [Machine learning](/articles/what-is-machine-learning/) is the training method. [Large language models](/articles/what-is-a-large-language-model/) are what you get when you build an enormous transformer and feed it most of the written internet.

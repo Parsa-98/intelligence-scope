@@ -21,6 +21,10 @@ const icons = {
     <div class="brand">
       <Logo variant="dark" width={238} />
       <p>{siteDescription}</p>
+      <a class="mail" href="mailto:info@thinkinggravity.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={icons.mail} fill="currentColor" /></svg>
+        info@thinkinggravity.com
+      </a>
 
       {
         social.length > 0 && (
@@ -63,9 +67,9 @@ const icons = {
     position: relative;
     overflow: hidden;
     margin-top: var(--section);
-    background: linear-gradient(160deg, #0a2242 0%, #071b38 55%, #06182f 100%);
-    color: #c8d5e6;
-    border-radius: 26px 26px 0 0;
+    /* the dark green and gold of the homepage and About page */
+    background: #073f35;
+    color: #d9e5d8;
   }
 
   .net {
@@ -108,9 +112,29 @@ const icons = {
 
   .brand p {
     margin: 1.35rem 0 0;
-    color: #93a8c4;
+    color: #c9dacb;
     font-size: var(--fs-body);
     line-height: 1.65;
+  }
+
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    color: #ffcf87;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .mail:hover {
+    color: #ffe0ad;
+  }
+
+  .mail svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
   }
 
   .social {
@@ -129,14 +153,14 @@ const icons = {
     height: 46px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 50%;
-    color: #cfe0f4;
+    color: #fff7e2;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   }
 
   .social a:hover {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
+    background: #ffcf87;
+    border-color: #ffcf87;
+    color: #073f35;
   }
 
   .social svg {
@@ -157,7 +181,7 @@ const icons = {
 
     .col + .col {
       padding-left: 2rem;
-      border-left: 1px solid rgba(255, 255, 255, 0.13);
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
     }
   }
 
@@ -171,18 +195,23 @@ const icons = {
     font-weight: 600;
     font-size: var(--fs-label);
     line-height: 1.3;
-    color: #3a8ef0;
+    color: #ffcf87;
     margin-bottom: 0.35rem;
   }
 
   .col a {
-    color: #cad7e8;
+    color: #fff7e2;
     text-decoration: none;
     font-size: var(--fs-body);
   }
 
   .col a:hover {
-    color: #fff;
+    color: #ffcf87;
+  }
+
+  .site-footer a:focus-visible {
+    outline: 3px solid #ffcf87;
+    outline-offset: 3px;
   }
 
   .base {
@@ -190,11 +219,11 @@ const icons = {
     z-index: 1;
     padding-top: 1.6rem;
     padding-bottom: 2.4rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
     text-align: center;
     font-size: var(--fs-small);
     line-height: 1.5;
-    color: #8fa4c0;
+    color: #c9dacb;
   }
 
   @media (max-width: 767px) {

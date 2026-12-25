@@ -88,4 +88,4 @@ Held against the defences teams usually reach for first, the pattern is consiste
 
 Agent products are shipping faster than the security work underneath them. This study is one of several arriving at the same conclusion, and the conclusion is not that the models are bad. It is that the deployment pattern most products have chosen, an autonomous agent with broad permissions reading untrusted content, is unsafe in a way that better models do not obviously fix.
 
-If you are building on this, our explainer on [how AI agents work](/articles/how-ai-agents-work) covers the loop being attacked, and the [operations guide](/use-ai/operations) sets out where approval gates belong in a workflow that includes a model.
+If you are building on this, our explainer on [how AI agents work](/articles/how-ai-agents-work/) covers the loop being attacked, and the [operations guide](/use-ai/operations/) sets out where approval gates belong in a workflow that includes a model.

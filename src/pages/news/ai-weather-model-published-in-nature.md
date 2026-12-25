@@ -63,7 +63,7 @@ It also offers a frame for the size of the jump, describing it as "the equivalen
 | Ensemble members | Up to 1,000 | Conventional 50-member ensembles |
 | Time to generate a prediction | Less than a minute on a TPU | Conventional numerical models |
 
-The baselines are named, which is the part to check in any claim of this kind. Track is measured against ECMWF-ENS and intensity against HWRF, both operational systems rather than convenient straw men, and the training data is nearly 5,000 historical storms from IBTrACS. A comparison is only as good as the thing on the other side of it, a point our guide to [how AI models are evaluated](/articles/how-ai-models-are-evaluated) makes at length about benchmarks in general.
+The baselines are named, which is the part to check in any claim of this kind. Track is measured against ECMWF-ENS and intensity against HWRF, both operational systems rather than convenient straw men, and the training data is nearly 5,000 historical storms from IBTrACS. A comparison is only as good as the thing on the other side of it, a point our guide to [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) makes at length about benchmarks in general.
 
 ## The real result is the ensemble count
 
@@ -88,7 +88,7 @@ Google DeepMind says: "we are now open sourcing the code and model weights."
 
 Read that against who forecasts cyclones. The countries most exposed to tropical storms are frequently not the countries with large national compute budgets, and many meteorological services operate under rules that prevent routing public safety data through a foreign commercial cloud. An API does not solve that problem. Weights do.
 
-A published model that runs on your own hardware can be inspected, adapted to a local basin, verified against local records and kept running when a commercial relationship changes. That is a materially different kind of access from a service you call, and it is the distinction our explainer on [what open source AI actually means](/articles/what-open-source-ai-means) exists to draw.
+A published model that runs on your own hardware can be inspected, adapted to a local basin, verified against local records and kept running when a commercial relationship changes. That is a materially different kind of access from a service you call, and it is the distinction our explainer on [what open source AI actually means](/articles/what-open-source-ai-means/) exists to draw.
 
 It is worth being precise rather than celebratory. Open weights are not a forecasting service. Somebody still has to run the system, feed it, interpret it and stand behind the warning that comes out of it. What has been removed is the requirement to ask permission first.
 
@@ -98,6 +98,6 @@ Most of what this publication covers is contested. Benchmark scores run by the c
 
 This one is different in kind. It is peer reviewed, the operational agencies whose models it beats are co-authors, the baselines are named, the evaluation covers three years of real storms, and the weights are being published so anyone can check. That is close to the standard the field keeps saying it aspires to, and it happened without a launch event.
 
-The technology underneath is the same technology as everything else we write about, which is worth saying plainly for anyone who thinks [machine learning](/articles/what-is-machine-learning) is only a chat window. Patterns learned from historical data, run forward, cheaply enough to run twenty times over.
+The technology underneath is the same technology as everything else we write about, which is worth saying plainly for anyone who thinks [machine learning](/articles/what-is-machine-learning/) is only a chat window. Patterns learned from historical data, run forward, cheaply enough to run twenty times over.
 
 Here it produces a day. For a coastal town with a harbour to clear and a hospital to move, that day is the entire result.

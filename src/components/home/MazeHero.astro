@@ -6,20 +6,21 @@
 // are real walls: public/hero/maze.bin is a 418 x 418 map of where the figure
 // can stand, made from the same artwork as the hedges.
 //
-// Reaching the clearing in the centre sends a wave of light through the maze:
+// The centre is the gap between the A and the I. Arriving there lays a small
+// bridge across the gap, and sends a wave of light through the maze:
 // the hedges brighten and glow, but stay green, and the page keeps its colours.
 // Walking off the bottom of the maze scrolls on to the next section.
 //
-//   public/hero/hedges-green.webp   the maze, transparent background
+//   public/hero/hedges-ai.webp      the maze, with the letters AI in the middle, transparent background
 //   public/hero/maze.bin            walkable map (2-byte size, then 1 bit per 3px cell)
 import Arrow from "../Arrow.astro";
 
 const { next = "#ai-funnel" } = Astro.props;
 
 const paths = [
-  { label: "How AI learns from examples", href: "/articles/what-is-machine-learning" },
-  { label: "What happens inside a language model", href: "/articles/how-language-models-work" },
-  { label: "Using AI in a normal working week", href: "/use-ai/work" },
+  { label: "How AI learns from examples", href: "/articles/what-is-machine-learning/" },
+  { label: "What happens inside a language model", href: "/articles/how-language-models-work/" },
+  { label: "Using AI in a normal working week", href: "/use-ai/work/" },
 ];
 ---
 
@@ -28,19 +29,18 @@ const paths = [
 
   <div class="shell mz-grid">
     <div class="mz-copy">
-      <h1 id="mz-title">Lost in the AI&nbsp;maze?</h1>
+      <h1 id="mz-title">Learn AI for Free: Go From Beginner to AI&nbsp;Native</h1>
       <p class="mz-lede">
-        Most of AI rests on a handful of ideas. We take them one at a time, in
-        plain words, with examples you can test yourself, and we say so when
-        nobody really knows the answer yet.
+        Thinking Gravity is a 100% free AI learning website for non-coders with
+        no paid courses, premium plans, or locked lessons. Follow one clear path
+        to master generative AI, prompt writing, spotting hallucinations, and
+        building daily AI workflows.
       </p>
       <div class="mz-actions">
-        <a class="mz-cta" href="/start">Start with the basics <Arrow width={20} /></a>
-        <a class="mz-link" href="/use-ai">
-          Or go straight to the guides
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"></path></svg>
-        </a>
+        <a class="mz-cta" href="/ai-skills-test/">Find My AI Level <Arrow width={20} /></a>
+        <a class="mz-cta mz-cta-alt" href="/learn/">Start Learning Free <Arrow width={20} /></a>
       </div>
+      <p class="mz-micro">No payment. No coding. No email needed.</p>
     </div>
 
     <div class="mz-stage-wrap">
@@ -54,32 +54,32 @@ const paths = [
         <div class="mz-glow" aria-hidden="true"></div>
 
 
-        <img class="mz-layer mz-hedge" src="/hero/hedges-green.webp" alt="" width="1254" height="1254" fetchpriority="high" decoding="async" draggable="false" />
-        <img class="mz-layer mz-hedge mz-blue" data-src="/hero/hedges-green.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
-        <img class="mz-layer mz-hedge mz-halo" data-src="/hero/hedges-green.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge" src="/hero/hedges-ai.webp" alt="" width="1254" height="1254" fetchpriority="high" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge mz-blue" data-src="/hero/hedges-ai.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+        <img class="mz-layer mz-hedge mz-halo" data-src="/hero/hedges-ai.webp" alt="" width="1254" height="1254" decoding="async" draggable="false" />
 
         <div class="mz-layer mz-sheen" aria-hidden="true"><i></i></div>
 
         <div class="mz-shine" aria-hidden="true">
           <div class="mz-sparks"></div>
-          <i class="mz-twinkle" style="left:40.0%;top:55.7%;--tw:0.00s;--ts:0.7"></i>
-          <i class="mz-twinkle" style="left:27.7%;top:83.4%;--tw:0.37s;--ts:0.9"></i>
-          <i class="mz-twinkle" style="left:27.9%;top:55.1%;--tw:0.74s;--ts:1.1"></i>
-          <i class="mz-twinkle" style="left:90.3%;top:50.9%;--tw:1.11s;--ts:0.8"></i>
-          <i class="mz-twinkle" style="left:72.2%;top:85.2%;--tw:1.48s;--ts:1.0"></i>
-          <i class="mz-twinkle" style="left:18.9%;top:42.2%;--tw:1.85s;--ts:0.7"></i>
-          <i class="mz-twinkle" style="left:15.6%;top:28.5%;--tw:2.22s;--ts:0.9"></i>
-          <i class="mz-twinkle" style="left:84.1%;top:29.4%;--tw:2.59s;--ts:1.1"></i>
-          <i class="mz-twinkle" style="left:60.4%;top:14.0%;--tw:0.36s;--ts:0.8"></i>
-          <i class="mz-twinkle" style="left:29.4%;top:42.1%;--tw:0.73s;--ts:1.0"></i>
-          <i class="mz-twinkle" style="left:44.2%;top:4.9%;--tw:1.10s;--ts:0.7"></i>
-          <i class="mz-twinkle" style="left:46.1%;top:25.1%;--tw:1.47s;--ts:0.9"></i>
-          <i class="mz-twinkle" style="left:37.2%;top:93.3%;--tw:1.84s;--ts:1.1"></i>
-          <i class="mz-twinkle" style="left:60.8%;top:27.1%;--tw:2.21s;--ts:0.8"></i>
-          <i class="mz-twinkle" style="left:54.4%;top:55.9%;--tw:2.58s;--ts:1.0"></i>
-          <i class="mz-twinkle" style="left:86.0%;top:39.6%;--tw:0.35s;--ts:0.7"></i>
-          <i class="mz-twinkle" style="left:80.9%;top:79.3%;--tw:0.72s;--ts:0.9"></i>
-          <i class="mz-twinkle" style="left:64.0%;top:43.4%;--tw:1.09s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:58.1%;top:88.1%;--tw:0.00s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:52.5%;top:62.8%;--tw:0.37s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:20.7%;top:71.2%;--tw:0.74s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:61.4%;top:76.4%;--tw:1.11s;--ts:0.8"></i>
+          <i class="mz-twinkle" style="left:44.2%;top:32.9%;--tw:1.48s;--ts:1.0"></i>
+          <i class="mz-twinkle" style="left:60.4%;top:13.6%;--tw:1.85s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:11.6%;top:40.0%;--tw:2.22s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:21.6%;top:83.7%;--tw:2.59s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:25.1%;top:24.5%;--tw:0.36s;--ts:0.8"></i>
+          <i class="mz-twinkle" style="left:25.0%;top:49.4%;--tw:0.73s;--ts:1.0"></i>
+          <i class="mz-twinkle" style="left:69.6%;top:40.7%;--tw:1.10s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:39.2%;top:66.9%;--tw:1.47s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:27.1%;top:37.2%;--tw:1.84s;--ts:1.1"></i>
+          <i class="mz-twinkle" style="left:41.0%;top:94.2%;--tw:2.21s;--ts:0.8"></i>
+          <i class="mz-twinkle" style="left:60.0%;top:32.5%;--tw:2.58s;--ts:1.0"></i>
+          <i class="mz-twinkle" style="left:47.0%;top:77.4%;--tw:0.35s;--ts:0.7"></i>
+          <i class="mz-twinkle" style="left:87.6%;top:48.0%;--tw:0.72s;--ts:0.9"></i>
+          <i class="mz-twinkle" style="left:84.2%;top:75.8%;--tw:1.09s;--ts:1.1"></i>
         </div>
 
         <svg class="mz-layer mz-world" viewBox="0 0 1254 1254" aria-hidden="true">
@@ -119,25 +119,25 @@ const paths = [
             <circle r="4"></circle>
           </g>
 
-          <!-- the finish line over the clearing: something to aim for -->
-          <g class="mz-finish" transform="translate(624 636)">
+          <!-- the finish, in the gap between the A and the I: something to aim for -->
+          <g class="mz-finish" transform="translate(678 612)">
             <g class="mz-beacon" fill="none">
               <circle r="40"></circle>
               <circle r="40"></circle>
             </g>
-            <ellipse cx="-122" cy="6" rx="16" ry="6" fill="#062314" opacity=".25"></ellipse>
-            <ellipse cx="122" cy="6" rx="16" ry="6" fill="#062314" opacity=".25"></ellipse>
-            <g class="mz-poles" stroke="#083f34" stroke-width="7" stroke-linecap="round">
-              <path d="M-122 4V-196"></path>
-              <path d="M122 4V-196"></path>
+            <!-- the bridge across the gap, laid when the figure arrives -->
+            <g class="mz-bridge">
+              <rect x="-74" y="-23" width="148" height="46" rx="5" fill="#062314" opacity=".22" transform="translate(5 6)"></rect>
+              <rect class="mz-bridge-deck" x="-74" y="-20" width="148" height="40" rx="4"></rect>
+              <path class="mz-bridge-planks" d="M-60-20v40M-46-20v40M-32-20v40M-18-20v40M-4-20v40M10-20v40M24-20v40M38-20v40M52-20v40M66-20v40"></path>
+              <rect class="mz-bridge-rail" x="-78" y="-25" width="156" height="7" rx="3.5"></rect>
+              <rect class="mz-bridge-rail" x="-78" y="18" width="156" height="7" rx="3.5"></rect>
             </g>
-            <path class="mz-pennant" d="M-122 -200l34 11l-34 11z" fill="#d42a11"></path>
-            <path class="mz-pennant mz-pennant-r" d="M122 -200l-34 11l34 11z" fill="#d42a11"></path>
             <g class="mz-banner">
-              <rect class="mz-banner-face" x="-150" y="-178" width="300" height="94" rx="12"></rect>
-              <rect x="-138" y="-108" width="276" height="12" fill="url(#mz-check)" opacity=".9"></rect>
-              <text class="mz-banner-text mz-banner-go" x="0" y="-122" text-anchor="middle">The centre</text>
-              <text class="mz-banner-text mz-banner-won" x="0" y="-122" text-anchor="middle">You made it</text>
+              <rect class="mz-banner-face" x="-150" y="-238" width="300" height="94" rx="12"></rect>
+              <rect x="-138" y="-168" width="276" height="12" fill="url(#mz-check)" opacity=".9"></rect>
+              <text class="mz-banner-text mz-banner-go" x="0" y="-182" text-anchor="middle">The centre</text>
+              <text class="mz-banner-text mz-banner-won" x="0" y="-182" text-anchor="middle">You made it</text>
             </g>
           </g>
 
@@ -226,7 +226,7 @@ const paths = [
   }
 
   .mz-copy {
-    max-width: 560px;
+    max-width: 640px;
     position: relative;
     z-index: 2;
   }
@@ -256,7 +256,7 @@ const paths = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 28px;
+    gap: 14px;
     margin-top: 36px;
   }
 
@@ -290,19 +290,23 @@ const paths = [
     transform: translateX(3px);
   }
 
-  .mz-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .mz-cta-alt {
+    background: transparent;
     color: var(--tg-ink);
-    font-weight: 600;
-    text-decoration: none;
+    box-shadow: inset 0 0 0 1.5px var(--tg-ink);
   }
 
-  .mz-link:hover {
-    color: var(--tg-acc);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .mz-cta-alt:hover {
+    filter: none;
+    background: var(--tg-ink);
+    color: #fff;
+  }
+
+  .mz-micro {
+    margin: 18px 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--tg-mute);
   }
 
   /* ------------------------------------------------------------ stage */
@@ -400,8 +404,8 @@ const paths = [
   /* a band of light that sweeps over the hedges while the maze is lit */
   .mz-sheen {
     overflow: hidden;
-    -webkit-mask: url(/hero/hedges-green.webp) center / 100% 100% no-repeat;
-    mask: url(/hero/hedges-green.webp) center / 100% 100% no-repeat;
+    -webkit-mask: url(/hero/hedges-ai.webp) center / 100% 100% no-repeat;
+    mask: url(/hero/hedges-ai.webp) center / 100% 100% no-repeat;
     mix-blend-mode: screen;
     opacity: 0;
     transition: opacity 0.8s ease;
@@ -459,7 +463,7 @@ const paths = [
 
   .mz-banner {
     transform-box: view-box;
-    transform-origin: 624px 460px;
+    transform-origin: 678px 376px;
     animation: mz-flutter 3.4s ease-in-out infinite;
   }
 
@@ -490,20 +494,31 @@ const paths = [
     opacity: 0;
   }
 
-  .mz-pennant {
-    transform-box: fill-box;
-    transform-origin: 0 50%;
-    animation: mz-wave-flag 1.6s ease-in-out infinite;
+  /* the bridge between the A and the I: folded away until the figure arrives,
+     then it opens out from the middle across the gap */
+  .mz-bridge {
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.25s ease;
   }
 
-  .mz-pennant-r {
-    transform-origin: 100% 50%;
-    animation-delay: -0.8s;
+  .mz.is-lit .mz-bridge {
+    transform: none;
+    opacity: 1;
   }
 
-  @keyframes mz-wave-flag {
-    0%, 100% { transform: scaleX(1) skewY(0deg); }
-    50% { transform: scaleX(0.8) skewY(6deg); }
+  .mz-bridge-deck {
+    fill: #c98b4c;
+  }
+
+  .mz-bridge-planks {
+    fill: none;
+    stroke: #8a5527;
+    stroke-width: 2;
+  }
+
+  .mz-bridge-rail {
+    fill: #6b3f1c;
   }
 
   /* a soft ring on the ground that calls him in */
@@ -566,8 +581,8 @@ const paths = [
 
   .mz-sparks :global(i) {
     position: absolute;
-    left: 49.76%;
-    top: 50.7%;
+    left: 54.07%;
+    top: 48.8%;
     width: var(--s);
     height: var(--s);
     border-radius: 50%;
@@ -841,7 +856,9 @@ const paths = [
 
   /* ------------------------------------------------------------ small screens */
 
-  @media (max-width: 959px) {
+  /* The heading is long, so the text sits above the maze until the screen is
+     wide enough for both side by side without the heading running past four lines. */
+  @media (max-width: 1099px) {
     .mz-grid {
       grid-template-columns: 1fr;
       min-height: 0;
@@ -853,7 +870,9 @@ const paths = [
       width: min(100%, 560px);
       justify-self: center;
     }
+  }
 
+  @media (max-width: 959px) {
     .mz-keys,
     .mz-hint-desk {
       display: none;
@@ -892,10 +911,13 @@ const paths = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .mz-bridge {
+      transition: none;
+    }
+
     .mz.is-lit .mz-halo,
     .mz.is-lit .mz-sheen i,
     .mz-banner,
-    .mz-pennant,
     .mz-beacon circle,
     .mz-down span {
       animation: none;
@@ -906,7 +928,7 @@ const paths = [
 <script>
   // ------------------------------------------------------------------ config
   const WORLD = 1254; // artwork units; everything below is measured in these
-  const CENTRE = { x: 624, y: 636 }; // the clearing
+  const CENTRE = { x: 678, y: 612 }; // the gap between the A and the I
   const START = { x: 335, y: 1222 }; // just outside the bottom-left entrance
   const WIN_RADIUS = 30;
   const LEAVE_RADIUS = 95; // walk this far from the clearing and the light goes out

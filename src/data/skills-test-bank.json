@@ -9,7 +9,7 @@
     "A few times a month",
     "Every week"
    ],
-   "u": "/use-ai/work"
+   "u": "/use-ai/work/"
   },
   {
    "id": "a002",
@@ -20,7 +20,7 @@
     "A question with some background",
     "My goal, background, the format I want and an example"
    ],
-   "u": "/use-ai/work"
+   "u": "/use-ai/work/"
   },
   {
    "id": "a003",
@@ -31,7 +31,7 @@
     "Ask again in different words",
     "Say what's wrong and add the missing details"
    ],
-   "u": "/use-ai/learn"
+   "u": "/use-ai/learn/"
   },
   {
    "id": "a004",
@@ -42,7 +42,7 @@
     "Read it and look for anything strange",
     "Compare the key claims with the original source"
    ],
-   "u": "/articles/how-to-check-ai-output"
+   "u": "/articles/how-to-check-ai-output/"
   },
   {
    "id": "a005",
@@ -53,7 +53,7 @@
     "I've saved a few prompts",
     "Yes, a workflow with instructions and a check"
    ],
-   "u": "/use-ai/operations"
+   "u": "/use-ai/operations/"
   },
   {
    "id": "a006",
@@ -64,7 +64,7 @@
     "I use it when it looks faster",
     "I split the task: some steps for AI, some for me"
    ],
-   "u": "/use-ai/operations"
+   "u": "/use-ai/operations/"
   },
   {
    "id": "a007",
@@ -75,7 +75,7 @@
     "I try not to share too much",
     "I know what's allowed, and I leave out the rest"
    ],
-   "u": "/articles/how-to-check-ai-output"
+   "u": "/articles/how-to-check-ai-output/"
   },
   {
    "id": "a008",
@@ -86,7 +86,7 @@
     "I check that the link opens",
     "I open it and look for the exact claim"
    ],
-   "u": "/articles/how-to-check-ai-output"
+   "u": "/articles/how-to-check-ai-output/"
   },
   {
    "id": "a009",
@@ -97,7 +97,7 @@
     "A while ago, by chance",
     "Recently, because I was checking"
    ],
-   "u": "/articles/how-to-check-ai-output"
+   "u": "/articles/how-to-check-ai-output/"
   },
   {
    "id": "a010",
@@ -108,7 +108,7 @@
     "Try it once",
     "Test it on messy examples and compare with my own work"
    ],
-   "u": "/articles/how-to-check-ai-output"
+   "u": "/articles/how-to-check-ai-output/"
   }
  ],
  "basics": [
@@ -122,7 +122,7 @@
     "A small program that you install to run an AI",
     "The list of topics that an AI knows about"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "A prompt is everything you give the AI: your question, instructions, files and examples."
   },
   {
@@ -135,7 +135,7 @@
     "Connecting several computers so that they work faster",
     "Giving a robot a body so that it can learn by moving"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "In machine learning, the system works out the pattern from examples. Nobody writes every rule by hand."
   },
   {
@@ -148,7 +148,7 @@
     "It copies the best paragraph from a website",
     "It follows grammar rules written by language experts"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "A language model builds its answer one small piece at a time, based on patterns from its training."
   },
   {
@@ -161,7 +161,7 @@
     "One complete sentence in your prompt",
     "A point you earn each time you use AI"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Models read and write text in small pieces called tokens. A long word is often split into several."
   },
   {
@@ -174,7 +174,7 @@
     "A model that has stopped working",
     "A secret instruction inside a prompt"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "A hallucination is false or made up content that sounds true. Good writing is no proof of accuracy."
   },
   {
@@ -187,7 +187,7 @@
     "It gets better every time you use it",
     "It works without any training data"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "Generative AI makes something new. Other AI systems may only sort, score or predict."
   },
   {
@@ -200,7 +200,7 @@
     "The list of all your earlier chats",
     "The time a model has to answer you"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "The context window includes your prompt, your files and the conversation. If something is outside it, the model can't use it."
   },
   {
@@ -213,7 +213,7 @@
     "Your free account ends on that day",
     "It deletes your chats after that date"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "The model wasn't trained on events after that date. It needs search or your own sources to know about them."
   },
   {
@@ -226,7 +226,7 @@
     "Asking a person to check the reply",
     "Writing new rules for the next user"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "This is called inference. The model uses what it already learned. A company may use chats for training later, but that is a separate step."
   },
   {
@@ -239,7 +239,7 @@
     "A chatbot with a name, a face and a voice",
     "A program that checks if a text was written by AI"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "An agent works in a loop. It decides on a step, uses a tool, looks at the result and continues."
   },
   {
@@ -252,7 +252,7 @@
     "Any website or app that needs an internet connection to work",
     "Computers that have feelings and opinions about their work"
    ],
-   "u": "/articles/what-is-artificial-intelligence",
+   "u": "/articles/what-is-artificial-intelligence/",
    "e": "AI is a broad term for systems that do tasks we link with human intelligence, such as understanding text or images."
   },
   {
@@ -265,7 +265,7 @@
     "A printed dictionary with an index",
     "A pocket calculator adding two numbers"
    ],
-   "u": "/articles/what-is-artificial-intelligence",
+   "u": "/articles/what-is-artificial-intelligence/",
    "e": "Many spam filters learn from examples of unwanted email. A calculator only follows fixed rules."
   },
   {
@@ -278,7 +278,7 @@
     "AI is a small part of machine learning",
     "Machine learning replaced AI, so the older term is no longer used"
    ],
-   "u": "/articles/what-is-artificial-intelligence",
+   "u": "/articles/what-is-artificial-intelligence/",
    "e": "AI is the wider field. Machine learning is the approach behind most of today's AI."
   },
   {
@@ -291,7 +291,7 @@
     "AI that has very little training data",
     "AI that can do any mental task that a person can do"
    ],
-   "u": "/articles/what-is-artificial-intelligence",
+   "u": "/articles/what-is-artificial-intelligence/",
    "e": "Narrow AI handles particular tasks. A system that could do anything a person can would be called general AI."
   },
   {
@@ -304,7 +304,7 @@
     "Advanced graphics interface",
     "Artificial generated information"
    ],
-   "u": "/articles/what-is-agi",
+   "u": "/articles/what-is-agi/",
    "e": "AGI is the idea of AI that can handle a very wide range of tasks as well as people. There's no agreed definition."
   },
   {
@@ -317,7 +317,7 @@
     "They all agree, but the news reports it wrongly",
     "They have already built it and disagree about its name"
    ],
-   "u": "/articles/what-is-agi",
+   "u": "/articles/what-is-agi/",
    "e": "Without a shared definition or test, people can use the same word and mean different things."
   },
   {
@@ -330,7 +330,7 @@
     "The list of people who use a model each day",
     "The answers that a model gives after it's released"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "A model learns its patterns from training data, so the quality of that data matters a lot."
   },
   {
@@ -343,7 +343,7 @@
     "The company that sells an AI product to its customers",
     "A screen design that shows how an app will look"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "A model is what you get after training. You give it an input, and it gives you a prediction or an answer."
   },
   {
@@ -356,7 +356,7 @@
     "The model will always run more slowly than usual",
     "The data becomes too large to save on one computer"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "A model learns the patterns in its data, including unfair ones."
   },
   {
@@ -369,7 +369,7 @@
     "Learning without any examples at all",
     "Learning only during working hours, when people can help"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "The examples are labelled, such as emails marked \"spam\" or \"not spam\"."
   },
   {
@@ -382,7 +382,7 @@
     "Using a model when nobody is in the office",
     "Learning from examples that were labelled by several experts"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "The system looks for structure by itself, such as groups of similar customers."
   },
   {
@@ -395,7 +395,7 @@
     "A sticker on the computer that stores the data",
     "A warning that tells people not to share the file"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "For a photo of a cat, the label might be \"cat\". Supervised learning depends on labels."
   },
   {
@@ -408,7 +408,7 @@
     "A map of the nerves in a human body",
     "A fast internet connection between two data centres"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Neural networks are loosely inspired by the brain, but they are mathematics, not biology."
   },
   {
@@ -421,7 +421,7 @@
     "The data is stored far below the ground",
     "The model thinks about the meaning of life"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Deep learning uses neural networks with many layers between the input and the output."
   },
   {
@@ -434,7 +434,7 @@
     "The number of people who can use it",
     "The programming language it was written in"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Weights are numbers inside the network. Training adjusts them until the results improve."
   },
   {
@@ -447,7 +447,7 @@
     "A thermostat that turns on at 7 every morning",
     "A map that shows where a parcel is right now"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "Writing a new draft creates content. Marking spam only sorts it."
   },
   {
@@ -460,7 +460,7 @@
     "It sends pictures by text message",
     "It finds the owner of a picture on the internet"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "You describe the picture, and the model creates a new one that fits the description."
   },
   {
@@ -473,7 +473,7 @@
     "One of the two people must have typed it wrongly",
     "The AI saves each answer and never uses it again"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "Models often choose between several likely words. That gives different results, even for the same prompt."
   },
   {
@@ -486,7 +486,7 @@
     "Long list of messages",
     "Logical language method"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "A large language model is trained on a huge amount of text to work with language."
   },
   {
@@ -499,7 +499,7 @@
     "It writes longer answers than other computer programs",
     "It takes up a large building in every city"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "\"Large\" refers to the scale of the model and the text it was trained on."
   },
   {
@@ -512,7 +512,7 @@
     "Yes, but a language model shows fewer adverts",
     "No, a language model can only search inside your own files"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "A model generates text. Some AI tools add a search step, but the model itself is not a search engine."
   },
   {
@@ -525,7 +525,7 @@
     "They count only the letters that are capitals",
     "They are designed to get easy questions wrong"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "A word reaches the model as one or more tokens, so it doesn't directly see each letter."
   },
   {
@@ -538,7 +538,7 @@
     "Yes, but only when you write in English",
     "No, because it can't work with whole sentences"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "How we should describe \"understanding\" is an open debate. The method, predicting tokens, is well known."
   },
   {
@@ -551,7 +551,7 @@
     "The model remembers every person who has used it",
     "It can't, because no AI app offers this"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "The model doesn't remember by itself. Some apps store information and give it to the model again."
   },
   {
@@ -564,7 +564,7 @@
     "The model becomes better at every task",
     "The chat is sent to a person who continues it"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "The model can only use what fits. Long chats can lose details from the beginning."
   },
   {
@@ -577,7 +577,7 @@
     "A list of answers that was written in advance",
     "A calculator that turns every word into a sum"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "ChatGPT is an app built on large language models made by OpenAI."
   },
   {
@@ -590,7 +590,7 @@
     "The app is for phones, and the model is for computers",
     "There's no difference, because the words mean the same thing"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "One app can offer several models, and one model can be used in many apps."
   },
   {
@@ -603,7 +603,7 @@
     "A model that has more than one owner",
     "A model that can only be used by a group of people"
    ],
-   "u": "/articles/how-multimodal-ai-works",
+   "u": "/articles/how-multimodal-ai-works/",
    "e": "Multimodal models can work with combinations such as text, images and audio."
   },
   {
@@ -616,7 +616,7 @@
     "Translating a sentence from French to English",
     "Correcting the spelling in an email"
    ],
-   "u": "/articles/how-multimodal-ai-works",
+   "u": "/articles/how-multimodal-ai-works/",
    "e": "The model must work with an image and text together."
   },
   {
@@ -629,7 +629,7 @@
     "It searches your computer for old files",
     "It checks every page on the internet each time you ask"
    ],
-   "u": "/articles/ai-search-engines-explained",
+   "u": "/articles/ai-search-engines-explained/",
    "e": "AI search retrieves pages first, then a model writes an answer based on them."
   },
   {
@@ -642,7 +642,7 @@
     "It's always much longer than a right answer",
     "It only appears when you use a free account"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "The style of an answer tells you nothing about whether it's true."
   },
   {
@@ -655,7 +655,7 @@
     "Check that the quote has good grammar",
     "Use it, because famous quotes are always in the training data"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "AI can invent quotes or change the words. Look for the original."
   },
   {
@@ -668,7 +668,7 @@
     "Ideas for a birthday party",
     "A funny poem for a friend"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "The more harm a mistake can cause, the more you should check. For medicine, ask a professional too."
   },
   {
@@ -681,7 +681,7 @@
     "No, because it can only use real web pages",
     "Yes, but only if you ask it for more than ten"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Invented sources can have real looking titles, authors and links."
   },
   {
@@ -694,7 +694,7 @@
     "The answer came from a trusted website",
     "The AI has asked another model to agree"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "A model can repeat its mistake with the same confidence. Check the source instead."
   },
   {
@@ -707,7 +707,7 @@
     "The spelling of short words",
     "The headings, because AI writes them last"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Specific details are easy to check, and they do the most damage when they're wrong."
   },
   {
@@ -720,7 +720,7 @@
     "Ask the tool how good it thinks it is",
     "Read the reviews on the company's own website"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "If you already know the right answers, you can quickly see where the tool fails."
   },
   {
@@ -733,7 +733,7 @@
     "No, because AI never leaves anything out",
     "Yes, but only if it's longer than one page"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Missing information is a mistake too. Compare the summary with the original."
   },
   {
@@ -746,7 +746,7 @@
     "One of them copied the answer from the other",
     "The answer was checked by a person at each company"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Models can learn the same mistakes from similar data. Agreement isn't proof."
   },
   {
@@ -759,7 +759,7 @@
     "Only if your internet connection is slow at that moment",
     "Only if you ask in a language other than English"
    ],
-   "u": "/articles/ai-search-engines-explained",
+   "u": "/articles/ai-search-engines-explained/",
    "e": "Search gives the model fresh information, but it can still choose or read that information badly."
   },
   {
@@ -772,7 +772,7 @@
     "Choose the one that writes the longest and most detailed answers",
     "Ask each model which of the two is better"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "If the prompts are different, you can't tell whether the model or the prompt made the difference."
   },
   {
@@ -785,7 +785,7 @@
     "That the citation has a number next to it",
     "That the page was written by a large company"
    ],
-   "u": "/articles/ai-search-engines-explained",
+   "u": "/articles/ai-search-engines-explained/",
    "e": "A page can be real and on the right topic, but still not support the claim."
   },
   {
@@ -798,7 +798,7 @@
     "\"Write something good.\"",
     "\"Write the best email that anyone has ever written in history.\""
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "It says what to do, what to decide and which tone to use."
   },
   {
@@ -811,7 +811,7 @@
     "It proves to the AI that you're an expert",
     "It stops other people from using the same prompt"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "Without background, the AI has to guess. You often get a general answer."
   },
   {
@@ -824,7 +824,7 @@
     "Write your question in capital letters",
     "Wait, because AI chooses the best format by itself"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "Say which format you want. Naming the columns makes the result even more useful."
   },
   {
@@ -837,7 +837,7 @@
     "You ask it to forget your earlier message",
     "You pay for a better version of the same tool"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "An example often explains style and format better than a long description."
   },
   {
@@ -850,7 +850,7 @@
     "Sending messages to every customer without reading them",
     "Choosing which people in your team should lose their jobs"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "Start with something small, useful and easy to check."
   },
   {
@@ -863,7 +863,7 @@
     "A new report on a different subject",
     "A list of every word in the report"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "Saying who it's for and what must stay in helps the AI choose the right points."
   },
   {
@@ -876,7 +876,7 @@
     "The colour of the headings",
     "Whether it used the word \"meeting\" more than once"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "These details matter most, and a wrong owner or decision causes real problems."
   },
   {
@@ -889,7 +889,7 @@
     "Ask it to write the text without telling it the topic",
     "Use it only to choose the font and the title"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "AI is good for drafts. You are still responsible for the final text."
   },
   {
@@ -902,7 +902,7 @@
     "Remove all the important details",
     "Add more unrelated tasks to the prompt"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "Smaller steps are easier for the AI to follow, and easier for you to check."
   },
   {
@@ -915,7 +915,7 @@
     "Copy its explanation without reading it",
     "Ask only questions that you can already answer"
    ],
-   "u": "/use-ai/learn",
+   "u": "/use-ai/learn/",
    "e": "Trying first and getting feedback helps you learn more than reading a finished answer."
   },
   {
@@ -928,7 +928,7 @@
     "Building a new language model from the very beginning",
     "Making every prompt as long as the tool allows"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "You write a prompt, look at the result, and change the prompt until it works well."
   },
   {
@@ -941,7 +941,7 @@
     "\"Write exactly the same thing again.\"",
     "\"Make it longer and use more technical words.\""
    ],
-   "u": "/use-ai/learn",
+   "u": "/use-ai/learn/",
    "e": "Say what you need. You can also tell it what you already know."
   },
   {
@@ -954,7 +954,7 @@
     "The AI has already written too many posts that day",
     "The post has fewer than 1,000 words"
    ],
-   "u": "/use-ai/marketing",
+   "u": "/use-ai/marketing/",
    "e": "AI fills the gaps with the most common ideas. Your own facts make the text specific."
   },
   {
@@ -967,7 +967,7 @@
     "Ask it to write quickly",
     "Ask it to use as many long words as possible"
    ],
-   "u": "/use-ai/marketing",
+   "u": "/use-ai/marketing/",
    "e": "Real samples show your style better than words such as \"friendly\" or \"professional\"."
   },
   {
@@ -980,7 +980,7 @@
     "A new account for each conversation that you start",
     "A longer answer from the model"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "Many AI tools let you save instructions, so you don't have to repeat them in each chat."
   },
   {
@@ -993,7 +993,7 @@
     "Asking it to choose without telling it your goal",
     "Proving that an idea has never been used before"
    ],
-   "u": "/use-ai/create",
+   "u": "/use-ai/create/",
    "e": "AI is good at quantity. You know which idea fits."
   },
   {
@@ -1006,7 +1006,7 @@
     "Only the word \"beautiful\"",
     "The brand of computer you're using"
    ],
-   "u": "/use-ai/create",
+   "u": "/use-ai/create/",
    "e": "A clear description of the picture works better than a general wish."
   },
   {
@@ -1019,7 +1019,7 @@
     "A list of words that an AI isn't allowed to use",
     "A picture that shows the AI how to format text"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "A template saves time and gives you more consistent results."
   },
   {
@@ -1032,7 +1032,7 @@
     "They only answer questions that have one correct answer",
     "They have reached the end of their training data"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "Companies train and filter their models to refuse some requests. Sometimes they refuse harmless ones too."
   },
   {
@@ -1045,7 +1045,7 @@
     "Summarising a customer's long complaint",
     "Finding the main ideas in open survey answers"
    ],
-   "u": "/use-ai/operations",
+   "u": "/use-ai/operations/",
    "e": "If a fixed rule solves the problem, it's usually cheaper and more reliable."
   },
   {
@@ -1058,7 +1058,7 @@
     "The order in which an AI company releases its new models",
     "A list of the AI tools that your company pays for"
    ],
-   "u": "/use-ai/operations",
+   "u": "/use-ai/operations/",
    "e": "For example, a form arrives, AI sorts it, and a person approves the reply."
   },
   {
@@ -1071,7 +1071,7 @@
     "It makes the task take longer, which improves quality",
     "It's needed only if you work alone"
    ],
-   "u": "/use-ai/operations",
+   "u": "/use-ai/operations/",
    "e": "Unclear steps lead to unclear results. Writing them down shows the hidden decisions."
   },
   {
@@ -1084,7 +1084,7 @@
     "A person who answers when the chatbot is busy",
     "A robot that can move around your office"
    ],
-   "u": "/use-ai/work",
+   "u": "/use-ai/work/",
    "e": "The model underneath stays the same. You only add your own instructions, files or tools."
   },
   {
@@ -1097,7 +1097,7 @@
     "Promise a refund to end the chat",
     "Ask the same question until the customer leaves"
    ],
-   "u": "/use-ai/support",
+   "u": "/use-ai/support/",
    "e": "An invented answer can cost more than no answer. A clear handover protects the customer."
   },
   {
@@ -1110,7 +1110,7 @@
     "It changes the money into another currency",
     "It isn't allowed to read numbers"
    ],
-   "u": "/use-ai/finance",
+   "u": "/use-ai/finance/",
    "e": "Ask for a tool that runs a real calculation, or use a spreadsheet."
   },
   {
@@ -1123,7 +1123,7 @@
     "A recipe from a public website",
     "A list of colours for your kitchen"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Personal and confidential information may be stored or processed by the company behind the tool."
   },
   {
@@ -1136,7 +1136,7 @@
     "Use your private account to avoid the rule",
     "Follow it only when a manager is in the room"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Rules often protect customers and data. If a rule doesn't work, raise it openly."
   },
   {
@@ -1149,7 +1149,7 @@
     "Send it late at night",
     "Add the word \"secret\" at the top"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Share only what the task needs. Even then, check that you're allowed to share it."
   },
   {
@@ -1162,7 +1162,7 @@
     "In the first answer it gives you",
     "In the number of people who use it"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Look for whether your chats are stored or used for training, and whether you can change that."
   },
   {
@@ -1175,7 +1175,7 @@
     "The person who reads the report",
     "The internet provider that you use"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "AI can help with the work, but it can't take responsibility for it."
   },
   {
@@ -1188,7 +1188,7 @@
     "A search result that appears on the last page",
     "A password that is easy to guess"
    ],
-   "u": "/use-ai/create",
+   "u": "/use-ai/create/",
    "e": "Deepfakes can show people saying or doing things that never happened."
   },
   {
@@ -1201,7 +1201,7 @@
     "Reply to the message and ask if it's real",
     "Ask an AI tool if your boss is honest"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Voices can be copied with AI. Check through a separate channel that you trust."
   },
   {
@@ -1214,7 +1214,7 @@
     "Only when the AI has made a mistake",
     "Always, even if AI only corrected one letter"
    ],
-   "u": "/use-ai/create",
+   "u": "/use-ai/create/",
    "e": "Think about what your reader expects. Some schools, employers and laws have clear rules."
   },
   {
@@ -1227,7 +1227,7 @@
     "Always the AI, because it made the picture",
     "Nobody, in any country and in every case"
    ],
-   "u": "/use-ai/create",
+   "u": "/use-ai/create/",
    "e": "The rules differ and are still developing. Read the tool's terms and get advice for important work."
   },
   {
@@ -1240,7 +1240,7 @@
     "It only works for people who pay",
     "It treats everyone exactly the same, which is unfair"
    ],
-   "u": "/use-ai/hr",
+   "u": "/use-ai/hr/",
    "e": "Past decisions can contain bias. A model trained on them can repeat it."
   },
   {
@@ -1253,7 +1253,7 @@
     "Checking code that another developer in your team wrote",
     "Teaching an AI model to recognise feelings in a voice"
    ],
-   "u": "/use-ai/create",
+   "u": "/use-ai/create/",
    "e": "You describe the software in plain words and AI writes the code. You still need to test it."
   },
   {
@@ -1266,7 +1266,7 @@
     "An agent never makes mistakes",
     "A chatbot always costs more money"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "A chatbot mostly answers. An agent can also do things, such as search, edit files or send messages."
   },
   {
@@ -1279,7 +1279,7 @@
     "Printing one page when you press a button",
     "Playing a song from a list that you made"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "The task needs several steps and tools, and each step depends on the last result."
   },
   {
@@ -1292,7 +1292,7 @@
     "It makes the agent write longer answers",
     "Agents are not allowed to use the internet"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "Sending, paying and deleting can cause real damage. Approval gives you a chance to stop a mistake."
   },
   {
@@ -1305,7 +1305,7 @@
     "The keyboard of the person who uses it",
     "A setting that changes the colour of the chat"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "Tools let the model get information or take actions outside the chat."
   },
   {
@@ -1318,7 +1318,7 @@
     "So that employees can stop writing documents",
     "So that the AI can sell the documents online"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "A general model doesn't know a company's internal rules or products."
   },
   {
@@ -1331,7 +1331,7 @@
     "Be certain that they never make mistakes",
     "Use them without reading a licence"
    ],
-   "u": "/articles/what-open-source-ai-means",
+   "u": "/articles/what-open-source-ai-means/",
    "e": "With a closed model, you use the company's service. You can't download the model itself."
   },
   {
@@ -1344,7 +1344,7 @@
     "It knows about events in the future",
     "It doesn't need a prompt"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "The biggest model isn't always the best choice. Match the model to the task."
   },
   {
@@ -1357,7 +1357,7 @@
     "Choose the one that was in the news yesterday",
     "Use as many tools as you can at once"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "Your own tasks tell you more than adverts or general rankings."
   },
   {
@@ -1370,7 +1370,7 @@
     "The price of a model for one month",
     "A rule that every AI company must follow"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "A benchmark is a fixed set of tasks with a score. It doesn't show how a model will do on your work."
   },
   {
@@ -1383,7 +1383,7 @@
     "The number of colours in its chart",
     "How often the advert appears"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "A company chooses which results to show. Independent tests give you a better picture."
   },
   {
@@ -1396,7 +1396,7 @@
     "Translating long documents one page at a time",
     "Counting objects in a photo very quickly"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "It starts from random noise and refines it, step by step, into a picture."
   },
   {
@@ -1409,7 +1409,7 @@
     "The first version of a model before any training",
     "A free model that runs on a simple phone without the internet"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "The word describes the strongest models available, so the list changes often."
   }
  ],
@@ -1424,7 +1424,7 @@
     "It asks a second model to correct the grammar and tone of the first answer",
     "It makes a model smaller so that it can run on a phone or a laptop"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "RAG adds a search step. The model answers with the right documents in front of it, but it can still make mistakes."
   },
   {
@@ -1437,7 +1437,7 @@
     "A hidden rule that blocks unsafe answers",
     "A copy of a model saved on your computer"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "Embeddings turn text into numbers. Texts with similar meanings end up close together, which makes search by meaning possible."
   },
   {
@@ -1450,7 +1450,7 @@
     "The model runs on more computers",
     "The model reads longer documents"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "A higher temperature makes less likely words more likely to be chosen. That adds variety, not accuracy."
   },
   {
@@ -1463,7 +1463,7 @@
     "Checking an answer for small mistakes before you use it",
     "Choosing the cheapest model that can do the job"
    ],
-   "u": "/articles/how-fine-tuning-works",
+   "u": "/articles/how-fine-tuning-works/",
    "e": "Fine tuning changes the model itself. A prompt only changes what you ask it."
   },
   {
@@ -1476,7 +1476,7 @@
     "You can use it for any purpose, with no licence conditions",
     "You can trust that its answers were checked by the public"
    ],
-   "u": "/articles/what-open-source-ai-means",
+   "u": "/articles/what-open-source-ai-means/",
    "e": "Open weights means the trained numbers are available. The data, the training method and the licence are separate questions."
   },
   {
@@ -1489,7 +1489,7 @@
     "It chooses which questions the model should refuse",
     "It removes the words that the model thinks are wrong"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Attention helps the model use context. It's how a model can work out what a word such as \"it\" refers to."
   },
   {
@@ -1502,7 +1502,7 @@
     "Sending the same prompt to several models at once",
     "Loading a prompt automatically when a page opens"
    ],
-   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "u": "/news/prompt-injection-still-breaks-ai-agents/",
    "e": "A web page, email or file can contain instructions meant for the AI. This matters most when the AI can take actions."
   },
   {
@@ -1515,7 +1515,7 @@
     "It asks a human expert when it is not sure",
     "It always shows the true reason for its answer"
    ],
-   "u": "/articles/how-reasoning-models-work",
+   "u": "/articles/how-reasoning-models-work/",
    "e": "Reasoning models use more computing at answer time. This helps with multi step problems, but costs more and takes longer."
   },
   {
@@ -1528,7 +1528,7 @@
     "A prompt has more text than the context window allows",
     "An answer is longer than the user asked for"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "An overfitted model has memorised its examples. It hasn't learned the pattern behind them."
   },
   {
@@ -1541,7 +1541,7 @@
     "Protecting a model's weights from being copied",
     "Translating prompts from one language to another"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "MCP is an open standard. It lets AI apps connect to outside tools and data without a new custom link each time."
   },
   {
@@ -1554,7 +1554,7 @@
     "Reinforcement learning from games",
     "The first model that could create images from text"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Most modern language models are based on the transformer."
   },
   {
@@ -1567,7 +1567,7 @@
     "Writing the first system prompt for a new chatbot",
     "Cleaning the data before a person looks at it"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Pretraining gives a language model its general abilities. Later training shapes how it behaves."
   },
   {
@@ -1580,7 +1580,7 @@
     "To delete everything that it learned from books and websites",
     "To move a model from one data centre to another"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "A pretrained model continues text. Post-training turns it into something that works like an assistant."
   },
   {
@@ -1593,7 +1593,7 @@
     "Repeated learning on hidden facts",
     "Reduced loss for high frequency"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "People compare or rate answers, and the model is trained towards the ones they prefer."
   },
   {
@@ -1606,7 +1606,7 @@
     "It may stop working after a fixed number of chats",
     "It may only answer the people who trained it"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "People often prefer confident or agreeable answers. This can lead to flattery, also called sycophancy."
   },
   {
@@ -1619,7 +1619,7 @@
     "The words that a user types in a prompt",
     "The countries where a model is available"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Weights are the main kind of parameter. Large models can have billions of them."
   },
   {
@@ -1632,7 +1632,7 @@
     "No, smaller models are always better",
     "Yes, but only for answers in English"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Size can help, but well trained smaller models can beat larger ones on many tasks."
   },
   {
@@ -1645,7 +1645,7 @@
     "Changing the weights of a model to reduce its mistakes",
     "Explaining a model's decision to a customer"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Training builds the model. Inference is when you use it."
   },
   {
@@ -1658,7 +1658,7 @@
     "Some languages contain more facts than others",
     "Providers add extra tokens for each country where they sell"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "If a language was rare in the data, its words are often split into more pieces. This can cost more."
   },
   {
@@ -1671,7 +1671,7 @@
     "It puts the most important point of the answer in the first line of the reply",
     "It allows only the single most likely token each time"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "It cuts off the unlikely options, then chooses from the group that's left."
   },
   {
@@ -1684,7 +1684,7 @@
     "The first question that a new user asks in a chat app",
     "A list of errors for the technical team"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "The app's maker usually writes it. It can set the role, the rules and the tone."
   },
   {
@@ -1697,7 +1697,7 @@
     "Using a prompt with only a few words",
     "Letting only a few people use a model at first"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "The examples show the pattern you want. With no examples, it's called zero shot."
   },
   {
@@ -1710,7 +1710,7 @@
     "Using a model that has no training data",
     "Setting the temperature to zero"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "The model uses only your instruction and what it learned during training."
   },
   {
@@ -1723,7 +1723,7 @@
     "It reads the date from your computer",
     "It's told to avoid all recent topics"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "Without search, the model may not know that something has changed."
   },
   {
@@ -1736,7 +1736,7 @@
     "Asking the model to answer in a serious and professional tone",
     "Running the model on a computer in your office"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "Grounding lets you compare the answer with a source. It lowers the risk of invented facts."
   },
   {
@@ -1749,7 +1749,7 @@
     "It forgets its training when the window is full",
     "It can no longer produce short answers"
    ],
-   "u": "/articles/what-is-a-large-language-model",
+   "u": "/articles/what-is-a-large-language-model/",
    "e": "Being able to fit a text isn't the same as using every part of it well."
   },
   {
@@ -1762,7 +1762,7 @@
     "Sending a prompt to one friend after another",
     "Asking a model to continue a story without ever stopping"
    ],
-   "u": "/articles/how-reasoning-models-work",
+   "u": "/articles/how-reasoning-models-work/",
    "e": "Working through steps can improve answers on problems that have several parts."
   },
   {
@@ -1775,7 +1775,7 @@
     "For a short greeting to a colleague",
     "For repeating a sentence in capital letters"
    ],
-   "u": "/articles/how-reasoning-models-work",
+   "u": "/articles/how-reasoning-models-work/",
    "e": "Simple tasks rarely need the extra thinking time."
   },
   {
@@ -1788,7 +1788,7 @@
     "The number of public tests that a model passed last year",
     "Computing power used to collect training data"
    ],
-   "u": "/articles/how-reasoning-models-work",
+   "u": "/articles/how-reasoning-models-work/",
    "e": "Reasoning models use more of it to work through a problem."
   },
   {
@@ -1801,7 +1801,7 @@
     "They never contain any mistakes",
     "They are the only subjects that models can learn"
    ],
-   "u": "/articles/how-reasoning-models-work",
+   "u": "/articles/how-reasoning-models-work/",
    "e": "A clear right or wrong result gives a strong signal for training."
   },
   {
@@ -1814,7 +1814,7 @@
     "It checks if the user has paid for the model",
     "It chooses which data should be deleted"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Without it, many layers would act like one simple layer."
   },
   {
@@ -1827,7 +1827,7 @@
     "Making a copy of the training data for safety",
     "Moving a trained model back to an older version if it fails"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Training uses that information to adjust the weights."
   },
   {
@@ -1840,7 +1840,7 @@
     "How many users stop using an AI tool each month",
     "How much data is lost when a file is copied"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Training tries to make the loss smaller."
   },
   {
@@ -1853,7 +1853,7 @@
     "Sorting the training data from the easiest to the most difficult",
     "Lowering the price of a model after its release"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Each step moves the weights in a direction that should lower the loss."
   },
   {
@@ -1866,7 +1866,7 @@
     "Make the training data larger",
     "Make the model refuse new examples"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "The steps are too big, so training can jump past good values."
   },
   {
@@ -1879,7 +1879,7 @@
     "They are the only chips that can multiply numbers",
     "They stop models from learning wrong facts"
    ],
-   "u": "/articles/what-are-neural-networks",
+   "u": "/articles/what-are-neural-networks/",
    "e": "Training needs a huge number of similar calculations, which GPUs run in parallel."
   },
   {
@@ -1892,7 +1892,7 @@
     "To hide the weaker results from the public and the press",
     "To have a copy if the main computer fails"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "Testing on training data can make a model look better than it is."
   },
   {
@@ -1905,7 +1905,7 @@
     "The model has too much text in its context window to read",
     "The model is used by too few people"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "An underfitted model does badly even on its training data."
   },
   {
@@ -1918,7 +1918,7 @@
     "Learning from labels written by experts only",
     "Learning how to make a computer stronger"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "The system tries actions and learns which ones lead to better results."
   },
   {
@@ -1931,7 +1931,7 @@
     "How quickly it checks a new email",
     "How many emails it can store in one folder"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "Low precision means that good emails are wrongly marked as spam."
   },
   {
@@ -1944,7 +1944,7 @@
     "How often users opened their spam folder",
     "How well it remembers old passwords"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "Low recall means that a lot of spam gets through."
   },
   {
@@ -1957,7 +1957,7 @@
     "Several chatbots that vote on the best answer",
     "A model that learned only from expert textbooks"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Only the chosen parts, called experts, do the work. This lets a large model run with less computing."
   },
   {
@@ -1970,7 +1970,7 @@
     "A model gives longer answers every month",
     "Training data is translated from English into several other languages"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "A model can get worse when the world changes, so its results need watching."
   },
   {
@@ -1983,7 +1983,7 @@
     "Letting one employee teach AI to a colleague",
     "Sending training data between two countries under a contract"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "It often needs less data than training a new model from the beginning."
   },
   {
@@ -1996,7 +1996,7 @@
     "Data about clothes and materials",
     "Data that has been deleted by mistake and restored from a backup"
    ],
-   "u": "/articles/what-is-machine-learning",
+   "u": "/articles/what-is-machine-learning/",
    "e": "It can help when real data is rare or private, but it can also copy mistakes from its source."
   },
   {
@@ -2009,7 +2009,7 @@
     "It refuses to work with some users",
     "It explains why two pictures are beautiful"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "It learns the difference between groups. A generative model learns to create examples."
   },
   {
@@ -2022,7 +2022,7 @@
     "They can only draw objects that have names",
     "They work only in black and white"
    ],
-   "u": "/articles/what-is-generative-ai",
+   "u": "/articles/what-is-generative-ai/",
    "e": "Newer models are better at this, but exact details still need checking."
   },
   {
@@ -2035,7 +2035,7 @@
     "They change it into a black and white sketch with fewer details",
     "They read the file name to guess what it shows"
    ],
-   "u": "/articles/how-multimodal-ai-works",
+   "u": "/articles/how-multimodal-ai-works/",
    "e": "Each patch is treated a little like a token in a text."
   },
   {
@@ -2048,7 +2048,7 @@
     "How to make a caption longer",
     "How to delete images without captions"
    ],
-   "u": "/articles/how-multimodal-ai-works",
+   "u": "/articles/how-multimodal-ai-works/",
    "e": "Matching pairs are pulled closer together, and wrong pairs are pushed apart."
   },
   {
@@ -2061,7 +2061,7 @@
     "It can see behind the objects in a photo",
     "The photo had too few words in it"
    ],
-   "u": "/articles/how-multimodal-ai-works",
+   "u": "/articles/how-multimodal-ai-works/",
    "e": "A model can lean on what usually appears together, instead of what's really in the picture."
   },
   {
@@ -2074,7 +2074,7 @@
     "Asking you to write your question again",
     "Saving your question so that the next user gets it faster"
    ],
-   "u": "/articles/ai-search-engines-explained",
+   "u": "/articles/ai-search-engines-explained/",
    "e": "One question can become several searches before any page is read."
   },
   {
@@ -2087,7 +2087,7 @@
     "Deleting every page that has no links",
     "Showing the oldest results first"
    ],
-   "u": "/articles/ai-search-engines-explained",
+   "u": "/articles/ai-search-engines-explained/",
    "e": "A second step looks more carefully at the results and moves the most useful ones up."
   },
   {
@@ -2100,7 +2100,7 @@
     "It was written before computers could play games",
     "It takes many years to finish one test"
    ],
-   "u": "/articles/what-is-agi",
+   "u": "/articles/what-is-agi/",
    "e": "A system can sound human and still fail at simple tasks."
   },
   {
@@ -2113,7 +2113,7 @@
     "AI should first be tested in small countries before large ones",
     "Models should become smaller every year"
    ],
-   "u": "/articles/what-is-agi",
+   "u": "/articles/what-is-agi/",
    "e": "Others think that something important is still missing. The question isn't settled."
   },
   {
@@ -2126,7 +2126,7 @@
     "Joining several short answers into one long answer",
     "Paying for documents in several parts"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "Chunks that are too big or too small can make the search worse."
   },
   {
@@ -2139,7 +2139,7 @@
     "It keeps passwords and payment details safe from attackers",
     "It trains a language model from the beginning"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "It stores embeddings and quickly finds the ones that are closest to your question."
   },
   {
@@ -2152,7 +2152,7 @@
     "It always ignores the documents that it finds",
     "It answers only from its training data"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "Good sources lower the risk. They don't remove it."
   },
   {
@@ -2165,7 +2165,7 @@
     "Using the same search engine on both a phone and a laptop",
     "Searching free pages and paid pages separately"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "Keywords are good for exact names and codes. Search by meaning is good for different wording."
   },
   {
@@ -2178,7 +2178,7 @@
     "So that it uses more tokens and gives longer answers every time",
     "So that the documents never need an update"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "A clear \"not found\" is more useful than an invented answer."
   },
   {
@@ -2191,7 +2191,7 @@
     "The model has too many parameters",
     "The users ask their questions too politely"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "RAG can only be as current as its documents."
   },
   {
@@ -2204,7 +2204,7 @@
     "When you have no examples of good results",
     "When a clear prompt already works well"
    ],
-   "u": "/articles/how-fine-tuning-works",
+   "u": "/articles/how-fine-tuning-works/",
    "e": "Try prompting first. Fine tuning costs more work and needs good examples."
   },
   {
@@ -2217,7 +2217,7 @@
     "Checking if a text was written by a model",
     "Giving a chatbot a longer memory for names"
    ],
-   "u": "/articles/how-fine-tuning-works",
+   "u": "/articles/how-fine-tuning-works/",
    "e": "It's cheaper than updating every weight in a large model."
   },
   {
@@ -2230,7 +2230,7 @@
     "A chatbot deletes all of its old chats after an update",
     "A company loses its training data in a fire"
    ],
-   "u": "/articles/how-fine-tuning-works",
+   "u": "/articles/how-fine-tuning-works/",
    "e": "Training on narrow examples can damage abilities that the model had before."
   },
   {
@@ -2243,7 +2243,7 @@
     "Mixing two models by adding their names together",
     "Cooling the computers in a data centre"
    ],
-   "u": "/articles/how-fine-tuning-works",
+   "u": "/articles/how-fine-tuning-works/",
    "e": "The smaller model can be faster and cheaper, while keeping some of the larger one's ability."
   },
   {
@@ -2256,7 +2256,7 @@
     "It adds more layers to the network, so the model is more accurate",
     "It divides the training data between two companies"
    ],
-   "u": "/articles/how-fine-tuning-works",
+   "u": "/articles/how-fine-tuning-works/",
    "e": "The model needs less memory. It may lose a little quality."
   },
   {
@@ -2269,7 +2269,7 @@
     "Read, print, save, then close the program",
     "Train, test, release, then train again"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "The loop continues until the goal is reached or a limit stops it."
   },
   {
@@ -2282,7 +2282,7 @@
     "It helps the agent to remember its training",
     "It lets the agent take more actions without asking for approval"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "Agents can get stuck and try the same thing again and again."
   },
   {
@@ -2295,7 +2295,7 @@
     "The model builds a new tool from the beginning",
     "The app chooses the cheapest model for every new user who signs in"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "The model writes a structured request. The surrounding software decides whether to run it."
   },
   {
@@ -2308,7 +2308,7 @@
     "A chatbot uses a human name and a photo",
     "An AI is trained only on texts written by one person"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "It's most useful where mistakes are expensive or can't be undone."
   },
   {
@@ -2321,7 +2321,7 @@
     "An answer that was checked and signed by an engineer",
     "A picture that shows how a building was made"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "A fixed format lets other software read and check the result."
   },
   {
@@ -2334,7 +2334,7 @@
     "They stop the model from inventing facts",
     "They are the only way to train a new model"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "Save the input, the output and the actions, so you can find the step that failed."
   },
   {
@@ -2347,7 +2347,7 @@
     "It continues with the next step as if this one had worked correctly",
     "It deletes the task and reports success"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "A failed step should be visible. Hidden errors spread to later steps."
   },
   {
@@ -2360,7 +2360,7 @@
     "Open source models can't be downloaded",
     "Open weights are only for students"
    ],
-   "u": "/articles/what-open-source-ai-means",
+   "u": "/articles/what-open-source-ai-means/",
    "e": "Rebuilding a model also needs information about the data, the code and the training."
   },
   {
@@ -2373,7 +2373,7 @@
     "The number of letters in its name",
     "The time of day it was released"
    ],
-   "u": "/articles/what-open-source-ai-means",
+   "u": "/articles/what-open-source-ai-means/",
    "e": "Some licences limit commercial use, certain purposes or very large companies."
   },
   {
@@ -2386,7 +2386,7 @@
     "The model will always beat the largest models",
     "You don't need any technical knowledge to set it up"
    ],
-   "u": "/articles/what-open-source-ai-means",
+   "u": "/articles/what-open-source-ai-means/",
    "e": "You get more control, but you also take on the cost, the security and the maintenance."
   },
   {
@@ -2399,7 +2399,7 @@
     "Output has to be checked by a person before the provider can send it to you",
     "Output is saved forever by the provider"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "The model can read input tokens together, but it must write output step by step."
   },
   {
@@ -2412,7 +2412,7 @@
     "A test that every AI model must pass before release",
     "An official licence for people who use AI"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "With an API, your own software can send a request to a model and get the answer back."
   },
   {
@@ -2425,7 +2425,7 @@
     "The number of languages a model knows",
     "The age of a model's training data"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "Low latency matters for live chat. It matters less for work that runs overnight."
   },
   {
@@ -2438,7 +2438,7 @@
     "It corrects spelling mistakes before the model reads them",
     "It saves the best answer and shows it to every user"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "It helps when many requests start with the same long text."
   },
   {
@@ -2451,7 +2451,7 @@
     "The longest word that a model can write",
     "The lowest price that a provider may charge"
    ],
-   "u": "/best/best-large-language-models",
+   "u": "/best/best-large-language-models/",
    "e": "If you send too many requests, the service may refuse some of them for a while."
   },
   {
@@ -2464,7 +2464,7 @@
     "A model has used all of its available tokens before the end of the test",
     "A company has published too many results in one year"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "When everyone gets close to 100%, you need a harder test."
   },
   {
@@ -2477,7 +2477,7 @@
     "A list of the people who built a model",
     "A message that warns users about rising costs"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "Good evals use realistic examples and clear rules for a right answer."
   },
   {
@@ -2490,7 +2490,7 @@
     "It's always easier than a public test",
     "It lets you skip checking the answers"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "Public questions can end up in training data. Private ones are safer."
   },
   {
@@ -2503,7 +2503,7 @@
     "The first model learns from the grade at once",
     "It works only if both models are free"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "AI judges can save time, but compare some of their grades with human ones."
   },
   {
@@ -2516,7 +2516,7 @@
     "Answer B was written by an older model",
     "Answer A was checked against a source"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "Style, length and confidence can influence what people prefer."
   },
   {
@@ -2529,7 +2529,7 @@
     "Updates always make every answer worse at first",
     "Prompts work only once in each model"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "A new version can change the tone, the format or the accuracy."
   },
   {
@@ -2542,7 +2542,7 @@
     "Testing whether the prompt works in other languages too",
     "Measuring how fast the model replies to a short prompt"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "A new prompt can fix one case and break another, so you run your old test cases again."
   },
   {
@@ -2555,7 +2555,7 @@
     "A list of the most expensive AI models and their prices",
     "Answers that the model itself said were good"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "You compare the AI's answers with these trusted ones each time you change something."
   },
   {
@@ -2568,7 +2568,7 @@
     "Count how many documents are stored in the whole library",
     "Check if the final answer is polite and well written"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "Testing search and answers separately shows you which part has the problem."
   },
   {
@@ -2581,7 +2581,7 @@
     "The answer copies the writing style of the documents",
     "The answer is the same each time you ask the question"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "A faithful answer adds nothing that the documents don't support. It can still be wrong if the documents are wrong."
   },
   {
@@ -2594,7 +2594,7 @@
     "Training a model on too many examples from one place",
     "Writing prompts that favour one company"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "People can stop checking when a system usually seems right."
   },
   {
@@ -2607,7 +2607,7 @@
     "It works only on texts that are more than a year old",
     "It can tell you which person typed the text"
    ],
-   "u": "/articles/how-to-check-ai-output",
+   "u": "/articles/how-to-check-ai-output/",
    "e": "Human texts can be flagged by mistake, so a score alone isn't proof."
   },
   {
@@ -2620,7 +2620,7 @@
     "The link opens in a different language",
     "The source is a page that asks you to pay before you can read the rest"
    ],
-   "u": "/articles/ai-search-engines-explained",
+   "u": "/articles/ai-search-engines-explained/",
    "e": "The page exists, so the mistake is easy to miss. Look for the exact claim."
   },
   {
@@ -2633,7 +2633,7 @@
     "A prompt that's sent through a mobile phone",
     "An instruction that the user forgot to include"
    ],
-   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "u": "/news/prompt-injection-still-breaks-ai-agents/",
    "e": "The user may never see the instruction, but the AI can still read it."
   },
   {
@@ -2646,7 +2646,7 @@
     "A failure that shuts down a whole data centre for a day",
     "A free version of a paid AI tool"
    ],
-   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "u": "/news/prompt-injection-still-breaks-ai-agents/",
    "e": "It targets the model's rules. Prompt injection often attacks an app through content that it reads."
   },
   {
@@ -2659,7 +2659,7 @@
     "Letting only one person speak to it",
     "Giving it no instructions, so that it can't misunderstand"
    ],
-   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "u": "/news/prompt-injection-still-breaks-ai-agents/",
    "e": "If something goes wrong, limited access means limited damage."
   },
   {
@@ -2672,7 +2672,7 @@
     "One that has no internet access and no tools",
     "One that only translates text that you typed"
    ],
-   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "u": "/news/prompt-injection-still-breaks-ai-agents/",
    "e": "The risk grows when an agent reads untrusted content, sees private data and can send it somewhere."
   },
   {
@@ -2685,7 +2685,7 @@
     "Making all AI models give the same answer",
     "Formatting the text in an AI answer"
    ],
-   "u": "/articles/what-is-artificial-intelligence",
+   "u": "/articles/what-is-artificial-intelligence/",
    "e": "It's about goals and behaviour, especially as systems become more capable."
   },
   {
@@ -2698,7 +2698,7 @@
     "It has the same rules for every system",
     "It applies only to robots in factories"
    ],
-   "u": "/news/eu-ai-act-high-risk-deadline-moved",
+   "u": "/news/eu-ai-act-high-risk-deadline-moved/",
    "e": "The law is based on risk. Check the official text for current dates and duties."
   },
   {
@@ -2711,7 +2711,7 @@
     "A model can't work without this information",
     "Fair models are not allowed to use any data"
    ],
-   "u": "/use-ai/hr",
+   "u": "/use-ai/hr/",
    "e": "Details such as job history or clubs can act as a proxy for the thing you removed."
   }
  ],
@@ -2726,7 +2726,7 @@
     "The tools become slower each time they're used",
     "Long tasks always need a higher temperature"
    ],
-   "u": "/articles/how-ai-agents-work",
+   "u": "/articles/how-ai-agents-work/",
    "e": "Each step depends on the ones before it, so one small mistake can spoil the rest. Shorter tasks and checks between the steps help."
   },
   {
@@ -2739,7 +2739,7 @@
     "The embeddings change each time you send a document",
     "The model can only read one document at a time"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "More context isn't always better. Fewer, more relevant passages often give better answers."
   },
   {
@@ -2752,7 +2752,7 @@
     "The model, by moving to a larger one",
     "The prompt, by asking it to be more accurate"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "The model never saw the right document. A better model or prompt can't use information that isn't there."
   },
   {
@@ -2765,7 +2765,7 @@
     "Tell the model in the prompt to be very accurate",
     "Choose a model with a larger context window"
    ],
-   "u": "/articles/retrieval-augmented-generation",
+   "u": "/articles/retrieval-augmented-generation/",
    "e": "For facts that change often, look them up when they're needed. Fine tuning is better for changing behaviour than for storing fresh facts."
   },
   {
@@ -2778,7 +2778,7 @@
     "Your questions use too few tokens for the model",
     "The public test was harder than your questions"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "This is called contamination. A model can do well on a test it has already seen. Your own private test tells you more."
   },
   {
@@ -2791,7 +2791,7 @@
     "Use a larger model, because it's harder to trick",
     "Lower the temperature, so that it follows its rules"
    ],
-   "u": "/news/prompt-injection-still-breaks-ai-agents",
+   "u": "/news/prompt-injection-still-breaks-ai-agents/",
    "e": "Prompts and better models can help, but they can fail. Limits and approval still protect you when the AI is tricked."
   },
   {
@@ -2804,7 +2804,7 @@
     "A clear warning when the model isn't sure",
     "The same answer from every other model"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Temperature controls randomness, not truth. A model can give the same wrong answer every time."
   },
   {
@@ -2817,7 +2817,7 @@
     "Split them across several smaller requests",
     "Fine tune the model again before each request"
    ],
-   "u": "/articles/how-language-models-work",
+   "u": "/articles/how-language-models-work/",
    "e": "Prompt caching reuses the work on an identical beginning. So the fixed part goes first, and the part that changes goes last."
   },
   {
@@ -2830,7 +2830,7 @@
     "The model checked each of its steps against a real source",
     "The model would give the same steps if you asked again"
    ],
-   "u": "/articles/how-reasoning-models-work",
+   "u": "/articles/how-reasoning-models-work/",
    "e": "The visible steps can be useful, but they aren't a guaranteed record. Check the answer itself."
   },
   {
@@ -2843,7 +2843,7 @@
     "The model must be trained again before you test it",
     "A prompt can't be changed once search is added"
    ],
-   "u": "/articles/how-ai-models-are-evaluated",
+   "u": "/articles/how-ai-models-are-evaluated/",
    "e": "One of the changes may even have made things worse. Change one thing at a time and run the same tests."
   }
  ]

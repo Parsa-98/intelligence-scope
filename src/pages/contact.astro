@@ -7,7 +7,7 @@ const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "ContactPage",
   name: "Contact Thinking Gravity",
-  url: new URL("/contact", site).href,
+  url: new URL("/contact/", site).href,
 };
 ---
 
@@ -47,7 +47,7 @@ const jsonld = {
         <p>
           Include a link to the article and the sentence you are disputing, with
           a source if you have one. How corrections are handled is set out in the
-          <a href="/editorial-policy">editorial policy</a>.
+          <a href="/editorial-policy/">editorial policy</a>.
         </p>
       </div>
 
@@ -64,7 +64,7 @@ const jsonld = {
         <h2>Reader questions</h2>
         <p>
           If a question comes up often enough it becomes an article. Several of
-          the pieces in <a href="/learn">Learn</a> started that way.
+          the pieces in <a href="/learn/">Learn</a> started that way.
         </p>
       </div>
 
@@ -73,14 +73,14 @@ const jsonld = {
         <p>
           Say where the article will appear. Non-commercial use with clear
           attribution and a link back is usually fine. The details are in the
-          <a href="/terms-of-use">terms of use</a>.
+          <a href="/terms-of-use/">terms of use</a>.
         </p>
       </div>
 
       <div class="note">
         <h2>Pitching an article</h2>
         <p>
-          Read <a href="/write-for-us">write for us</a> first, then send the
+          Read <a href="/write-for-us/">write for us</a> first, then send the
           pitch through this form.
         </p>
       </div>

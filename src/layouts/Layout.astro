@@ -22,7 +22,8 @@ const {
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", site).href;
+// Every address ends with a slash: the canonical, the sitemap and the internal links all agree.
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), site).href;
 const ogImage = new URL(image, site).href;
 const ogImageAlt = altFor(image, title);
 
@@ -32,6 +33,11 @@ const org = {
   name: "Thinking Gravity",
   url: site.href,
   logo: new URL("/logo-512.webp", site).href,
+  founder: {
+    "@type": "Person",
+    name: "Parsa Abbasi",
+    sameAs: ["https://www.linkedin.com/in/parsaabbasii/"],
+  },
   description:
     "An independent publication explaining artificial intelligence in plain language.",
 };
@@ -123,13 +129,15 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 
     <style is:global>
       :root {
-        --navy: #071b38;
-        --blue: #1167cc;
-        --blue-dark: #0d54a6;
-        --cyan: #31aeea;
-        --slate: #5c6c80;
-        --line: #e6ecf3;
-        --canvas: #fafcff;
+        /* Colours: the dark greens and creams of the homepage. The old names are kept
+           so every page picks them up; --navy is the ink, --blue the accent. */
+        --navy: #083f34;
+        --blue: #07513f;
+        --blue-dark: #063d30;
+        --cyan: #96341b;
+        --slate: #39564e;
+        --line: #e7dfc6;
+        --canvas: #fff9ea;
 
         /* Type. See TYPOGRAPHY.md: headings in Caprasimo, everything else in Figtree.
            Use these names and sizes everywhere; never write a font or size by hand. */
@@ -187,7 +195,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 
       body {
         margin: 0;
-        background: #fff;
+        background: #fff9ea; /* the cream of the homepage */
         color: var(--navy);
         font: 400 var(--fs-body) / 1.6 var(--font-body);
         -webkit-font-smoothing: antialiased;
@@ -345,7 +353,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .prose {
       font-size: var(--fs-read);
       line-height: 1.7;
-      color: #22364f;
+      color: #1f3d35;
       }
 
       .prose > p:first-of-type {
@@ -411,7 +419,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .prose code {
       font-family: var(--font-code);
       font-size: 0.9em;
-      background: #eef3f9;
+      background: #f3ead0;
       padding: 0.12em 0.4em;
       border-radius: 4px;
       }
@@ -468,7 +476,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       border: 1px solid var(--line);
       border-left: 3px solid var(--blue);
       border-radius: 12px;
-      background: #f6f9fd;
+      background: #fff6df;
       }
 
       .prose .copy-box-title,
@@ -484,7 +492,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       font-family: var(--font-code);
       font-size: 0.9em;
       line-height: 1.6;
-      color: #22364f;
+      color: #1f3d35;
       user-select: all;
       }
 
@@ -624,7 +632,7 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       }
 
       .prose tbody tr:nth-child(even) {
-      background: #fafcff;
+      background: #fff9ea;
       }
 
       /* On a phone a table becomes its own scroll area. min-width has to go with

@@ -1,325 +1,80 @@
 ---
+// The About page. Its body is copied from about.html (the part between its START
+// and END comments) with the text unchanged. Fonts and colours come from the site.
 import Layout from "../layouts/Layout.astro";
 import { crumbsFor } from "../data/site.js";
-import Arrow from "../components/Arrow.astro";
-import { posts } from "../lib/posts.js";
-
-const principles = [
-  {
-    title: "Mechanism before metaphor",
-    body: "Analogies are useful for a first pass and misleading if you stop there. We explain what a system is actually doing, then offer the shortcut.",
-  },
-  {
-    title: "Uncertainty stated as uncertainty",
-    body: "AI has genuine open questions. Where evidence is thin or researchers disagree, we say so instead of picking the tidier answer.",
-  },
-  {
-    title: "Dates on anything perishable",
-    body: "Benchmark scores, prices and capabilities expire fast. Any claim that depends on a moment in time carries that moment.",
-  },
-  {
-    title: "Useful, not long",
-    body: "An article ends when the point is made. Length is not a measure of effort, and word count is not a strategy we are interested in.",
-  },
-];
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "AboutPage",
   name: "About Thinking Gravity",
-  url: new URL("/about", site).href,
+  url: new URL("/about/", site).href,
 };
 ---
 
 <Layout
-  title="About Thinking Gravity | Why This Site Exists"
-  description="Thinking Gravity exists to help people understand artificial intelligence and use it well in their own work. Here is what we publish and the standards we hold ourselves to."
+  title="About Thinking Gravity | Parsa Abbasi’s Story"
+  description="Parsa Abbasi started Thinking Gravity because he was afraid of falling behind on AI too. Read how a store manager’s curiosity led to AI."
   keywords="about Thinking Gravity, why Thinking Gravity, AI education site, understand AI, learn to use AI"
   jsonld={jsonld}
   activeNav="about"
   crumbs={crumbsFor("about", "About")}
 >
-  <section class="shell page-head">
-    <p class="eyebrow">About</p>
-    <h1>Helping people keep up with the AI era</h1>
-    <p class="lede">
-      Thinking Gravity was created for a simple reason. Artificial
-      intelligence is changing how ordinary work gets done, and most people have
-      had no fair chance to understand it. This site exists to close that gap:
-      to raise what people actually know about AI, and to help them use it well
-      in their own work and daily life.
-    </p>
-  </section>
-
-  <section class="shell body">
-    <div class="prose-col prose">
-      <p>
-        Most writing about AI fails in one of two directions. It either assumes
-        you already work in the field, or it flattens the subject so far that
-        you finish the article knowing nothing you could use. Both leave the
-        reader exactly where they started.
-      </p>
-      <p>
-        Every article here starts from the same question: what would somebody
-        need to understand for this to make sense, and in what order? That
-        constraint shapes the writing more than any style guide could. It is why
-        the pieces in <a href="/learn">Learn</a> build on each other,
-        why the deeper explainers state plainly which idea
-        they assume you already have, and why the
-        <a href="/use-ai">Use AI</a> guides are organised around tasks rather
-        than tools.
-      </p>
-
-      <h2>What we publish</h2>
-      <p>
-        Explainers, technical deep dives, practical guides to applying AI to
-        real work, dated news with the primary source attached, and comparisons
-        in <a href="/best">Best Picks</a>. Every comparison carries the date its
-        facts were checked, says where its figures came from, and states plainly
-        where we have relied on a vendor's own numbers rather than testing
-        something ourselves. What we do not publish is funding rumours,
-        predictions about the next five years, or a ranked list of companies we
-        have no way to verify. Those age badly, or were never true to begin
-        with.
-      </p>
-      <p>
-        The aim is that somebody who reads this site for an hour comes away able
-        to judge for themselves: what a system is doing, where it is reliable,
-        where it will confidently be wrong, and which of their own tasks it
-        should touch.
-      </p>
-
-      <h2>How an article gets made</h2>
-      <p>
-        Research starts from primary sources where they exist: papers, model
-        documentation, published evaluation code. Press releases are treated as
-        claims by an interested party, not as evidence. Where a claim rests on a
-        single study, the article says so.
-      </p>
-      <p>
-        AI tools are used in producing this site, which would be an odd thing to
-        hide on a site about AI. How they are used, and what a person is
-        responsible for before anything is published, is set out in the
-        <a href="/editorial-policy">editorial policy</a>, along with how
-        corrections are handled.
-      </p>
-
-      <h2>Independence</h2>
-      <p>
-        Thinking Gravity is independently owned and published. It carries no
-        advertising and no sponsored content, and nothing on the site is written
-        to promote a product. If that ever changes, it will be disclosed here
-        and on the article itself before you read a word of it.
-      </p>
-
-      <h2>Get in touch</h2>
-      <p>
-        Corrections take priority over everything else. Story tips, reader
-        questions and pitches all go through the same form on the
-        <a href="/contact">contact page</a>. If you want to write for us, start
-        with the <a href="/write-for-us">pitching guidelines</a>.
-      </p>
-    </div>
-
-    <aside class="side">
-      <span class="eyebrow">In brief</span>
-      <dl class="facts">
-        <div><dt>Started</dt><dd>2026</dd></div>
-        <div><dt>Published</dt><dd>{posts.length} articles and 10 guides</dd></div>
-        <div>
-          <dt>Covers</dt>
-          <dd>Explainers, deep dives, analysis and practical guides</dd>
-        </div>
-        <div><dt>Schedule</dt><dd>As pieces are finished, not to a calendar</dd></div>
-        <div><dt>Advertising</dt><dd>None</dd></div>
-        <div>
-          <dt>Contact</dt>
-          <dd><a href="/contact">Send a message</a></dd>
-        </div>
-      </dl>
-    </aside>
-  </section>
-
-  <section class="shell principles">
-    <div class="sec-head">
-      <div>
-        <h2>The standards we hold ourselves to</h2>
-        <p>Four rules that decide what gets published and what gets cut.</p>
-      </div>
-    </div>
-    <ul class="principle-grid">
-      {
-        principles.map((p, i) => (
-          <li>
-            <span class="pnum">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="shell start">
-    <div class="start-panel">
-      <div>
-        <h2>Start reading</h2>
-        <p>
-          If you are new to the subject, the beginner path takes about half an
-          hour and sets up everything else on the site.
-        </p>
-      </div>
-      <a class="btn" href="/start">
-        Start here
-        <Arrow />
-      </a>
-    </div>
-  </section>
-</Layout>
-
-<style>
-  .body {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-top: 3.5rem;
-  }
-
-  @media (min-width: 940px) {
-    .body {
-      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-      gap: 4.5rem;
-    }
-  }
-
-  .prose-col {
-    max-width: 44rem;
-    border-top: 2px solid var(--navy);
-    padding-top: 2rem;
-  }
-
-  .side {
-    border-top: 1px solid var(--line);
-    padding-top: 2rem;
-  }
-
-  .facts {
-    margin: 1.2rem 0 0;
-  }
-
-  .facts > div {
-    padding: 0.95rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .facts dt {
-    font-weight: 600;
-    font-size: var(--fs-label);
-    line-height: 1.3;
-    color: var(--slate);
-  }
-
-  .facts dd {
-    margin: 0.35rem 0 0;
-    font-size: var(--fs-body);
-    line-height: 1.5;
-  }
-
-  .principles,
-  .start {
-    padding-top: var(--section);
-  }
-
-  .principle-grid {
-    list-style: none;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  @media (min-width: 680px) {
-    .principle-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1040px) {
-    .principle-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .principle-grid li {
-    background: #fff;
-    padding: 1.9rem 1.5rem 2.1rem;
-  }
-
-  .pnum {
-    font-weight: 600;
-    font-size: var(--fs-label);
-    line-height: 1.3;
-    color: var(--cyan);
-  }
-
-  .principle-grid h3 {
-    font-size: var(--fs-h3);
-    line-height: 1.24;
-    margin: 0.7rem 0 0;
-  }
-
-  .principle-grid p {
-    margin: 0.6rem 0 0;
-    font-size: var(--fs-body);
-    line-height: 1.6;
-    color: var(--slate);
-  }
-
-  .start-panel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-    padding: 2.5rem;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
-  }
-
-  .start-panel h2 {
-    font-size: var(--fs-h2);
-    line-height: 1.16;
-  }
-
-  .start-panel p {
-    margin: 0.8rem 0 0;
-    max-width: 56ch;
-    color: var(--slate);
-    line-height: 1.6;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    height: 56px;
-    padding: 0 1.7rem;
-    border-radius: 9px;
-    background: var(--blue);
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    font-size: var(--fs-ui);
-    line-height: 1.3;
-  }
-
-  .btn:hover {
-    background: var(--blue-dark);
-  }
+<div class="ab">
+<style is:inline>
+.ab{--ab-ink:var(--tg-ink,#083f34);--ab-mute:var(--tg-mute,#39564e);--ab-line:var(--tg-line,#94a99a);--ab-head:var(--font-head);--ab-body:var(--font-body);
+ background:var(--tg-bg,#fff9ea);color:var(--ab-ink);font:400 1.1875rem/1.7 var(--ab-body)}
+.ab *{box-sizing:border-box}.ab-col{max-width:720px;margin:0 auto;padding:0 20px}
+.ab h1,.ab h2{font-family:var(--ab-head);font-weight:400;font-style:normal;font-synthesis:none;color:inherit;text-wrap:balance;margin:0}
+.ab h1{font-size:clamp(2.125rem,1.43rem + 2.95vw,3.5rem);line-height:1.08;letter-spacing:-.01em;padding-top:clamp(48px,7vw,88px)}
+.ab h2{font-size:clamp(1.625rem,1.31rem + 1.34vw,2.25rem);line-height:1.16;margin:56px 0 0}
+.ab p{margin:18px 0 0;text-wrap:pretty}.ab h1+p{margin-top:24px}
+.ab-pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;margin-top:40px}
+.ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}.ab-act .ab-btn{margin:0}.ab-in{color:#ffcf87;font-weight:600;font-size:1.0625rem;text-underline-offset:4px}.ab-in:hover{color:#ffe0ad}
+.ab-end{background:#073f35;color:#fff7e2;margin-top:clamp(64px,8vw,96px);overflow:hidden}
+.ab-duo{max-width:1184px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}.ab-say{padding:clamp(56px,7vw,92px) 0;align-self:center}
+.ab-me{position:relative;max-width:500px;width:100%;margin:clamp(40px,5vw,64px) 0 0 auto}.ab-me:before{content:"";position:absolute;left:4%;right:4%;top:2%;aspect-ratio:1;border-radius:50%;background:#e9a94f}.ab-me img{position:relative;display:block;width:100%;height:auto}
+.ab-end h2{margin:0}
+.ab-sign{font-family:var(--ab-head);font-size:1.5rem;line-height:1.3;margin-top:36px!important}.ab-sign span{display:block;font:400 1.0625rem/1.5 var(--ab-body);color:#c9dacb}
+.ab-btn{display:inline-block;margin-top:32px;background:#ffcf87;color:#083f34;border-radius:999px;padding:15px 28px;font:600 1.0625rem/1.3 var(--ab-body);text-decoration:none}.ab-btn:hover{background:#ffe0ad}
+.ab a:focus-visible{outline:3px solid #c8372d;outline-offset:4px}
+.ab-more{max-width:1184px;margin:0 auto;padding:clamp(52px,6vw,80px) 20px clamp(60px,8vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;font-size:1.0625rem;line-height:1.6;color:var(--ab-mute)}
+.ab-more h2{font-size:1.4375rem;margin:0;color:var(--ab-ink)}.ab-more p{margin-top:12px}.ab-more a{color:var(--ab-ink);font-weight:600;text-underline-offset:3px}
+@media(max-width:860px){.ab-duo{grid-template-columns:minmax(0,1fr);max-width:720px;gap:0}.ab-say{padding-bottom:8px}.ab-me{max-width:360px;margin:36px auto 0}.ab-more{grid-template-columns:minmax(0,1fr);max-width:720px}}
 </style>
+<article>
+<div class="ab-col">
+<h1>I was afraid of falling behind on AI too</h1>
+<p>Every week there’s a new AI model, a new tool and a new thing you “must” know. Many people look at all of it and feel the same fear: what if I’m already too late?</p>
+<p>I know that fear. One day, I was one of those people.</p>
+<p>So I had an idea. What if all the important things about AI were in one place, in simple words, and could take you from beginner to AI native? That’s how Thinking Gravity started.</p>
+<img class="ab-pic" src="/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp" width="828" height="466" alt="A person with a red umbrella standing where three paths lead to golden mountains">
+<h2>It started in a store</h2>
+<p>My name is Parsa Abbasi. I began my career in 2017 as a salesman. Later I became an assistant manager, and then the manager.</p>
+<p>As a manager, I always wanted to predict what our visitors would do. How many started from the left side of the store? Why did one part sell more than another? I studied the data, changed things based on what I saw, and our sales grew. I loved that feeling.</p>
+<p>But a store only has so many visitors. I wanted to understand more people.</p>
+<h2>From visitors to search</h2>
+<p>In 2020 I started learning SEO. The question was the same, but the store was now the whole internet. What are people looking for, and why?</p>
+<p>SEO taught me how to search well, how to find data I can trust, and how to turn it into something useful. That’s still how I work today, in SEO and in AI search.</p>
+<h2>Now I’m trying to understand AI</h2>
+<p>Today I work with AI every day. I build automated workflows with it, and I’m still curious about the same thing: how does it work, and how does it make its decisions?</p>
+<p>I’m still learning. There’s a lot to learn. Here I collect the parts that matter most, so your path can be easier than mine.</p>
+</div>
+<div class="ab-end"><div class="ab-duo"><div class="ab-say">
+<h2>You’re not too late</h2>
+<p>Many people think becoming AI native is only for a few very technical people. It isn’t. It’s easier than you think, but it does take effort and practice.</p>
+<p>So don’t be afraid. Read a little, try it, and try again. You’ll start to see the difference in your work and in your life.</p>
+<p>You could be the next AI native in your company. Or maybe you’ll use what you learn here to build a company of your own.</p>
+<p class="ab-sign">Parsa Abbasi<span>Founder of Thinking Gravity</span></p>
+<div class="ab-act"><a class="ab-btn" href="/ai-skills-test/">Find your AI level</a><a class="ab-in" href="https://www.linkedin.com/in/parsaabbasii/" target="_blank" rel="noopener me">Connect with me on LinkedIn</a></div>
+</div>
+<div class="ab-me"><img src="/img/about/parsa-abbasi.webp" width="905" height="931" alt="Parsa Abbasi, founder of Thinking Gravity"></div>
+</div></div>
+</article>
+<div class="ab-more">
+<section><h2>How an article gets made</h2><p>We follow five steps, called the <a href="/#gravity-loop">Gravity Loop</a>. Research starts from primary sources where they exist: papers, model documentation and published evaluation code. Press releases are treated as claims, not as evidence.</p><p>AI tools are used in producing this site. Our <a href="/editorial-policy/">editorial policy</a> explains how, and what a person must check before anything is published.</p></section>
+<section><h2>Independence</h2><p>Thinking Gravity is independently owned and published. It carries no advertising and no sponsored content, and nothing on the site is written to promote a product.</p><p>If that ever changes, it will be disclosed here and on the article itself before you read a word of it.</p></section>
+<section><h2>Get in touch</h2><p>Corrections take priority over everything else. Story tips and reader questions go through the form on the <a href="/contact/">contact page</a>.</p><p>If you want to write for us, start with the <a href="/write-for-us/">pitching guidelines</a>.</p></section>
+</div>
+</div>
+</Layout>

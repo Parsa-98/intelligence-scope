@@ -138,7 +138,7 @@ Laid out side by side, the range of output prices on this list is not subtle.
 
 From twenty eight cents to fifty dollars per million output tokens is a factor of 178. The capability difference between the top and the bottom of that range is real, and it is nowhere near 178 times.
 
-That does not make the expensive models bad value. It means the question is never "which model is best" but "at what point does the extra capability pay for itself on this task", and for most tasks running at volume, the answer arrives sooner than people expect. Our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated) covers why the benchmark scores that justify the premium are so hard to translate into your own workload.
+That does not make the expensive models bad value. It means the question is never "which model is best" but "at what point does the extra capability pay for itself on this task", and for most tasks running at volume, the answer arrives sooner than people expect. Our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers why the benchmark scores that justify the premium are so hard to translate into your own workload.
 
 ## A price per token is not a price per word
 
@@ -159,7 +159,7 @@ The lesson generalises beyond one vendor. Before you commit to a model on price,
 
 ## What the benchmarks can and cannot settle
 
-Capability claims on this page lean on vendor published figures, because that is largely what exists. When [Claude Opus 5 launched](/news/claude-opus-5-thinking-by-default), the reported jumps were concentrated in agentic benchmarks, with FrontierBench going from 18.7% to 43.3% and computer use from 55.7% to 70.57%. Those are Anthropic's numbers, run by Anthropic.
+Capability claims on this page lean on vendor published figures, because that is largely what exists. When [Claude Opus 5 launched](/news/claude-opus-5-thinking-by-default/), the reported jumps were concentrated in agentic benchmarks, with FrontierBench going from 18.7% to 43.3% and computer use from 55.7% to 70.57%. Those are Anthropic's numbers, run by Anthropic.
 
 That is still useful information. A lab choosing which benchmarks to publish is telling you where it spent its engineering budget, and that is a genuine signal about what the model is for. It is not an independent result and we do not present it as one.
 
@@ -173,8 +173,8 @@ Four questions settle it faster than any list.
 
 **How long is your input, and can you control it?** If you cannot control it, avoid tiered pricing, because Gemini's boundary at 200,000 tokens turns an unpredictable prompt into an unpredictable bill.
 
-**Does the work need reasoning, or does it need throughput?** These are different products at different prices, and using a reasoning model for extraction is the most common way to overspend. [How reasoning models work](/articles/how-reasoning-models-work) explains what the extra money is buying.
+**Does the work need reasoning, or does it need throughput?** These are different products at different prices, and using a reasoning model for extraction is the most common way to overspend. [How reasoning models work](/articles/how-reasoning-models-work/) explains what the extra money is buying.
 
-**What happens if this vendor changes the deal?** DeepSeek has already said prices are rising. Anthropic has a scheduled increase on 1 September. Open weights, covered in [what open source AI means](/articles/what-open-source-ai-means), are the only answer to that question that does not depend on somebody else's roadmap.
+**What happens if this vendor changes the deal?** DeepSeek has already said prices are rising. Anthropic has a scheduled increase on 1 September. Open weights, covered in [what open source AI means](/articles/what-open-source-ai-means/), are the only answer to that question that does not depend on somebody else's roadmap.
 
 Most teams should run two models, not one: something small and cheap for the high volume path, and something strong for the cases that fail it. That is nearly always cheaper than picking a single model good enough for the hardest case and paying that rate for everything.

@@ -1,11 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import MazeHero from "../components/home/MazeHero.astro";
-import AIFunnel from "../components/home/AIFunnel.astro";
+import AINative from "../components/home/AINative.astro";
+import LendAHand from "../components/home/LendAHand.astro";
 import StartCards from "../components/home/StartCards.astro";
 import NextWord from "../components/home/NextWord.astro";
-import FourSteps from "../components/home/FourSteps.astro";
-import OnYourDesk from "../components/home/OnYourDesk.astro";
 import GravityLoop from "../components/home/GravityLoop.astro";
 import QuestionScene from "../components/home/QuestionScene.astro";
 import Walker from "../components/home/Walker.astro";
@@ -32,12 +31,11 @@ const jsonld = {
   jsonld={jsonld}
 >
   <div class="tg-home">
-    <MazeHero next="#ai-funnel" />
-    <AIFunnel />
+    <MazeHero next="#start" />
+    <AINative />
+    <LendAHand />
     <StartCards />
     <NextWord />
-    <FourSteps />
-    <OnYourDesk />
     <GravityLoop />
     <QuestionScene />
     <Walker />

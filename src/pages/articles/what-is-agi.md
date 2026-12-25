@@ -51,7 +51,7 @@ Keep that gap in mind. Much of the AGI conversation is conducted between people 
 
 ## What exists today, for contrast
 
-Essentially all deployed AI is **narrow**: capable inside a defined domain and useless outside it. [What artificial intelligence covers](/articles/what-is-artificial-intelligence) sets out that distinction in full.
+Essentially all deployed AI is **narrow**: capable inside a defined domain and useless outside it. [What artificial intelligence covers](/articles/what-is-artificial-intelligence/) sets out that distinction in full.
 
 The reason it feels blurrier than it used to is that large language models are narrow across an unusually wide range. One system drafts an email, explains a legal concept, writes working code and translates Japanese. That is not general intelligence, and it is not the old picture of narrow either, and honest people disagree about how much that matters.
 
@@ -63,7 +63,7 @@ The Turing test was the historical answer and it has aged badly. It measures whe
 
 Every replacement proposal hits one of two problems.
 
-**Benchmark saturation.** A test gets defined, models improve until they beat it, and it becomes clear the test measured something narrower than intended. This has happened repeatedly, which should make anyone cautious about the next one. [How AI models are evaluated](/articles/how-ai-models-are-evaluated) covers the pattern.
+**Benchmark saturation.** A test gets defined, models improve until they beat it, and it becomes clear the test measured something narrower than intended. This has happened repeatedly, which should make anyone cautious about the next one. [How AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers the pattern.
 
 **Contamination.** If the test material appeared anywhere in the training data, a high score may reflect memorisation rather than capability. With training sets spanning much of the public internet, guaranteeing a clean test is genuinely hard.
 
@@ -101,7 +101,7 @@ Rather than tracking predictions, watch for capabilities today's systems clearly
 - **Reliable self-assessment.** Knowing what it does not know, consistently enough that the signal is worth trusting.
 - **Long-horizon coherence.** Pursuing a goal over days or weeks without drifting or losing the thread.
 
-Progress on any one of these would tell you more than another benchmark record. [Reasoning models](/articles/how-reasoning-models-work) are the current attempt at the fourth, and they are worth watching for that reason.
+Progress on any one of these would tell you more than another benchmark record. [Reasoning models](/articles/how-reasoning-models-work/) are the current attempt at the fourth, and they are worth watching for that reason.
 
 ## Why the term needs handling carefully
 
@@ -111,4 +111,4 @@ The practical advice is unglamorous. When you meet a claim about AGI, ask what d
 
 ---
 
-For the ground floor of all this, start with [what artificial intelligence actually means](/articles/what-is-artificial-intelligence). For what today's most capable systems are really doing, [how large language models work](/articles/how-language-models-work) is the honest answer.
+For the ground floor of all this, start with [what artificial intelligence actually means](/articles/what-is-artificial-intelligence/). For what today's most capable systems are really doing, [how large language models work](/articles/how-language-models-work/) is the honest answer.

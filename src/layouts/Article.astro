@@ -1,13 +1,19 @@
 ---
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
+import Byline from "../components/Byline.astro";
 import { crumbsFor, articleSection } from "../data/site.js";
 import ArticleCard from "../components/ArticleCard.astro";
 import Arrow from "../components/Arrow.astro";
 import Toc from "../components/Toc.astro";
 import Takeaways from "../components/Takeaways.astro";
 import Faq from "../components/Faq.astro";
-import { posts, formatDate } from "../lib/posts.js";
+import EndLinks from "../components/EndLinks.astro";
+import { practice, readNextOverride } from "../data/practice.js";
+import { pageInfo } from "../lib/pages.js";
+// Loaded when the page renders, not when this file loads: posts.js reads every
+// content page, and a page that uses this layout must finish loading first.
+const { posts, formatDate } = await import("../lib/posts.js");
 
 const { frontmatter, url, headings = [] } = Astro.props;
 const f = frontmatter;
@@ -16,13 +22,19 @@ const faq = f.faq ?? [];
 const section = articleSection(url ?? Astro.url.pathname);
 const crumbs = crumbsFor(section, f.short ?? f.title);
 // Read next: Learn articles point at the Learn page, the checking article at Use AI
-const sectionHref = section === "use-ai" ? "/use-ai" : "/learn";
+const sectionHref = section === "use-ai" ? "/use-ai/" : "/learn/";
 const sectionLabel = section === "use-ai" ? "Use AI" : "Learn";
 
 const here = Astro.url.pathname.replace(/\/$/, "");
 const others = posts.filter((p) => p.url?.replace(/\/$/, "") !== here);
 const sameCluster = others.filter((p) => p.cluster === f.cluster);
-const readNext = [...sameCluster, ...others.filter((p) => p.cluster !== f.cluster)].slice(0, 3);
+const slug = here.split("/").pop();
+// most articles show three related articles; a few point somewhere else (data/practice.js)
+const readNext = readNextOverride[slug]
+  ? await Promise.all(readNextOverride[slug].map(pageInfo))
+  : [...sameCluster, ...others.filter((p) => p.cluster !== f.cluster)]
+      .slice(0, 3)
+      .map((p) => ({ category: p.topic, title: p.title, summary: p.description, href: p.url, date: p.date, readingTime: p.readingTime, image: p.image }));
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 
@@ -32,10 +44,10 @@ const article = {
   description: f.description,
   image: new URL(f.image, site).href,
   datePublished: f.date,
-  dateModified: f.date,
-  author: { "@type": "Organization", name: "Thinking Gravity" },
+  dateModified: f.updated ?? f.date,
+  author: { "@type": "Person", name: "Parsa Abbasi", url: new URL("/about/", site).href },
   publisher: { "@id": new URL("/#organization", site).href },
-  mainEntityOfPage: new URL(here || "/", site).href,
+  mainEntityOfPage: new URL(here + "/", site).href,
   articleSection: sectionLabel,
   keywords: f.keywords,
 };
@@ -73,6 +85,8 @@ const jsonld = faq.length
         <h1>{f.title}</h1>
         <p class="standfirst">{f.description}</p>
         <p class="meta">
+          <Byline />
+          <span class="sep" aria-hidden="true">&middot;</span>
           <time datetime={f.date}>{formatDate(f.date)}</time>
           <span class="sep" aria-hidden="true">&middot;</span>
           <span>{f.readingTime}</span>
@@ -101,6 +115,7 @@ const jsonld = faq.length
           <slot />
         </div>
         <Faq items={faq} />
+        <EndLinks practice={practice[slug]} />
       </div>
     </div>
   </article>
@@ -116,7 +131,7 @@ const jsonld = faq.length
       </a>
     </div>
     <div class="next-grid">
-      {readNext.map((p) => <ArticleCard category={p.topic} title={p.title} summary={p.description} href={p.url} date={p.date} readingTime={p.readingTime} image={p.image} imageAlt="" />)}
+      {readNext.map((p) => <ArticleCard category={p.category} title={p.title} summary={p.summary} href={p.href} date={p.date} readingTime={p.readingTime} image={p.image} imageAlt="" />)}
     </div>
   </section>
 </Layout>
