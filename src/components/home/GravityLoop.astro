@@ -1,0 +1,98 @@
+---
+// The Gravity Loop: how we check AI information. Copied from gravity-loop.html
+// (the part between its START and END comments) with its text, design and
+// movement unchanged. Fonts and colours come from the site (--font-head,
+// --font-body and the homepage's --tg-* colours). All text is in the HTML;
+// the script only opens and closes steps and turns the umbrella round the loop.
+---
+
+<section class="gl" id="gravity-loop" aria-labelledby="gl-title">
+<style is:inline>
+.gl{--gl-ink:var(--tg-ink,#083f34);--gl-mute:var(--tg-mute,#39564e);--gl-line:var(--tg-line,#94a99a);--gl-kick:var(--tg-kick,#96341b);--gl-bg:var(--tg-bg,#fff9ea);--gl-red:#c8372d;
+ --gl-head:var(--font-head);--gl-body:var(--font-body);
+ background:var(--gl-bg);color:var(--gl-ink);font:400 1.0625rem/1.55 var(--gl-body);padding:clamp(60px,8vw,104px) 0}
+.gl *{box-sizing:border-box}.gl-in{max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.2vw,40px)}
+.gl h2,.gl h3{font-family:var(--gl-head);font-weight:400;font-style:normal;font-synthesis:none;color:inherit;margin:0;text-wrap:balance}
+.gl-top{max-width:800px;margin:0 auto clamp(36px,5vw,64px);text-align:center}.gl h2{font-size:clamp(2rem,1.4rem + 2.3vw,3.125rem);line-height:1.08;letter-spacing:-.01em}
+.gl-top p{margin:18px auto 0;max-width:36em;font-size:1.1875rem;color:var(--gl-mute);text-wrap:pretty}
+.gl-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:start}
+.gl-art{position:sticky;top:110px}.gl-art svg{display:block;width:100%;height:auto;overflow:visible}
+.gl-seg{fill:none;stroke:#dfe5cf;stroke-width:13;stroke-linecap:round;transition:stroke .4s}.gl-seg.on{stroke:var(--gl-red)}
+.gl-dot{fill:var(--gl-bg);stroke:var(--gl-ink);stroke-width:3.5}.gl-no{font:600 20px var(--gl-body);fill:var(--gl-ink);text-anchor:middle}
+.gl-nm{font:600 23px var(--gl-body);fill:var(--gl-ink);transition:fill .3s}.gl-nm.on{fill:var(--gl-kick)}.gl-mid{font:400 42px var(--gl-head);fill:var(--gl-ink);text-anchor:middle}.gl-hit{fill:transparent;cursor:pointer}
+.gl-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--gl-line)}.gl-steps>li{position:relative;margin:0;padding:16px 20px;border-bottom:1px solid var(--gl-line);cursor:pointer;transition:background .3s}
+.gl-steps>li:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gl-red);transform:scaleY(0);transition:transform .3s}.gl-steps>li.on{background:#fff1d3;cursor:default}.gl-steps>li.on:before{transform:none}
+.gl-steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:32px 1fr;align-items:baseline;width:100%;font:400 1.375rem/1.25 var(--gl-head);color:var(--gl-ink)}.gl-steps button:focus-visible{outline:2px solid var(--gl-red);outline-offset:4px}
+.gl-steps i{font:600 1.0625rem/1 var(--gl-body);color:var(--gl-kick)}.gl-short{margin:4px 0 0 32px;color:var(--gl-mute)}
+.gl-more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.3,1)}.gl-more>div{overflow:hidden;min-height:0;padding-left:32px}
+.gl-js>div .gl-steps>li:not(.on) .gl-more{grid-template-rows:0fr}.gl-js>div .gl-steps>li:not(.on) .gl-more>div{visibility:hidden}
+.gl-more ul{margin:14px 0 0;padding:0;list-style:none}.gl-more li{position:relative;margin:0 0 7px;padding-left:20px}.gl-more li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--gl-red)}
+.gl-ex{margin:14px 0 6px;padding-top:12px;border-top:1px solid #94a99a88;color:var(--gl-mute)}.gl-ex strong{color:var(--gl-ink)}
+.gl-link{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-weight:600;color:var(--gl-ink);text-decoration:none}.gl-link:hover{color:var(--gl-kick)}.gl-link svg{width:20px;height:12px;transition:transform .2s}.gl-link:hover svg{transform:translateX(4px)}
+@media(max-width:900px){.gl-grid{grid-template-columns:minmax(0,1fr)}.gl-art{position:static;width:100%;max-width:520px;margin:0 auto}.gl-nm{font-size:30px}.gl-no{font-size:24px}.gl-steps>li{padding:16px 14px}.gl-top{text-align:left}}
+@media(prefers-reduced-motion:reduce){.gl *{transition:none!important}}
+</style>
+<div class="gl-in">
+<div class="gl-top">
+<h2 id="gl-title">The Gravity Loop: how we check AI information</h2>
+<p>The Gravity Loop is a five-step method for checking AI information and turning it into a guide you can use. The steps are Collect, Evaluate, Interpret, Solve and Refine.</p>
+</div>
+<div class="gl-grid">
+<div class="gl-art"><svg viewBox="-375 -300 750 560" role="img" aria-label="The Gravity Loop, a circle of five steps: 1 Collect, 2 Evaluate, 3 Interpret, 4 Solve, 5 Refine, then back to 1"><path class="gl-seg" d="M52.0 -208.6A215 215 0 0 1 182.3 -113.9"/><circle class="gl-dot" cx="0.0" cy="-215.0" r="23"/><text class="gl-no" x="0.0" y="-208.0">1</text><text class="gl-nm" style="text-anchor:middle" x="0.0" y="-264.0">Collect</text><path class="gl-seg" d="M214.5 -15.0A215 215 0 0 1 164.7 138.2"/><circle class="gl-dot" cx="204.5" cy="-66.4" r="23"/><text class="gl-no" x="204.5" y="-59.400000000000006">2</text><text class="gl-nm" style="text-anchor:start" x="247.5" y="-71.1">Evaluate</text><path class="gl-seg" d="M80.5 199.3A215 215 0 0 1 -80.5 199.3"/><circle class="gl-dot" cx="126.4" cy="173.9" r="23"/><text class="gl-no" x="126.4" y="180.9">3</text><text class="gl-nm" style="text-anchor:start" x="152.5" y="241.1">Interpret</text><path class="gl-seg" d="M-164.7 138.2A215 215 0 0 1 -214.5 -15.0"/><circle class="gl-dot" cx="-126.4" cy="173.9" r="23"/><text class="gl-no" x="-126.4" y="180.9">4</text><text class="gl-nm" style="text-anchor:end" x="-152.5" y="241.1">Solve</text><path class="gl-seg" d="M-182.3 -113.9A215 215 0 0 1 -52.0 -208.6"/><circle class="gl-dot" cx="-204.5" cy="-66.4" r="23"/><text class="gl-no" x="-204.5" y="-59.400000000000006">5</text><text class="gl-nm" style="text-anchor:end" x="-247.5" y="-71.1">Refine</text><text class="gl-mid" y="-6">Gravity</text><text class="gl-mid" y="38">Loop</text><g class="gl-ball" transform="translate(0.0 -215.0)"><path d="M0.0 -36.0Q10.3 -31.8 21.2 -29.1Q27.1 -19.7 34.2 -11.1Q33.5 -0.0 34.2 11.1Q27.1 19.7 21.2 29.1Q10.3 31.8 0.0 36.0Q-10.3 31.8 -21.2 29.1Q-27.1 19.7 -34.2 11.1Q-33.5 0.0 -34.2 -11.1Q-27.1 -19.7 -21.2 -29.1Q-10.3 -31.8 -0.0 -36.0Z" fill="#c8372d"/><path d="M0 0L0.0 -36.0M0 0L21.2 -29.1M0 0L34.2 -11.1M0 0L34.2 11.1M0 0L21.2 29.1M0 0L0.0 36.0M0 0L-21.2 29.1M0 0L-34.2 11.1M0 0L-34.2 -11.1M0 0L-21.2 -29.1" stroke="#fff1d9" stroke-width="1.6"/><circle r="3.6" fill="#fff1d9"/></g><path class="gl-hit" d="M0 0L-176.3 -242.7A300 300 0 0 1 176.3 -242.7Z"/><path class="gl-hit" d="M0 0L176.3 -242.7A300 300 0 0 1 285.3 92.7Z"/><path class="gl-hit" d="M0 0L285.3 92.7A300 300 0 0 1 0.0 300.0Z"/><path class="gl-hit" d="M0 0L0.0 300.0A300 300 0 0 1 -285.3 92.7Z"/><path class="gl-hit" d="M0 0L-285.3 92.7A300 300 0 0 1 -176.3 -242.7Z"/></svg></div>
+<div>
+<ol class="gl-steps">
+<li>
+<h3><button type="button"><i>1</i><span>Collect AI sources</span></button></h3>
+<p class="gl-short">We gather the best sources on one AI question.</p>
+<div class="gl-more"><div>
+<ul><li>Official documentation from the AI company</li><li>Research papers and independent benchmarks</li><li>Real prompts, with the answers they gave</li></ul>
+<p class="gl-ex"><strong>Example:</strong> We ask, “Can AI summarise a 50-page report?” Then we collect what the AI company says, what researchers found and some real summaries.</p>
+</div></div>
+</li>
+<li>
+<h3><button type="button"><i>2</i><span>Evaluate AI claims</span></button></h3>
+<p class="gl-short">We check if each claim is reliable and up to date.</p>
+<div class="gl-more"><div>
+<ul><li>Which AI model and version was tested?</li><li>Who ran the test: the AI company or someone independent?</li><li>Is the source real, or did an AI invent it?</li></ul>
+<p class="gl-ex"><strong>Example:</strong> A test of an old model can’t tell us how well today’s model summarises a report.</p>
+</div></div>
+</li>
+<li>
+<h3><button type="button"><i>3</i><span>Interpret AI results</span></button></h3>
+<p class="gl-short">We work out what the results mean, and what they don’t prove.</p>
+<div class="gl-more"><div>
+<ul><li>What the benchmark measured, and what it left out</li><li>Where the model fails, for example with hallucinations</li><li>Whether a different prompt could change the result</li></ul>
+<p class="gl-ex"><strong>Example:</strong> A high score on short texts doesn’t prove that the model can handle 50 pages.</p>
+</div></div>
+</li>
+<li>
+<h3><button type="button"><i>4</i><span>Solve a real task with AI</span></button></h3>
+<p class="gl-short">We turn what we learned into steps you can follow.</p>
+<div class="gl-more"><div>
+<ul><li>A prompt you can copy</li><li>A simple way to check the AI output</li><li>The parts a person should still do</li></ul>
+<p class="gl-ex"><strong>Example:</strong> Ask AI to summarise one chapter at a time. Then check every number against the report.</p>
+</div></div>
+</li>
+<li>
+<h3><button type="button"><i>5</i><span>Refine when AI changes</span></button></h3>
+<p class="gl-short">We test the guide with a real AI tool and improve it.</p>
+<div class="gl-more"><div>
+<ul><li>We run the same prompt more than once, because answers can change</li><li>We compare the AI output with work done by a person</li><li>We update the guide when a new model changes the result</li></ul>
+<p class="gl-ex"><strong>Example:</strong> When a new model comes out, we try the same report again. Then the loop starts over.</p>
+</div></div>
+</li>
+</ol>
+<a class="gl-link" href="/articles/how-to-check-ai-output">Learn how to check AI output yourself <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
+</div>
+</div>
+</div>
+<script is:inline>
+(()=>{const root=document.getElementById("gravity-loop"),$=s=>[...root.querySelectorAll(s)],li=$(".gl-steps>li"),seg=$(".gl-seg"),nm=$(".gl-nm"),ball=$(".gl-ball")[0],still=matchMedia("(prefers-reduced-motion:reduce)");let a=0,raf;
+const put=()=>{const r=a*Math.PI/180;ball.setAttribute("transform",`translate(${215*Math.sin(r)} ${-215*Math.cos(r)}) rotate(${a*2.5})`)};
+function pick(k,ms=900){[li,seg,nm].forEach(g=>g.forEach((x,i)=>x.classList.toggle("on",i===k)));li.forEach((x,i)=>x.querySelector("button").setAttribute("aria-expanded",i===k));
+const from=a,to=a+((k*72-a)%360+540)%360-180,t0=performance.now();cancelAnimationFrame(raf);if(still.matches||!ms){a=to;return put()}
+const f=n=>{const p=Math.min(1,(n-t0)/ms);a=from+(to-from)*(1-Math.pow(1-p,3));put();if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+li.forEach((x,i)=>{const m=x.querySelector(".gl-more");m.id="gl-step-"+(i+1);x.querySelector("button").setAttribute("aria-controls",m.id);x.addEventListener("click",()=>x.classList.contains("on")||pick(i))});
+$(".gl-hit").forEach((h,i)=>h.addEventListener("click",()=>pick(i)));root.classList.add("gl-js");pick(0,0)})();
+</script>
+</section>
