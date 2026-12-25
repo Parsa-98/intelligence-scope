@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/News.astro
 title: "Prompt Injection Still Breaks AI Agents"
+short: "Prompt injection still breaks agents"
 description: "Researchers ran 3,168 adversarial attempts against two AI web agents. Direct attacks succeeded more than 79% of the time. The finding that matters is that no configuration they tested was robust."
 topic: "Safety"
 date: "2026-07-14"

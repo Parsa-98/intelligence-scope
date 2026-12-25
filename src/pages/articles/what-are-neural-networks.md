@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Are Neural Networks? Layers, Weights and Learning"
+short: "What are neural networks"
 description: "Start with one artificial neuron doing three simple things, then stack a few million of them. Here is what a neural network is, how training changes it, and why depth mattered."
 cluster: "AI Basics"
-topic: "AI Basics"
+topic: "Beginner"
 date: "2026-07-27"
 updated: "2026-08-09"
 readingTime: "10 min read"

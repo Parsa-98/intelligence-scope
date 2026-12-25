@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is Machine Learning? Training, Inference and Generalisation"
+short: "What is machine learning"
 description: "Machine learning replaces hand-written rules with examples. Here is the same feature built both ways, what training actually does, and the one mistake that ruins a model."
 cluster: "AI Basics"
-topic: "AI Basics"
+topic: "Beginner"
 date: "2026-07-31"
 updated: "2026-08-09"
 readingTime: "9 min read"

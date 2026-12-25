@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How Fine Tuning Works And Where It Went"
+short: "How fine tuning works"
 description: "Fine tuning changes a model's weights rather than its instructions. Here is what that buys you, what it cannot do, and why the largest API vendors quietly stopped offering it."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-08-15"
 readingTime: "11 min read"
 image: "/img/illustrations/articles/how-fine-tuning-works-violin-peg.webp"

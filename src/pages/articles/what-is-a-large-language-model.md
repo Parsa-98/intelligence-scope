@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is a Large Language Model? A Plain-English Guide"
+short: "What is a large language model"
 description: "A large language model does one thing: guess what comes next. Here is what that looks like from the inside, what it is not, and the four limits that follow from the mechanism."
 cluster: "AI Basics"
-topic: "AI Basics"
+topic: "Beginner"
 date: "2026-08-02"
 updated: "2026-08-09"
 readingTime: "10 min read"

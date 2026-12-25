@@ -1,6 +1,7 @@
 ---
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
+import { crumbsFor } from "../data/site.js";
 import Arrow from "../components/Arrow.astro";
 import { bySlug, formatDate } from "../lib/posts.js";
 
@@ -8,7 +9,7 @@ const {
   title,
   description,
   keywords = "",
-  eyebrow = "Guides",
+  eyebrow = "Use AI",
   heading,
   lede,
   image,
@@ -20,6 +21,19 @@ const {
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const here = Astro.url.pathname.replace(/\/$/, "");
+// short names for the breadcrumb, by guide address
+const GUIDE_NAMES = {
+  marketing: "Marketing",
+  hr: "HR",
+  finance: "Finance",
+  support: "Customer Support",
+  operations: "Operations",
+  work: "Work",
+  learn: "Learn",
+  create: "Create",
+  everyday: "Everyday life",
+};
+const crumbs = crumbsFor("use-ai", GUIDE_NAMES[here.split("/").pop()] ?? heading);
 
 // Every guide leads with how to check what AI gives back, then its own picks.
 const CHECKING = "how-to-check-ai-output";
@@ -37,7 +51,7 @@ const graph = {
   author: { "@type": "Organization", name: "Thinking Gravity" },
   publisher: { "@id": new URL("/#organization", site).href },
   mainEntityOfPage: new URL(here || "/", site).href,
-  articleSection: "Guides",
+  articleSection: "Use AI",
   keywords,
 };
 
@@ -60,15 +74,9 @@ const jsonld = faq.length
   image={image}
   type="article"
   jsonld={jsonld}
-  activeNav="Guides"
+  activeNav="use-ai"
+  crumbs={crumbs}
 >
-  <div class="shell crumbs-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/use-ai">Guides</a>
-    </nav>
-  </div>
 
   <section class="shell head">
     <div class="head-text">
@@ -117,7 +125,7 @@ const jsonld = faq.length
                   <img src={p.image} alt={altFor(p.image)} width="1200" height="675" loading="lazy" />
                 </span>
                 <span class="n-body">
-                  <span class="n-cat">{p.cluster}</span>
+                  <span class="n-cat">{p.topic}</span>
                   <span class="n-title">{p.title}</span>
                   <span class="n-sum">{p.description}</span>
                 </span>
@@ -132,25 +140,9 @@ const jsonld = faq.length
 </Layout>
 
 <style>
-  .crumbs-wrap {
-    padding-top: 2.25rem;
-  }
 
-  .crumbs {
-    display: flex;
-    gap: 0.55rem;
-    font-size: 0.8125rem;
-    color: var(--slate);
-  }
 
-  .crumbs a {
-    color: var(--slate);
-    text-decoration: none;
-  }
 
-  .crumbs a:hover {
-    color: var(--blue);
-  }
 
   .head {
     display: grid;

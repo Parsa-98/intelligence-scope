@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How AI Agents Work: Planning, Tools and the Agent Loop"
+short: "How AI agents work"
 description: "An agent is a language model wrapped in a loop with tools and memory. Here is the loop underneath every agent product, and where it reliably breaks."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-08-06"
 readingTime: "9 min read"
 image: "/img/illustrations/articles/how-ai-agents-work-mechanical-bird.webp"

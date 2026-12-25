@@ -74,7 +74,7 @@ export const journey = [
     n: "01",
     title: "Understand",
     body: "Learn the basics of AI.",
-    href: "/ai-basics",
+    href: "/learn",
   },
   {
     n: "02",
@@ -92,6 +92,6 @@ export const journey = [
     n: "04",
     title: "Improve",
     body: "Become more effective with AI in work and life.",
-    href: "/deep-dives",
+    href: "/learn#models-and-agents",
   },
 ];

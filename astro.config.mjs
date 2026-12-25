@@ -14,14 +14,6 @@ export default defineConfig({
   // link ("the address is<a ...>"). Leaving the markup as written costs a few
   // KB before gzip and keeps the prose correct.
   compressHTML: false,
-  redirects: {
-    // Latest was replaced by AI News
-    '/latest': '/news',
-    '/articles': '/news',
-    // /compare/<slug> pages are listed on the Best AI hub
-    '/compare': '/best',
-    // removed pages: the site does not sell advertising and uses no affiliate links
-    '/advertise': '/contact',
-    '/affiliate-disclosure': '/editorial-policy',
-  },
+  // Redirects live in public/_redirects, as real 301s from Netlify. Astro's own
+  // redirects option would only write meta refresh pages, so it is not used.
 });

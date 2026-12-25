@@ -1,6 +1,7 @@
 ---
 import { altFor } from "../data/illustrations.js";
 import Layout from "../layouts/Layout.astro";
+import { crumbsFor, articleSection, sections } from "../data/site.js";
 import { posts, formatDate } from "../lib/posts.js";
 
 // The whole archive is small, so search runs in the browser over a JSON blob.
@@ -9,7 +10,7 @@ const index = posts.map((p) => ({
   t: p.title,
   d: p.description,
   u: p.url,
-  c: p.cluster,
+  c: sections[articleSection(p.url)].label,
   k: `${p.keyword} ${p.keywords}`,
   dt: p.date,
   r: p.readingTime,
@@ -19,10 +20,11 @@ const index = posts.map((p) => ({
 
 <Layout
   title="Search | Thinking Gravity"
-  description="Search every explainer, deep dive and analysis piece published by Thinking Gravity."
+  description="Search every article, guide, best pick and news story on Thinking Gravity."
   keywords="search AI articles, find AI explainer"
   noindex={true}
   newsletter={false}
+  crumbs={crumbsFor("", "Search")}
 >
   <section class="shell page-head">
     <p class="eyebrow">Search</p>
@@ -51,7 +53,7 @@ const index = posts.map((p) => ({
             <a href={p.url}>
               <span class="thumb"><img src={p.image} alt={altFor(p.image)} width="1200" height="675" loading="lazy" /></span>
               <span class="body">
-                <span class="cat">{p.cluster}</span>
+                <span class="cat">{sections[articleSection(p.url)].label}</span>
                 <span class="title">{p.title}</span>
                 <span class="sum">{p.description}</span>
                 <span class="meta">
@@ -67,7 +69,7 @@ const index = posts.map((p) => ({
     </ul>
     <p class="empty" id="empty" hidden>
       Nothing matched that. Try a broader word, or browse
-      <a href="/ai-basics">AI Basics</a> and <a href="/deep-dives">Deep Dives</a>.
+      <a href="/start">Start Here</a>, <a href="/learn">Learn</a> or <a href="/use-ai">Use AI</a>.
     </p>
   </section>
 

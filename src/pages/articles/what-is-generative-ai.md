@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is Generative AI? How Models Create Text and Images"
+short: "What is generative AI"
 description: "Sorting things and making things are completely different jobs. Here is what generative AI actually does, the three families you will meet, and why it invents things."
 cluster: "AI Basics"
-topic: "AI Basics"
+topic: "Beginner"
 date: "2026-07-29"
 updated: "2026-08-09"
 readingTime: "9 min read"

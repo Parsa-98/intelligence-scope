@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How Multimodal AI Works: Text, Images and Audio in One Model"
+short: "How multimodal AI works"
 description: "Multimodal models put different kinds of data into one shared representation. Here is how that is built, what it unlocks, and where it still falls down."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-07-16"
 readingTime: "8 min read"
 image: "/img/illustrations/articles/multimodal-ai-prism.webp"

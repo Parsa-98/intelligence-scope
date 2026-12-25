@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/News.astro
 title: "The Numbers Behind The 2026 AI Index"
+short: "The 2026 AI Index in numbers"
 description: "Private investment more than doubled to $344.66 billion, the United States shipped 59 notable models to China's 35, and industry built 93 of them against academia's two. What the figures support, and what they do not."
 topic: "Research"
 date: "2026-07-07"

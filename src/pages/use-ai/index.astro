@@ -1,6 +1,7 @@
 ---
 import { altFor, guideCovers } from "../../data/illustrations.js";
 import Layout from "../../layouts/Layout.astro";
+import { crumbsFor } from "../../data/site.js";
 import Arrow from "../../components/Arrow.astro";
 import { departments, practical } from "../../data/workflow.js";
 
@@ -32,11 +33,12 @@ const jsonld = {
   title="How to Use AI: Practical Guides by Role and by Goal"
   description="Practical, plain-language guides to using AI for real work: marketing, HR, finance, support and operations, plus everyday use at work, learning, creating and personal life."
   keywords="how to use AI, practical AI guides, AI for work, AI use cases, applying AI"
-  activeNav="Guides"
+  activeNav="use-ai"
+  crumbs={crumbsFor("use-ai", "Use AI")}
   jsonld={jsonld}
 >
   <section class="shell page-head">
-    <p class="eyebrow">Guides</p>
+    <p class="eyebrow">Use AI</p>
     <h1>Practical guides to actually using AI</h1>
     <p class="lede">
       Understanding how AI works is one thing. Knowing which of your tasks it
@@ -119,8 +121,8 @@ const jsonld = {
           everything else easier to judge.
         </p>
       </div>
-      <a class="btn" href="/ai-basics">
-        Explore AI Basics
+      <a class="btn" href="/learn">
+        Go to Learn
         <Arrow />
       </a>
     </div>

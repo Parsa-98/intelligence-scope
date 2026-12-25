@@ -1,10 +1,13 @@
 ---
 import Layout from "./Layout.astro";
+import { crumbsFor } from "../data/site.js";
 
-const { title, description, keywords = "", eyebrow, heading, lede, noindex = false } = Astro.props;
+// crumb: short name for the breadcrumb (defaults to the heading); section: the site section, if any
+const { title, description, keywords = "", eyebrow, heading, lede, noindex = false, crumb, section = "" } = Astro.props;
+const crumbs = crumbsFor(section, crumb ?? heading);
 ---
 
-<Layout title={title} description={description} keywords={keywords} noindex={noindex}>
+<Layout title={title} description={description} keywords={keywords} noindex={noindex} activeNav={section} crumbs={crumbs}>
   <section class="shell page-head">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{heading}</h1>

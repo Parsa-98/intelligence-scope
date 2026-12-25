@@ -3,6 +3,8 @@ import { altFor } from "../data/illustrations.js";
 import Header from "../components/Header.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Footer from "../components/Footer.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { sections } from "../data/site.js";
 
 const {
   title = "Thinking Gravity",
@@ -14,6 +16,8 @@ const {
   type = "website",
   jsonld = null,
   noindex = false,
+  // breadcrumb trail, from crumbsFor() in site.js. Required on every page but the homepage.
+  crumbs = null,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
@@ -42,8 +46,26 @@ const baseGraph = [
   },
 ];
 
+const isHome = (Astro.url.pathname.replace(/\/$/, "") || "/") === "/";
+if (!isHome && !(crumbs && crumbs.length)) {
+  throw new Error(`No breadcrumbs for ${Astro.url.pathname}: pass crumbs={crumbsFor(...)} to Layout`);
+}
+const breadcrumbLd = !isHome && crumbs
+  ? {
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.label,
+        // the current page has no link on screen; its own address identifies it here
+        item: c.href ? new URL(c.href, site).href : canonical,
+      })),
+    }
+  : null;
+// the menu marks the section; aria-current="page" only on the section's own page
+const onSectionPage = !!crumbs && crumbs.length === 2 && crumbs[1].label === sections[activeNav]?.label;
 const extra = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
-const graph = [...baseGraph, ...extra];
+const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 ---
 
 <!doctype html>
@@ -91,9 +113,10 @@ const graph = [...baseGraph, ...extra];
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <Header active={activeNav} />
+    <Header active={activeNav} current={onSectionPage} />
 
     <main id="main">
+      {!isHome && crumbs && <Breadcrumbs items={crumbs} />}
       <slot />
     </main>
 

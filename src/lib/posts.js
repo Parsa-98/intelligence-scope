@@ -4,10 +4,10 @@
 // file into the right folder; every hub, listing and preview reads from here,
 // so there is no index to update by hand.
 //
-//   src/pages/articles/   explainers   -> AI Basics, Deep Dives
+//   src/pages/articles/   explainers   -> Learn (and Use AI: how-to-check-ai-output)
 //   src/pages/news/       news         -> AI News
-//   src/pages/best/       roundups     -> Best AI
-//   src/pages/compare/    head-to-head -> Best AI
+//   src/pages/best/       roundups     -> Best Picks
+//   src/pages/compare/    head-to-head -> Best Picks
 
 const collect = (modules) =>
   Object.values(modules)
@@ -60,7 +60,7 @@ export const comparisons = collect(
   import.meta.glob("../pages/compare/*.md", { eager: true })
 );
 
-/** Everything in the Best AI section, newest first. */
+/** Everything in the Best Picks section, newest first. */
 export const picks = [...roundups, ...comparisons].sort(
   (a, b) => new Date(b.date) - new Date(a.date)
 );

@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How Large Language Models Actually Work"
+short: "How language models work"
 description: "Tokens, embeddings, attention, pretraining and post-training, explained without the mathematics. What an LLM really does when it answers you."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-08-01"
 readingTime: "11 min read"
 image: "/img/illustrations/articles/how-language-models-work-stepping-stones.webp"

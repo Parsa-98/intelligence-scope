@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { crumbsFor } from "../data/site.js";
 import ContactForm from "../components/ContactForm.astro";
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
@@ -15,6 +16,7 @@ const jsonld = {
   description="Send a correction, a story tip, a reader question or a republishing request to Thinking Gravity. Use the form and we will read it."
   keywords="contact Thinking Gravity, submit a tip, request a correction, AI publication contact"
   jsonld={jsonld}
+  crumbs={crumbsFor("", "Contact")}
 >
   <section class="shell page-head">
     <p class="eyebrow">Publication</p>
@@ -62,7 +64,7 @@ const jsonld = {
         <h2>Reader questions</h2>
         <p>
           If a question comes up often enough it becomes an article. Several of
-          the pieces in <a href="/ai-basics">AI Basics</a> started that way.
+          the pieces in <a href="/learn">Learn</a> started that way.
         </p>
       </div>
 

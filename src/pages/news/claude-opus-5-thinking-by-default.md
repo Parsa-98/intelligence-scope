@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/News.astro
 title: "What Claude Opus 5 Changes For Developers"
+short: "Claude Opus 5 for developers"
 description: "Anthropic turned extended thinking on by default and left the price alone. The benchmark jumps are real, the API change is a breaking one, and the interesting number is not the one on the scoreboard."
 topic: "Models"
 date: "2026-07-28"

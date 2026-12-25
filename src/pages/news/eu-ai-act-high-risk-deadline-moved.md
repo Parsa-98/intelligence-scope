@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/News.astro
 title: "The EU Just Moved Its Biggest AI Deadline"
+short: "EU AI Act deadline moved"
 description: "High risk obligations under the AI Act were due on 2 August 2026. They now land in December 2027. The transparency rules did not move, and that is the part most teams have not prepared for."
 topic: "Policy"
 date: "2026-08-04"

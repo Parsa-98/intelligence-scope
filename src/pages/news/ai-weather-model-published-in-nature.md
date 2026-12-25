@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/News.astro
 title: "A Day Of Extra Warning Before A Cyclone"
+short: "Extra warning before a cyclone"
 description: "A Nature paper with the US National Hurricane Center reports over a day of extra cyclone lead time. The result underneath the headline is the ensemble count."
 topic: "Research"
 date: "2026-08-06"

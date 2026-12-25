@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "Retrieval-Augmented Generation (RAG), Explained"
+short: "Retrieval-augmented generation"
 description: "RAG gives a language model source documents to answer from. Here is the pipeline, the four places it usually fails, and what it does and does not fix."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-07-20"
 readingTime: "9 min read"
 image: "/img/illustrations/articles/retrieval-augmented-generation-library-book.webp"

@@ -10,8 +10,21 @@ http://intelligence-scope.netlify.app/*    https://thinkinggravity.com/:splat   
 https://www.thinkinggravity.com/*          https://thinkinggravity.com/:splat   301!
 http://www.thinkinggravity.com/*           https://thinkinggravity.com/:splat   301!
 
-# Removed or moved pages. The trailing ! forces the rule even though Astro also
-# writes a fallback HTML page at these paths, so search engines get a real 301.
+# Removed or moved pages: each old address goes straight to its new one in a
+# single 301, with and without the trailing slash. The trailing ! forces the rule
+# even if a file exists at that path. These are the site's only redirects: there
+# are no meta refresh pages.
+/ai-basics              /learn              301!
+/ai-basics/             /learn              301!
+/deep-dives             /learn              301!
+/deep-dives/            /learn              301!
+/articles               /learn              301!
+/articles/              /learn              301!
+/latest                 /news               301!
+/latest/                /news               301!
+/compare                /best               301!
+/compare/               /best               301!
 /advertise              /contact            301!
+/advertise/             /contact            301!
 /affiliate-disclosure   /editorial-policy   301!
-/articles               /latest             301!
+/affiliate-disclosure/  /editorial-policy   301!

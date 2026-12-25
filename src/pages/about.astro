@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { crumbsFor } from "../data/site.js";
 import Arrow from "../components/Arrow.astro";
 import { posts } from "../lib/posts.js";
 
@@ -35,6 +36,8 @@ const jsonld = {
   description="Thinking Gravity exists to help people understand artificial intelligence and use it well in their own work. Here is what we publish and the standards we hold ourselves to."
   keywords="about Thinking Gravity, why Thinking Gravity, AI education site, understand AI, learn to use AI"
   jsonld={jsonld}
+  activeNav="about"
+  crumbs={crumbsFor("about", "About")}
 >
   <section class="shell page-head">
     <p class="eyebrow">About</p>
@@ -60,10 +63,10 @@ const jsonld = {
         Every article here starts from the same question: what would somebody
         need to understand for this to make sense, and in what order? That
         constraint shapes the writing more than any style guide could. It is why
-        the pieces in <a href="/ai-basics">AI Basics</a> build on each other,
-        why the <a href="/deep-dives">deep dives</a> state plainly which idea
+        the pieces in <a href="/learn">Learn</a> build on each other,
+        why the deeper explainers state plainly which idea
         they assume you already have, and why the
-        <a href="/use-ai">Guides</a> are organised around tasks rather
+        <a href="/use-ai">Use AI</a> guides are organised around tasks rather
         than tools.
       </p>
 
@@ -71,7 +74,7 @@ const jsonld = {
       <p>
         Explainers, technical deep dives, practical guides to applying AI to
         real work, dated news with the primary source attached, and comparisons
-        in <a href="/best">Best AI</a>. Every comparison carries the date its
+        in <a href="/best">Best Picks</a>. Every comparison carries the date its
         facts were checked, says where its figures came from, and states plainly
         where we have relied on a vendor's own numbers rather than testing
         something ourselves. What we do not publish is funding rumours,
@@ -166,8 +169,8 @@ const jsonld = {
           hour and sets up everything else on the site.
         </p>
       </div>
-      <a class="btn" href="/ai-basics">
-        Explore AI Basics
+      <a class="btn" href="/start">
+        Start here
         <Arrow />
       </a>
     </div>

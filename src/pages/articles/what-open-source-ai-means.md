@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What \"Open Source AI\" Actually Means"
+short: "What open source AI means"
 description: "Open weights, open data and open source are not the same thing. Four questions that tell you what you can really do with a model that calls itself open."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-07-18"
 readingTime: "7 min read"
 image: "/img/illustrations/articles/open-source-ai-open-toolbox.webp"

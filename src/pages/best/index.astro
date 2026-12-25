@@ -1,12 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { crumbsFor } from "../../data/site.js";
 import Arrow from "../../components/Arrow.astro";
 import { roundups, comparisons, formatDate } from "../../lib/posts.js";
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "CollectionPage",
-  name: "Best AI",
+  name: "Best Picks",
   url: new URL("/best", site).href,
   description:
     "Roundups and head-to-head comparisons of AI tools, models and companies, with the method stated and no affiliate links.",
@@ -19,11 +20,12 @@ const empty = roundups.length === 0 && comparisons.length === 0;
   title="Best AI Tools, Models and Companies, Compared | Thinking Gravity"
   description="Roundups and head-to-head comparisons of AI tools, models and companies. Every list states how it was made, what was left out, and when the facts were checked."
   keywords="best AI tools, top LLMs, AI comparisons, best AI companies, AI tool roundup"
-  activeNav="Best AI"
+  activeNav="best"
+  crumbs={crumbsFor("best", "Best Picks")}
   jsonld={jsonld}
 >
   <section class="shell page-head">
-    <p class="eyebrow">Best AI</p>
+    <p class="eyebrow">Best Picks</p>
     <h1>Which one should you actually use?</h1>
     <p class="lede">
       Roundups and head-to-head comparisons of AI tools, models and the
@@ -92,7 +94,7 @@ const empty = roundups.length === 0 && comparisons.length === 0;
               Browse the guides
               <Arrow />
             </a>
-            <a class="plain" href="/ai-basics">Or start with the basics</a>
+            <a class="plain" href="/learn">Or start with the basics</a>
           </div>
         </div>
       </section>

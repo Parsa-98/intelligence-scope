@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { crumbsFor } from "../../data/site.js";
 import Arrow from "../../components/Arrow.astro";
 import { news, newsByMonth, formatDate, sinceDate } from "../../lib/posts.js";
 
@@ -21,7 +22,8 @@ const jsonld = {
   title="AI News: What Changed and What It Means | Thinking Gravity"
   description="Developments in artificial intelligence, explained rather than announced. What actually changed, what it means in practice, and what to ignore."
   keywords="AI news, artificial intelligence news, AI developments explained, what AI news means"
-  activeNav="AI News"
+  activeNav="news"
+  crumbs={crumbsFor("news", "AI News")}
   jsonld={jsonld}
 >
   <section class="shell page-head">
@@ -51,11 +53,11 @@ const jsonld = {
             systems work are already here.
           </p>
           <div class="e-links">
-            <a class="btn" href="/ai-basics">
-              Start with AI Basics
+            <a class="btn" href="/learn#basics">
+              Start with the basics
               <Arrow />
             </a>
-            <a class="plain" href="/deep-dives">Or go straight to the deep dives</a>
+            <a class="plain" href="/learn">Or browse everything in Learn</a>
           </div>
         </div>
       </section>

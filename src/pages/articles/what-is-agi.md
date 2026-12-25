@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "What Is AGI? The Definition Problem Nobody Has Solved"
+short: "What is AGI"
 description: "Nobody agrees what artificial general intelligence means, which is why nobody can agree when it arrives. Here are the competing definitions, the three camps, and what would actually count as evidence."
 cluster: "AI Basics"
-topic: "AI Basics"
+topic: "Beginner"
 date: "2026-07-22"
 updated: "2026-08-09"
 readingTime: "9 min read"

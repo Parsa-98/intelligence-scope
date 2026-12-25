@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How AI Search Engines Work, and How They Fail"
+short: "How AI search engines work"
 description: "AI search retrieves pages, then writes an answer from them. Here is the pipeline, why citations can look right and be wrong, and how to check one properly."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-07-11"
 readingTime: "8 min read"
 image: "/img/illustrations/articles/ai-search-engines-magnifying-glass.webp"

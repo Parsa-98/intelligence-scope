@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { crumbsFor } from "../data/site.js";
 import Arrow from "../components/Arrow.astro";
 ---
 
@@ -8,6 +9,7 @@ import Arrow from "../components/Arrow.astro";
   description="Your message has been received."
   noindex={true}
   newsletter={false}
+  crumbs={crumbsFor("", "Thank you")}
 >
   <section class="shell wrap">
     <span class="tick" aria-hidden="true">
@@ -32,7 +34,7 @@ import Arrow from "../components/Arrow.astro";
         Back to the homepage
         <Arrow />
       </a>
-      <a class="plain" href="/ai-basics">Read something instead</a>
+      <a class="plain" href="/learn">Read something instead</a>
     </div>
   </section>
 </Layout>

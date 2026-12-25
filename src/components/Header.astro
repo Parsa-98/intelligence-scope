@@ -2,7 +2,9 @@
 import Logo from "./Logo.astro";
 import { mainNav } from "../data/site.js";
 
-const { active = "" } = Astro.props;
+// active: the id of the section this page belongs to (see sections in site.js).
+// current: true when this page is that section's own page.
+const { active = "", current = false } = Astro.props;
 ---
 
 <header class="site-header">
@@ -16,8 +18,8 @@ const { active = "" } = Astro.props;
         mainNav.map((item) => (
           <a
             href={item.href}
-            class:list={["nav-link", { active: item.label === active }]}
-            aria-current={item.label === active ? "page" : undefined}
+            class:list={["nav-link", { active: item.id === active }]}
+            aria-current={item.id === active ? (current ? "page" : "true") : undefined}
           >
             {item.label}
           </a>
@@ -104,6 +106,7 @@ const { active = "" } = Astro.props;
 
   .nav-link {
     position: relative;
+    white-space: nowrap;
     color: var(--navy);
     text-decoration: none;
     padding-bottom: 3px;
@@ -162,6 +165,16 @@ const { active = "" } = Astro.props;
 
   .icon-btn.menu {
     display: none;
+  }
+
+  @media (max-width: 1120px) {
+    .nav {
+      gap: 28px;
+    }
+
+    .tools {
+      margin-left: 20px;
+    }
   }
 
   @media (max-width: 899px) {

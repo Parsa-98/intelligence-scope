@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How Reasoning Models Work and Why They Matter"
+short: "How reasoning models work"
 description: "Reasoning models spend compute at answer time instead of only at training time. What that changes, where it helps, and where it is a waste of money."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-07-25"
 readingTime: "10 min read"
 image: "/img/illustrations/articles/how-reasoning-models-work-chess-paths.webp"

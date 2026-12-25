@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How to Check AI Output Before You Use It"
+short: "Check AI output"
 description: "AI can sound right and still be wrong. Learn what to check first, what you can skip, then test yourself on an answer with 5 mistakes."
 cluster: "AI Basics"
-topic: "AI Basics"
+topic: "Essential skills"
 date: "2026-12-24"
 readingTime: "10 min read"
 image: "/img/illustrations/articles/how-to-check-ai-output/check-ai-output-answer-vs-source.webp"

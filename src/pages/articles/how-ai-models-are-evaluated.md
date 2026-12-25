@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How AI Models Are Evaluated, and Why Benchmarks Mislead"
+short: "How AI models are evaluated"
 description: "Benchmark scores decide funding, coverage and adoption. Here is what they measure, the four ways they break, and how to read a results table properly."
 cluster: "Deep Dives"
-topic: "Deep Dives"
+topic: "Deeper"
 date: "2026-07-13"
 readingTime: "9 min read"
 image: "/img/illustrations/articles/how-ai-models-are-evaluated-paper-planes.webp"

@@ -1,0 +1,68 @@
+---
+// The visible breadcrumb trail. Layout.astro renders it on every page but the
+// homepage, and writes BreadcrumbList structured data from the same array, so
+// the two always match. The last item is the current page: plain text, not a link.
+const { items = [] } = Astro.props;
+const last = items.length - 1;
+---
+
+<div class="shell crumbs-bar">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      {
+        items.map((c, i) => (
+          <li>
+            {i === last ? (
+              <span aria-current="page">{c.label}</span>
+            ) : (
+              <a href={c.href}>{c.label}</a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</div>
+
+<style>
+  .crumbs-bar {
+    padding-top: 2.25rem;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .crumbs li {
+    display: inline-flex;
+    gap: 0.55rem;
+  }
+
+  .crumbs li + li::before {
+    content: "/";
+    content: "/" / ""; /* not read aloud: the list already says where each step ends */
+    color: var(--slate);
+  }
+
+  .crumbs a {
+    color: var(--slate);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .crumbs [aria-current="page"] {
+    color: var(--navy);
+  }
+</style>
