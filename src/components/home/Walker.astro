@@ -216,6 +216,9 @@
       wake();
     }
 
+    // heading back to the maze (the jump up to the top, or the walk to the entrance)
+    const homing = () => jump?.i === -1 || lastSection === -1;
+
     const pageY = () => window.scrollY;
     const heroBottom = () => (hero ? hero.getBoundingClientRect().bottom + pageY() : 0);
 
@@ -334,6 +337,7 @@
       if (!out || !(e.code in KEYMAP)) return;
       if (e.metaKey || e.ctrlKey || e.altKey || typing(document.activeElement)) return;
       if (hero?.classList.contains("is-here")) return; // the maze has the controls
+      if (homing()) return; // on its way back into the maze: the maze has the controls
       e.preventDefault();
       if (!keys.has(e.code)) {
         if (!keys.size) holdStart = performance.now();
@@ -396,9 +400,12 @@
           jump = null;
           lastSection = i;
           pendingSay = i;
-          if (i === -1) update();
+          if (i === -1) {
+            keys.clear();
+            update();
+          }
         }
-      } else if (keys.size) {
+      } else if (keys.size && !homing()) {
         let kx = 0, ky = 0;
         keys.forEach((k) => {
           kx += KEYMAP[k][0];
@@ -434,6 +441,8 @@
           }
         }
       } else if (target) {
+        // walking home: aim at wherever the maze figure stands now
+        if (lastSection === -1) target = heroSpot() ?? target;
         const dx = target.x - pos.x;
         const dy = target.y - pos.y;
         const d = Math.hypot(dx, dy);
@@ -443,7 +452,10 @@
           pos = { ...target };
           target = null;
           // arrived back at the maze: hand the figure back
-          if (lastSection === -1 && out) setOut(false);
+          if (lastSection === -1 && out) {
+            setOut(false);
+            hero?.dispatchEvent(new CustomEvent("mz:back"));
+          }
           // arrived beside a new section: say its line
 
         } else {

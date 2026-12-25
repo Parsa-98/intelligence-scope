@@ -1202,10 +1202,10 @@ const paths = [
 
       if (!(e.code in KEYMAP)) return;
       const focusInside = root.contains(document.activeElement);
-      if (!onScreen && !focusInside) return;
+      if (!onScreen && !focusInside && !atTop()) return;
       // Letters only steer when the maze itself has focus, so they never fight
       // with browser shortcuts elsewhere on the page.
-      if (e.code.startsWith("Key") && document.activeElement !== stage) return;
+      if (e.code.startsWith("Key") && document.activeElement !== stage && !(atTop() && !focusElsewhere())) return;
       e.preventDefault();
       if (!keys.has(e.code)) pressedAt.set(e.code, performance.now());
       keys.add(e.code);
@@ -1226,6 +1226,11 @@ const paths = [
     window.addEventListener("blur", () => keys.clear());
 
     const atTop = () => window.scrollY < 8;
+    // focus sits on something of its own (a link, a button, a field), not just the page
+    const focusElsewhere = () => {
+      const a = document.activeElement;
+      return !!a && a !== document.body && a !== document.documentElement && !root.contains(a);
+    };
 
     window.addEventListener(
       "wheel",
@@ -1585,6 +1590,14 @@ const paths = [
       root.classList.remove("is-lit", "is-burst", "is-waving", "is-fading", "has-moved", "is-near-exit");
       target.setAttribute("opacity", "0");
       drawPerson();
+    });
+
+    // The page walker has walked back in and handed over: the keys are the
+    // maze's again (WASD included), without a focus ring for mouse users.
+    root.addEventListener("mz:back", () => {
+      if (focusElsewhere()) return;
+      stage.dataset.pointer = "";
+      stage.focus({ preventScroll: true });
     });
 
     // ------------------------------------------------------- start up
