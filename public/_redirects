@@ -28,3 +28,5 @@ http://www.thinkinggravity.com/*           https://thinkinggravity.com/:splat   
 /advertise/             /contact/            301!
 /affiliate-disclosure   /editorial-policy/   301!
 /affiliate-disclosure/  /editorial-policy/   301!
+/write-for-us           /contact/            301!
+/write-for-us/          /contact/            301!

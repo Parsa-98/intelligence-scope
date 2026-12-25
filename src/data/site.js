@@ -51,7 +51,6 @@ export const footerSections = [
     links: [
       { label: "About", href: "/about/" },
       { label: "Editorial Policy", href: "/editorial-policy/" },
-      { label: "Write for Us", href: "/write-for-us/" },
       { label: "Contact", href: "/contact/" },
     ],
   },

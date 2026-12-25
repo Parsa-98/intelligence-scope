@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { lastmodFor } from './src/lib/sitemap-dates.mjs';
 
 export default defineConfig({
   site: 'https://thinkinggravity.com',
@@ -8,6 +9,12 @@ export default defineConfig({
     sitemap({
       // keep noindex pages out of the sitemap
       filter: (page) => !/\/(thanks|search|404)\/?$/.test(page),
+      // each page's real last changed date (see src/lib/sitemap-dates.mjs)
+      serialize(item) {
+        const d = lastmodFor(item.url);
+        if (d) item.lastmod = d;
+        return item;
+      },
     }),
   ],
   // Astro's HTML compressor was eating the space between a word and an inline
