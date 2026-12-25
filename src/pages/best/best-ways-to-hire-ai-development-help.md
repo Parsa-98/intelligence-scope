@@ -2,6 +2,7 @@
 layout: ../../layouts/Roundup.astro
 title: "Best Ways To Hire AI Development Help"
 short: "Best ways to hire AI development help"
+group: "companies"
 description: "Seven routes to getting an AI system built, what each one is genuinely good at, and the one question that decides which of them will work for you."
 date: "2026-08-09"
 checked: "2026-08-09"

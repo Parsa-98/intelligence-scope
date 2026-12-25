@@ -2,7 +2,23 @@
 import Layout from "../../layouts/Layout.astro";
 import { crumbsFor } from "../../data/site.js";
 import Arrow from "../../components/Arrow.astro";
-import { roundups, comparisons, formatDate } from "../../lib/posts.js";
+import { picks, formatDate } from "../../lib/posts.js";
+
+// Best Picks groups. Each best page names its group in frontmatter
+// (group: "tools", "models" or "companies"). A group with no pages is hidden.
+const GROUPS = [
+  { id: "tools", title: "AI tools" },
+  { id: "models", title: "AI models" },
+  { id: "companies", title: "AI companies" },
+];
+for (const p of picks) {
+  if (!GROUPS.some((g) => g.id === p.group)) {
+    throw new Error(`${p.url}: set group to tools, models or companies (got ${p.group})`);
+  }
+}
+const groups = GROUPS.map((g) => ({ ...g, items: picks.filter((p) => p.group === g.id) })).filter(
+  (g) => g.items.length > 0
+);
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
@@ -13,11 +29,10 @@ const jsonld = {
     "Roundups and head-to-head comparisons of AI tools, models and companies, with the method stated and no affiliate links.",
 };
 
-const empty = roundups.length === 0 && comparisons.length === 0;
 ---
 
 <Layout
-  title="Best AI Tools, Models and Companies, Compared | Thinking Gravity"
+  title="Best AI Tools, Models and Companies | Thinking Gravity"
   description="Roundups and head-to-head comparisons of AI tools, models and companies. Every list states how it was made, what was left out, and when the facts were checked."
   keywords="best AI tools, top LLMs, AI comparisons, best AI companies, AI tool roundup"
   activeNav="best"
@@ -26,7 +41,7 @@ const empty = roundups.length === 0 && comparisons.length === 0;
 >
   <section class="shell page-head">
     <p class="eyebrow">Best Picks</p>
-    <h1>Which one should you actually use?</h1>
+    <h1>Best picks: AI tools, models and companies</h1>
     <p class="lede">
       Roundups and head-to-head comparisons of AI tools, models and the
       companies building with them. Every piece here says how it was made, what
@@ -73,96 +88,34 @@ const empty = roundups.length === 0 && comparisons.length === 0;
   </section>
 
   {
-    empty ? (
-      <section class="shell empty-wrap">
-        <div class="empty">
-          <span class="e-eyebrow">Coming soon</span>
-          <h2>The first comparisons are in progress</h2>
-          <p>
-            Two formats will appear here. <strong>Roundups</strong> cover the best AI
-            tools for a specific job, top language models, and the companies
-            worth knowing about. Every entry carries the same fields so
-            you can compare like with like. And <strong>head-to-heads</strong>,
-            where two or three options are put against each other on one task.
-          </p>
-          <p class="e-meanwhile">
-            Until then, the guides cover how to use these tools well, which
-            matters more than which one you pick.
-          </p>
-          <div class="e-links">
-            <a class="btn" href="/use-ai">
-              Browse the guides
-              <Arrow />
-            </a>
-            <a class="plain" href="/learn">Or start with the basics</a>
+    groups.map((g) => (
+      <section class="shell group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <div class="sec-head">
+          <div>
+            <h2 id={`${g.id}-h`}>{g.title}</h2>
           </div>
         </div>
+        <ul class="cards">
+          {g.items.map((r) => (
+            <li>
+              <a href={r.url}>
+                <span class="c-kind">{r.contenders ? "Head to head" : "Roundup"}</span>
+                <span class="c-title">{r.title}</span>
+                <span class="c-sum">{r.description}</span>
+                <span class="c-foot">
+                  <span class="c-count">
+                    {r.contenders
+                      ? r.contenders.map((x) => x.name).join(" vs ")
+                      : `${(r.entries ?? []).length} compared`}
+                  </span>
+                  <span class="c-date">Checked {formatDate(r.checked ?? r.date)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
-    ) : (
-      <>
-        {roundups.length > 0 && (
-          <section class="shell group">
-            <div class="sec-head">
-              <div>
-                <h2>Roundups</h2>
-                <p>
-                  Several options for one job, each scored on the same criteria.
-                </p>
-              </div>
-            </div>
-            <ul class="cards">
-              {roundups.map((r) => (
-                <li>
-                  <a href={r.url}>
-                    <span class="c-kind">Roundup</span>
-                    <span class="c-title">{r.title}</span>
-                    <span class="c-sum">{r.description}</span>
-                    <span class="c-foot">
-                      <span class="c-count">
-                        {(r.entries ?? []).length} compared
-                      </span>
-                      <span class="c-date">
-                        Checked {formatDate(r.checked ?? r.date)}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {comparisons.length > 0 && (
-          <section class="shell group">
-            <div class="sec-head">
-              <div>
-                <h2>Head to head</h2>
-                <p>Two or three options, one task, a straight answer first.</p>
-              </div>
-            </div>
-            <ul class="cards">
-              {comparisons.map((c) => (
-                <li>
-                  <a href={c.url}>
-                    <span class="c-kind">Head to head</span>
-                    <span class="c-title">{c.title}</span>
-                    <span class="c-sum">{c.description}</span>
-                    <span class="c-foot">
-                      <span class="c-count">
-                        {(c.contenders ?? []).map((x) => x.name).join(" vs ")}
-                      </span>
-                      <span class="c-date">
-                        Checked {formatDate(c.checked ?? c.date)}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </>
-    )
+    ))
   }
 
   <section class="shell foot-note">
@@ -239,67 +192,16 @@ const empty = roundups.length === 0 && comparisons.length === 0;
     color: var(--slate);
   }
 
-  /* ---------- empty state ---------- */
 
-  .empty-wrap {
-    padding-top: 3.5rem;
-  }
 
-  .empty {
-    max-width: 760px;
-    padding: 2.5rem 2.25rem 2.75rem;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
-  }
 
-  .e-eyebrow {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--cyan);
-  }
 
-  .empty h2 {
-    margin: 0.8rem 0 0;
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-  }
 
-  .empty p {
-    margin: 1rem 0 0;
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--slate);
-  }
 
-  .empty strong {
-    color: var(--navy);
-  }
 
-  .e-meanwhile {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    margin-top: 1.5rem !important;
-  }
 
-  .e-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.25rem;
-    margin-top: 1.5rem;
-  }
 
-  .plain {
-    font-size: 0.9375rem;
-    color: var(--slate);
-    text-decoration: none;
-  }
 
-  .plain:hover {
-    color: var(--blue);
-  }
 
   /* ---------- listings ---------- */
 

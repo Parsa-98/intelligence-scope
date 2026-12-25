@@ -1,0 +1,284 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import Arrow from "../components/Arrow.astro";
+import { crumbsFor } from "../data/site.js";
+import { bySlug } from "../lib/posts.js";
+
+// The Learn page. Three groups in a fixed reading order, not by date.
+// To add an article, put its slug in the right group, in the place it should be read.
+const groups = [
+  {
+    id: "basics",
+    title: "The basics",
+    line: "The ideas everything else depends on.",
+    slugs: [
+      "what-is-artificial-intelligence",
+      "what-is-machine-learning",
+      "what-are-neural-networks",
+      "what-is-generative-ai",
+      "what-is-agi",
+    ],
+  },
+  {
+    id: "chatbots",
+    title: "How AI chatbots work",
+    line: "What happens between your question and the answer.",
+    slugs: [
+      "what-is-a-large-language-model",
+      "how-language-models-work",
+      "how-reasoning-models-work",
+      "how-multimodal-ai-works",
+      "retrieval-augmented-generation",
+      "ai-search-engines-explained",
+    ],
+  },
+  {
+    id: "models-and-agents",
+    title: "Models and agents",
+    line: "How AI systems are built, tested and put to work.",
+    slugs: [
+      "how-ai-agents-work",
+      "how-fine-tuning-works",
+      "what-open-source-ai-means",
+      "how-ai-models-are-evaluated",
+    ],
+  },
+].map((g) => ({
+  ...g,
+  posts: g.slugs.map((slug) => {
+    const p = bySlug(slug);
+    if (!p) throw new Error(`Learn page: no article called ${slug}`);
+    return p;
+  }),
+}));
+
+// Beginner for what used to be AI Basics, Deeper for what used to be Deep Dives
+const level = (p) => (p.cluster === "AI Basics" ? "Beginner" : "Deeper");
+
+const faqs = [
+  {
+    q: "What is the difference between AI and machine learning?",
+    a: "Artificial intelligence is the broad goal of building systems that perform tasks we would call intelligent. Machine learning is the method that currently dominates, where a system learns patterns from examples instead of following rules a person wrote.",
+  },
+  {
+    q: "Do I need to know maths to understand AI?",
+    a: "Not to understand how it works and why it behaves as it does. You need mathematics to build models, not to read them critically. Every article here is written to be followed without it.",
+  },
+  {
+    q: "What should I read first?",
+    a: "Start with what artificial intelligence is. Then read about machine learning, neural networks, generative AI and AGI, in that order. Each one builds on the one before it.",
+  },
+];
+
+const site = Astro.site ?? new URL("https://thinkinggravity.com");
+const jsonld = [
+  {
+    "@type": "CollectionPage",
+    name: "Learn how AI works",
+    url: new URL("/learn", site).href,
+    description:
+      "Free plain English guides to how AI works, in a clear reading order.",
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Learn AI: Free Plain English Guides | Thinking Gravity"
+  description="Learn how AI works in plain English. Free guides to machine learning, language models, AI agents and more, in a clear reading order."
+  keywords="learn AI, AI explained, artificial intelligence for beginners, how AI works, machine learning basics, AI agents explained"
+  activeNav="learn"
+  crumbs={crumbsFor("learn", "Learn")}
+  image="/img/illustrations/articles/what-is-artificial-intelligence-lightbulb-orchard.webp"
+  jsonld={jsonld}
+>
+  <section class="shell page-head">
+    <p class="eyebrow">Learn</p>
+    <h1>Learn how AI works</h1>
+    <p class="lede">
+      Free explanations in plain English. Start with the basics, or jump to the
+      question you have.
+    </p>
+    <nav class="jump" aria-label="Groups on this page">
+      {groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  </section>
+
+  {
+    groups.map((g) => (
+      <section class="shell group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <div class="sec-head">
+          <div>
+            <h2 id={`${g.id}-h`}>{g.title}</h2>
+            <p>{g.line}</p>
+          </div>
+        </div>
+        <ol class="grid">
+          {g.posts.map((p) => (
+            <li>
+              <ArticleCard
+                category={level(p)}
+                title={p.title}
+                summary={p.description}
+                href={p.url}
+                date={p.date}
+                readingTime={p.readingTime}
+                image={p.image}
+                imageAlt=""
+              />
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+
+  <section class="shell faq">
+    <div class="sec-head">
+      <div><h2>Common questions</h2></div>
+    </div>
+    <dl class="faq-list">
+      {
+        faqs.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="shell next">
+    <div class="next-panel">
+      <h2>Ready to use it?</h2>
+      <a class="btn" href="/use-ai">
+        Go to Use AI
+        <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .chip:hover {
+    border-color: #c9dcf1;
+    color: var(--blue);
+  }
+
+  .group,
+  .faq,
+  .next {
+    padding-top: var(--section);
+    scroll-margin-top: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem 2.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .faq-list {
+    margin: 2.25rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-list > div {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+    max-width: 76ch;
+  }
+
+  .faq-list dt {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .faq-list dd {
+    margin: 0.65rem 0 0;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  .next-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+  }
+
+  .next-panel h2 {
+    font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 56px;
+    padding: 0 1.7rem;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+
+  .btn:hover {
+    background: var(--blue-dark);
+  }
+</style>

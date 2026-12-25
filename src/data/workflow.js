@@ -1,6 +1,12 @@
 // The "Use AI" content cluster and the homepage learning path.
 // Editing this array is all it takes to add another guide to /use-ai.
 
+/**
+ * Essential skills: articles that help in every job. They head the Use AI page.
+ * To add one, put its slug (the file name in src/pages/articles/) in this list.
+ */
+export const essentialSkills = ["how-to-check-ai-output"];
+
 /** Guides organised by the kind of work someone does. */
 export const departments = [
   {

@@ -3,7 +3,14 @@ import { altFor, guideCovers } from "../../data/illustrations.js";
 import Layout from "../../layouts/Layout.astro";
 import { crumbsFor } from "../../data/site.js";
 import Arrow from "../../components/Arrow.astro";
-import { departments, practical } from "../../data/workflow.js";
+import { departments, practical, essentialSkills } from "../../data/workflow.js";
+import { bySlug } from "../../lib/posts.js";
+
+const essentials = essentialSkills.map((slug) => {
+  const p = bySlug(slug);
+  if (!p) throw new Error(`Use AI page: no article called ${slug}`);
+  return { title: p.title, blurb: p.description, href: p.url, image: p.image, go: "Read the article" };
+});
 
 const byRole = departments.map((d) => ({
   title: d.hubTitle,
@@ -47,10 +54,39 @@ const jsonld = {
     </p>
   </section>
 
-  <section class="shell block">
+  <section class="shell block" id="essential-skills" aria-labelledby="essential-skills-h">
     <div class="sec-head">
       <div>
-        <h2>By the work you do</h2>
+        <h2 id="essential-skills-h">Essential skills</h2>
+        <p>Useful in every job.</p>
+      </div>
+    </div>
+    <ul class="grid">
+      {
+        essentials.map((c) => (
+          <li>
+            <a href={c.href}>
+              <span class="thumb">
+                <img src={c.image} alt={altFor(c.image)} width="1200" height="675" loading="lazy" />
+              </span>
+              <span class="t">{c.title}</span>
+              <span class="b">{c.blurb}</span>
+              <span class="go">
+                {c.go}
+                <Arrow />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell block" id="by-job" aria-labelledby="by-job-h">
+    <div class="sec-head">
+      <div>
+        <p class="group-label">By job</p>
+        <h2 id="by-job-h">By the work you do</h2>
         <p>
           Five functions, each with the four jobs most often handed to AI and
           the limits that come with them.
@@ -79,10 +115,11 @@ const jsonld = {
     </ul>
   </section>
 
-  <section class="shell block">
+  <section class="shell block" id="by-goal" aria-labelledby="by-goal-h">
     <div class="sec-head">
       <div>
-        <h2>By what you want to get done</h2>
+        <p class="group-label">By goal</p>
+        <h2 id="by-goal-h">By what you want to get done</h2>
         <p>
           Start with the task rather than the tool. These four cover most of
           what people actually want AI for.
@@ -132,6 +169,16 @@ const jsonld = {
 <style>
   .block {
     padding-top: var(--section);
+    scroll-margin-top: 1rem;
+  }
+
+  .group-label {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
   }
 
   .grid {

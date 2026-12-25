@@ -2,6 +2,7 @@
 layout: ../../layouts/Roundup.astro
 title: "Best Large Language Models For Real Work"
 short: "Best large language models"
+group: "models"
 description: "Eight models worth running in production, what each one is actually good at, and why the price on the rate card is not the price you end up paying."
 date: "2026-08-09"
 checked: "2026-08-09"
