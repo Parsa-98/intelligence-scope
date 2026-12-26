@@ -99,7 +99,7 @@ Six questions, in rough order of usefulness.
 
 ## What good evaluation looks like in practice
 
-If you are choosing a model for real work, public benchmarks are a filter for the shortlist, not the decision.
+If you are [choosing a model for real work](/best/best-large-language-models/), public benchmarks are a filter for the shortlist, not the decision.
 
 Build a small private test set from your own data, fifty to a couple of hundred realistic cases with answers you agree on. Keep it off the internet so it cannot leak into anyone's training corpus. Run every candidate against it under identical conditions, and measure the failure modes you actually care about, whether that is fabrication rate, format compliance, or cost per resolved case.
 

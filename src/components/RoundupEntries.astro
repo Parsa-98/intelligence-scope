@@ -1,0 +1,161 @@
+---
+// The numbered roundup boxes: name, "Best for", price, what it is, then what it
+// is good at, bad at and who should skip it. Driven by an `entries:` list in a
+// Best Picks page's frontmatter. Used by the Roundup layout. `bestLine` replaces
+// the whole "Best for ..." line when an entry needs other words.
+// `start` numbers a later group on from an earlier one (start 3 shows 04 first).
+const { entries = [], start = 0 } = Astro.props;
+---
+
+<ol class="entries">
+  {entries.map((e, i) => (
+    <li>
+      <div class="e-head">
+        <span class="e-num">{String(start + i + 1).padStart(2, "0")}</span>
+        <div>
+          <h3>{e.name}</h3>
+          {e.bestLine ? <p class="e-best">{e.bestLine}</p> : e.bestFor && <p class="e-best">Best for {e.bestFor}</p>}
+        </div>
+        {e.price && <span class="e-price">{e.price}</span>}
+      </div>
+
+      {e.what && <p class="e-what">{e.what}</p>}
+
+      <dl class="e-facts">
+        {e.good && (
+          <div class="good">
+            <dt>What it is good at</dt>
+            <dd>{e.good}</dd>
+          </div>
+        )}
+        {e.bad && (
+          <div class="bad">
+            <dt>What it is bad at</dt>
+            <dd>{e.bad}</dd>
+          </div>
+        )}
+        {e.skip && (
+          <div class="e-skip">
+            <dt>Who should skip it</dt>
+            <dd>{e.skip}</dd>
+          </div>
+        )}
+      </dl>
+    </li>
+  ))}
+</ol>
+
+<style>
+  /* ---------- entries ---------- */
+
+  .entries {
+    list-style: none;
+    max-width: 900px;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .entries > li {
+    padding: 1.6rem 1.75rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .e-head {
+    display: flex;
+    flex-wrap: wrap; /* on a phone the price moves under the name */
+    align-items: flex-start;
+    gap: 0.6rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .e-num {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--fs-label);
+    line-height: 1.3;
+    color: var(--cyan);
+    padding-top: 0.4rem;
+  }
+
+  .e-head h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.24;
+  }
+
+  .e-best {
+    margin: 0.3rem 0 0;
+    font-weight: 600;
+    font-size: var(--fs-body);
+    color: var(--blue);
+  }
+
+  .e-price {
+    margin-left: auto;
+    flex: none;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: #f8eccd;
+    font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: #39564e;
+    white-space: nowrap;
+  }
+
+  .e-what {
+    margin: 1rem 0 0;
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    color: #2f4a42;
+  }
+
+  .e-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin: 1.25rem 0 0;
+  }
+
+  @media (min-width: 820px) {
+    .e-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .e-facts > div {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--line);
+  }
+
+  .e-facts .good {
+    border-left-color: #35a877;
+  }
+
+  .e-facts .bad {
+    border-left-color: #d98b6a;
+  }
+
+  .e-facts .e-skip {
+    border-left-color: #7f948a;
+  }
+
+  .e-facts dt {
+    font-weight: 600;
+    font-size: var(--fs-label);
+    line-height: 1.3;
+    color: var(--slate);
+  }
+
+  .e-facts dd {
+    margin: 0.35rem 0 0;
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: #2f4a42;
+  }
+</style>

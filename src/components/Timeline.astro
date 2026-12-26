@@ -1,0 +1,160 @@
+---
+// A dated timeline: a title, a key, then dates down a line. Filled dots are
+// dates that already apply, open dots are still to come. Driven by a
+// `timeline:` block in a page's frontmatter, placed in the text with
+// <div data-block="timeline"></div>.
+//
+//   timeline:
+//     title: "EU AI Act dates that matter at work"
+//     on: "Already applies"        (key for filled dots)
+//     off: "Still to come"         (key for open dots)
+//     items:
+//       - date: "2 February 2025"
+//         text: "Bans start."
+//         on: true
+//     source: "Source: European Commission, read 26 December 2026."
+const { title, on = "Already applies", off = "Still to come", items = [], source } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <figure class="tl">
+      {title && <p class="t-title">{title}</p>}
+      <p class="t-key">
+        <span><i class="on"></i>{on}</span>
+        <span><i></i>{off}</span>
+      </p>
+      <ol>
+        {items.map((d) => (
+          <li class:list={{ on: d.on }}>
+            <strong>{d.date}</strong>
+            <span>{d.text}</span>
+          </li>
+        ))}
+      </ol>
+      {source && <p class="t-src">{source}</p>}
+    </figure>
+  )
+}
+
+<style>
+  .tl {
+    margin: 28px 0 0;
+    padding: 24px 24px 20px;
+    border: 1px solid #e7dfc6;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .t-title {
+    font: 400 var(--fs-read-h3) / 1.25 var(--font-head);
+    font-synthesis: none;
+    color: var(--navy);
+  }
+
+  .t-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 10px 0 16px;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: #415c54;
+  }
+
+  .t-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .t-key i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: #bccdc0;
+  }
+
+  .t-key i.on {
+    background: #086859;
+  }
+
+  ol {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+  }
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 20px 34px;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 3px solid #9fb4a6;
+    background: #fff;
+  }
+
+  li.on::before {
+    border-color: #086859;
+    background: #086859;
+  }
+
+  li::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 21px;
+    bottom: -7px;
+    width: 2px;
+    background: #cfd8c6;
+  }
+
+  li:last-child {
+    padding-bottom: 4px;
+  }
+
+  li:last-child::after {
+    display: none;
+  }
+
+  li strong {
+    display: block;
+    font-weight: 700;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--navy);
+  }
+
+  li span {
+    font-size: var(--fs-ui);
+    line-height: 1.5;
+    color: #2f4a42;
+  }
+
+  .t-src {
+    margin-top: 16px;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: #5c736b;
+  }
+
+  @media (max-width: 640px) {
+    .tl {
+      padding: 20px 18px 16px;
+    }
+  }
+</style>

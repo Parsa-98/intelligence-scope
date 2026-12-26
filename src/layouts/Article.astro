@@ -2,6 +2,10 @@
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
 import Byline from "../components/Byline.astro";
+import AuthorLine from "../components/AuthorLine.astro";
+import FlowBody from "../components/FlowBody.astro";
+import "../styles/article-text.css";
+import { prepareTables } from "../lib/tables.js";
 import { crumbsFor, articleSection } from "../data/site.js";
 import ArticleCard from "../components/ArticleCard.astro";
 import Arrow from "../components/Arrow.astro";
@@ -65,6 +69,8 @@ const jsonld = faq.length
       },
     ]
   : article;
+// the page text, with its tables prepared for the article style
+const text = prepareTables(await Astro.slots.render("default"));
 ---
 
 <Layout
@@ -85,17 +91,9 @@ const jsonld = faq.length
         <h1>{f.title}</h1>
         <p class="standfirst">{f.description}</p>
         <p class="meta">
-          <Byline />
-          <span class="sep" aria-hidden="true">&middot;</span>
-          <time datetime={f.date}>{formatDate(f.date)}</time>
+          <Byline date={f.updated ?? f.date} />
           <span class="sep" aria-hidden="true">&middot;</span>
           <span>{f.readingTime}</span>
-          {f.updated && (
-            <>
-              <span class="sep" aria-hidden="true">&middot;</span>
-              <span class="upd">Updated {formatDate(f.updated)}</span>
-            </>
-          )}
         </p>
       </div>
 
@@ -110,12 +108,18 @@ const jsonld = faq.length
       </aside>
 
       <div class="col">
-        <Takeaways items={f.takeaways ?? []} />
-        <div class="prose">
-          <slot />
-        </div>
-        <Faq items={faq} />
+        {f.flow ? (
+          // the page sets its own order: see FlowBody.astro
+          <FlowBody html={text} f={f} />
+        ) : (
+          <>
+            <Takeaways items={f.takeaways ?? []} />
+            <div class="prose read" set:html={text} />
+            <Faq items={faq} />
+          </>
+        )}
         <EndLinks practice={practice[slug]} />
+        <AuthorLine />
       </div>
     </div>
   </article>
@@ -159,7 +163,7 @@ const jsonld = faq.length
   h1 {
     margin: 0.9rem 0 0;
     font-size: var(--fs-article);
-    line-height: 1.1;
+    line-height: 1.18;
   }
 
   .standfirst {

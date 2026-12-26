@@ -2,6 +2,10 @@
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
 import Byline from "../components/Byline.astro";
+import AuthorLine from "../components/AuthorLine.astro";
+import FlowBody from "../components/FlowBody.astro";
+import "../styles/article-text.css";
+import { prepareTables } from "../lib/tables.js";
 import { crumbsFor } from "../data/site.js";
 import Toc from "../components/Toc.astro";
 import Takeaways from "../components/Takeaways.astro";
@@ -33,7 +37,15 @@ const article = {
   ...(f.image ? { image: new URL(f.image, site).href } : {}),
 };
 
-const jsonld = faq.length
+// A page with `flow: true` writes its own order: its text holds markers where
+// the shared blocks go (see FlowBody.astro).
+const flow = !!f.flow;
+// `metaNote` replaces the line under the title with "Facts checked [date] ·
+// [note]" and nothing else.
+const checked = f.updated ?? f.date;
+
+// A page can give its own structured data in `schema` (a list of items).
+const jsonld = f.schema ? f.schema : faq.length
   ? [article, {
       "@type": "FAQPage",
       mainEntity: faq.map((q) => ({
@@ -42,6 +54,8 @@ const jsonld = faq.length
       })),
     }]
   : article;
+// the page text, with its tables prepared for the article style
+const text = prepareTables(await Astro.slots.render("default"));
 ---
 
 <Layout
@@ -59,21 +73,24 @@ const jsonld = faq.length
 
       <p class="kicker">
         <span class="topic">{f.topic ?? "AI News"}</span>
-        <time datetime={f.date}>{formatDate(f.date)}</time>
+        {!f.metaNote && <time datetime={f.date}>{formatDate(f.date)}</time>}
       </p>
 
       <h1>{f.title}</h1>
-      <p class="standfirst">{f.description}</p>
+      <p class="standfirst">{f.standfirst ?? f.description}</p>
 
-      <p class="meta">
-        <Byline />
-        {f.readingTime && <span>{f.readingTime}</span>}
-        {
-          f.updated && (
-            <span class="upd">Updated {shortDate(f.updated)}</span>
-          )
-        }
-      </p>
+      {f.metaNote ? (
+        <p class="meta meta-note">
+          <span>Facts checked <time datetime={checked}>{formatDate(checked)}</time></span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span>{f.metaNote}</span>
+        </p>
+      ) : (
+        <p class="meta">
+          <Byline date={checked} />
+          {f.readingTime && <span>{f.readingTime}</span>}
+        </p>
+      )}
 
       {
         f.image && (
@@ -85,13 +102,17 @@ const jsonld = faq.length
     </div>
 
     <div class="shell body">
-      <Toc headings={headings} label="What this covers" />
-      <Takeaways items={f.takeaways ?? []} heading="What changed" />
-      <div class="prose">
-        <slot />
-      </div>
-      <Faq items={faq} />
-      <EndLinks />
+      {flow ? (
+        <FlowBody html={text} f={f} />
+      ) : (
+        <>
+          <Toc headings={headings} label="What this covers" />
+          <Takeaways items={f.takeaways ?? []} heading="What changed" />
+          <div class="prose read" set:html={text} />
+          <Faq items={faq} />
+          <EndLinks />
+        </>
+      )}
 
       {
         f.source && (
@@ -107,6 +128,7 @@ const jsonld = faq.length
           </aside>
         )
       }
+      <AuthorLine />
     </div>
   </article>
 
@@ -178,7 +200,7 @@ const jsonld = faq.length
   h1 {
     margin: 1rem 0 0;
     font-size: var(--fs-article);
-    line-height: 1.1;
+    line-height: 1.18;
   }
 
   .standfirst {
@@ -197,8 +219,20 @@ const jsonld = faq.length
     color: #7f948a;
   }
 
-  .upd {
-    color: var(--blue);
+  /* one line of text that wraps like a sentence on a phone */
+  .meta-note {
+    display: block;
+    color: var(--slate);
+  }
+
+  .meta-note .sep {
+    margin: 0 0.3rem;
+    opacity: 0.55;
+  }
+
+  /* blocks placed by FlowBody line up with the text column */
+  .body :global(:is(.prose, .takeaways, .board, .tl, .faq)) {
+    max-width: 44rem;
   }
 
   .art {

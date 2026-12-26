@@ -1,7 +1,9 @@
 ---
 // "The short version" box. Driven by a `takeaways:` list in frontmatter, so a
 // writer adds three or four lines and the box appears above the article.
-const { items = [], heading = "The short version" } = Astro.props;
+// `html` lets a page put bold text or links in its lines (written by us, in
+// frontmatter). Without it every line is plain text.
+const { items = [], heading = "The short version", html = false } = Astro.props;
 ---
 
 {
@@ -10,7 +12,7 @@ const { items = [], heading = "The short version" } = Astro.props;
       <h2 id="tk-heading">{heading}</h2>
       <ul>
         {items.map((t) => (
-          <li>{t}</li>
+          html ? <li set:html={t} /> : <li>{t}</li>
         ))}
       </ul>
     </aside>

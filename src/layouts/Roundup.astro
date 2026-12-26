@@ -5,6 +5,11 @@ import { crumbsFor } from "../data/site.js";
 import Takeaways from "../components/Takeaways.astro";
 import Faq from "../components/Faq.astro";
 import EndLinks from "../components/EndLinks.astro";
+import RoundupEntries from "../components/RoundupEntries.astro";
+import AuthorLine from "../components/AuthorLine.astro";
+import FlowBody from "../components/FlowBody.astro";
+import "../styles/article-text.css";
+import { prepareTables } from "../lib/tables.js";
 // Loaded when the page renders, not when this file loads: posts.js reads every
 // content page, and a page that uses this layout must finish loading first.
 const { picks, formatDate } = await import("../lib/posts.js");
@@ -34,7 +39,14 @@ const list = {
   })),
 };
 
-const jsonld = faq.length
+// A page with `flow: true` writes its own order: its text holds markers where
+// the shared blocks go (see FlowBody.astro). Without it the layout sets the order.
+const flow = !!f.flow;
+// the page text, with its tables prepared for the article style
+const text = prepareTables(await Astro.slots.render("default"));
+
+// A page can give its own structured data in `schema` (a list of items).
+const jsonld = f.schema ? f.schema : faq.length
   ? [list, {
       "@type": "FAQPage",
       mainEntity: faq.map((q) => ({
@@ -46,7 +58,7 @@ const jsonld = faq.length
 ---
 
 <Layout
-  title={`${f.title} | Thinking Gravity`}
+  title={f.seoTitle ?? `${f.title} | Thinking Gravity`}
   description={f.description}
   keywords={`${f.keyword ?? ""}${f.keywords ? ", " + f.keywords : ""}`}
   image={f.image}
@@ -59,10 +71,9 @@ const jsonld = faq.length
 
     <p class="eyebrow">Roundup</p>
     <h1>{f.title}</h1>
-    <p class="standfirst">{f.description}</p>
+    <p class="standfirst">{f.standfirst ?? f.description}</p>
 
     <p class="stamp">
-      <Byline />
       <span class="checked">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
@@ -74,11 +85,19 @@ const jsonld = faq.length
         </svg>
         Facts checked {formatDate(f.checked ?? f.date)}
       </span>
-      {f.readingTime && <span>{f.readingTime}</span>}
+      {/* `stampOnly: true` shows only the two badges */}
+      {!f.stampOnly && f.readingTime && <span>{f.readingTime}</span>}
       <span class="no-aff">No affiliate links</span>
+      {!f.stampOnly && <Byline />}
     </p>
   </div>
 
+  {flow ? (
+    <section class="shell body flow">
+      <FlowBody html={text} f={f} />
+    </section>
+  ) : (
+    <>
   {
     (f.takeaways ?? []).length > 0 && (
       <section class="shell tk-wrap">
@@ -151,43 +170,7 @@ const jsonld = faq.length
     entries.length > 0 && (
       <section class="shell list-wrap" aria-labelledby="list-heading">
         <h2 id="list-heading" class="sec-title">The list</h2>
-        <ol class="entries">
-          {entries.map((e, i) => (
-            <li>
-              <div class="e-head">
-                <span class="e-num">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{e.name}</h3>
-                  {e.bestFor && <p class="e-best">Best for {e.bestFor}</p>}
-                </div>
-                {e.price && <span class="e-price">{e.price}</span>}
-              </div>
-
-              {e.what && <p class="e-what">{e.what}</p>}
-
-              <dl class="e-facts">
-                {e.good && (
-                  <div class="good">
-                    <dt>What it is good at</dt>
-                    <dd>{e.good}</dd>
-                  </div>
-                )}
-                {e.bad && (
-                  <div class="bad">
-                    <dt>What it is bad at</dt>
-                    <dd>{e.bad}</dd>
-                  </div>
-                )}
-                {e.skip && (
-                  <div class="e-skip">
-                    <dt>Who should skip it</dt>
-                    <dd>{e.skip}</dd>
-                  </div>
-                )}
-              </dl>
-            </li>
-          ))}
-        </ol>
+        <RoundupEntries entries={entries} />
       </section>
     )
   }
@@ -213,12 +196,12 @@ const jsonld = faq.length
 
   <!-- ---------------- author's own words ---------------- -->
   <section class="shell body">
-    <div class="prose">
-      <slot />
-    </div>
+    <div class="prose read" set:html={text} />
     <Faq items={faq} />
     <EndLinks />
   </section>
+    </>
+  )}
 
   <!-- ---------------- what would change this ---------------- -->
   {
@@ -232,6 +215,10 @@ const jsonld = faq.length
       </section>
     )
   }
+
+  <div class:list={["shell", "al-wrap", { "al-flow": flow }]}>
+    <AuthorLine />
+  </div>
 
   {
     more.length > 0 && (
@@ -278,7 +265,7 @@ const jsonld = faq.length
   h1 {
     margin: 0.9rem 0 0;
     font-size: var(--fs-article);
-    line-height: 1.1;
+    line-height: 1.18;
   }
 
   .standfirst {
@@ -324,8 +311,26 @@ const jsonld = faq.length
   }
 
   .sec-title {
-    font-size: var(--fs-h2);
-    line-height: 1.16;
+    font-size: var(--fs-read-h2);
+    line-height: 1.18;
+  }
+
+  /* a page that sets its own order reads as one column, under its title */
+  .flow,
+  .al-flow {
+    max-width: 820px;
+  }
+
+  .flow :global(.faq) {
+    max-width: none;
+  }
+
+  .flow :global(.takeaways) {
+    margin: 2rem 0 0;
+  }
+
+  .flow :global(.entries) {
+    margin-top: 28px;
   }
 
   /* ---------- method ---------- */
@@ -435,119 +440,6 @@ const jsonld = faq.length
 
   .cmp td {
     color: #39564e;
-  }
-
-  /* ---------- entries ---------- */
-
-  .entries {
-    list-style: none;
-    max-width: 900px;
-    margin: 1.75rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .entries > li {
-    padding: 1.6rem 1.75rem 1.75rem;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: #fff;
-  }
-
-  .e-head {
-    display: flex;
-    flex-wrap: wrap; /* on a phone the price moves under the name */
-    align-items: flex-start;
-    gap: 0.6rem 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .e-num {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: var(--fs-label);
-    line-height: 1.3;
-    color: var(--cyan);
-    padding-top: 0.4rem;
-  }
-
-  .e-head h3 {
-    font-size: var(--fs-h3);
-    line-height: 1.24;
-  }
-
-  .e-best {
-    margin: 0.3rem 0 0;
-    font-weight: 600;
-    font-size: var(--fs-body);
-    color: var(--blue);
-  }
-
-  .e-price {
-    margin-left: auto;
-    flex: none;
-    padding: 0.3rem 0.7rem;
-    border-radius: 999px;
-    background: #f8eccd;
-    font-weight: 600;
-    font-size: var(--fs-small);
-    line-height: 1.5;
-    color: #39564e;
-    white-space: nowrap;
-  }
-
-  .e-what {
-    margin: 1rem 0 0;
-    font-size: var(--fs-body);
-    line-height: 1.65;
-    color: #2f4a42;
-  }
-
-  .e-facts {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-    margin: 1.25rem 0 0;
-  }
-
-  @media (min-width: 820px) {
-    .e-facts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-  }
-
-  .e-facts > div {
-    padding-left: 0.9rem;
-    border-left: 3px solid var(--line);
-  }
-
-  .e-facts .good {
-    border-left-color: #35a877;
-  }
-
-  .e-facts .bad {
-    border-left-color: #d98b6a;
-  }
-
-  .e-facts .e-skip {
-    border-left-color: #7f948a;
-  }
-
-  .e-facts dt {
-    font-weight: 600;
-    font-size: var(--fs-label);
-    line-height: 1.3;
-    color: var(--slate);
-  }
-
-  .e-facts dd {
-    margin: 0.35rem 0 0;
-    font-size: var(--fs-body);
-    line-height: 1.55;
-    color: #2f4a42;
   }
 
   /* ---------- excluded ---------- */

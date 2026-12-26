@@ -1,0 +1,59 @@
+---
+// The text of a page that sets its own order (`flow: true` in frontmatter).
+// The text holds markers where shared blocks go, and this component puts the
+// block there, filled from the page's frontmatter:
+//
+//   <div data-block="takeaways"></div>   "The short version"   (takeaways:)
+//   <div data-block="entries"></div>     numbered roundup boxes (entries:)
+//   <div data-block="entries" data-group="team"></div>
+//                                        only the entries with group: "team",
+//                                        numbered on from the earlier groups
+//   <div data-block="board"></div>       task board            (board:)
+//   <div data-block="timeline"></div>    dated timeline        (timeline:)
+//   <div data-block="steps"></div>       numbered steps        (steps:)
+//   <div data-block="faq"></div>         FAQ                   (faq:, faqHeading:)
+//
+// The text between markers keeps the article style (<div class="prose read">).
+// Used by the article, news and Best Picks layouts.
+import Takeaways from "./Takeaways.astro";
+import RoundupEntries from "./RoundupEntries.astro";
+import TaskBoard from "./TaskBoard.astro";
+import Timeline from "./Timeline.astro";
+import StepFlow from "./StepFlow.astro";
+import Faq from "./Faq.astro";
+
+const { html = "", f = {} } = Astro.props;
+const all = f.entries ?? [];
+
+// split the text into prose and blocks, in order
+const marker = /<div data-block="(takeaways|entries|board|timeline|steps|faq)"(?: data-group="([\w-]+)")?><\/div>/g;
+const parts = [];
+let at = 0;
+for (const m of html.matchAll(marker)) {
+  parts.push({ prose: html.slice(at, m.index) });
+  parts.push({ block: m[1], group: m[2] });
+  at = m.index + m[0].length;
+}
+parts.push({ prose: html.slice(at) });
+
+const groupOf = (g) => {
+  const items = g ? all.filter((e) => e.group === g) : all;
+  return { items, start: items.length ? all.indexOf(items[0]) : 0 };
+};
+---
+
+{parts.map((p) =>
+  p.prose !== undefined
+    ? p.prose.trim() && <div class="prose read" set:html={p.prose} />
+    : p.block === "takeaways"
+      ? <Takeaways items={f.takeaways ?? []} heading={f.takeawaysHeading ?? "The short version"} html />
+      : p.block === "entries"
+        ? <RoundupEntries entries={groupOf(p.group).items} start={groupOf(p.group).start} />
+        : p.block === "board"
+          ? <TaskBoard columns={f.board ?? []} />
+          : p.block === "timeline"
+            ? <Timeline {...(f.timeline ?? {})} />
+            : p.block === "steps"
+              ? <StepFlow {...(f.steps ?? {})} />
+              : <Faq items={f.faq ?? []} heading={f.faqHeading} html />
+)}

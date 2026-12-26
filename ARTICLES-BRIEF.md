@@ -40,7 +40,7 @@ Three structural things Azumo does not do:
 
 | Piece | Primary keyword | The angle nobody else took |
 |---|---|---|
-| The EU Just Moved Its Biggest AI Deadline | EU AI Act delay | What did not move, which is the part that still binds you in 2026 |
+| Does the EU AI Act Affect You If You Use AI at Work? | EU AI Act delay | What did not move, which is the part that still binds you in 2026 |
 | What Claude Opus 5 Changes For Developers | Claude Opus 5 | The rate card did not change but the default did, so the bill rose anyway |
 | Prompt Injection Still Breaks AI Agents | prompt injection | Why this is architectural rather than a prompt you can write better |
 | The Numbers Behind The 2026 AI Index | AI Index 2026 | Reading a data report against itself instead of repeating its headline |

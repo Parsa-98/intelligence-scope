@@ -1,180 +1,222 @@
 ---
 layout: ../../layouts/Roundup.astro
-title: "Best Large Language Models For Real Work"
-short: "Best large language models"
+title: "Best LLMs in 2027, Ranked by Performance on Real Tasks"
+short: "Best LLMs in 2027"
 group: "models"
-description: "Eight models worth running in production, what each one is actually good at, and why the price on the rate card is not the price you end up paying."
+description: "Which LLM is best for writing, Excel, PDFs and office work in 2027? See the winner for each task, the best free AI and the weak point of each one."
+standfirst: "The winner for each work task, the best free choice, and what each AI does badly."
 date: "2026-08-09"
-checked: "2026-08-09"
+updated: "2026-12-26"
+checked: "2026-12-26"
 readingTime: "12 min read"
 image: "/img/illustrations/best/best-large-language-models-three-typewriters.webp"
-keyword: "best large language models"
-keywords: "best LLMs 2026, LLM pricing comparison, Claude Opus 5 price, GPT-5.6 pricing, Gemini 2.5 Flash cost, DeepSeek V4 pricing, open weight models"
-handsOn: false
-methodHeading: "How we built this list"
-method: "Every price here was read off the vendor's own pricing page on 9 August 2026, not off an aggregator. The four pages are linked in the article below. Where a vendor publishes tiered pricing, we quote the tier a normal request falls into and say so. Where we could not confirm a number at source, the model is in the section at the bottom explaining what we left out rather than in the list with a guess attached."
-criteria:
-  - "The model is generally available, not in preview or waitlisted."
-  - "The vendor publishes a price we can read and quote."
-  - "It does something the others on the list do not, so eight entries means eight different jobs."
-  - "There is a documented context window and a documented output limit."
-  - "It is plausible as the model behind a product, not only as a demo."
+keyword: "best LLMs"
+keywords: "best LLM 2027, best AI for work, best free AI, best AI for Excel, best AI for writing, ChatGPT vs Claude vs Gemini"
+# This page sets its own order: the data-block markers in the text below
+# show where "The short version", the roundup boxes and the FAQ go.
+flow: true
 takeaways:
-  - "The spread between the cheapest and the most expensive model here is 178 to one on output tokens. Almost no workload justifies the top of that range."
-  - "Output tokens cost roughly five to ten times what input tokens cost, so what your product writes matters more to the bill than what it reads."
-  - "A price per token is not a price per word. Anthropic states its newer models produce about 30% more tokens for the same text, which raises the real cost without moving the rate card."
-  - "Claude Sonnet 5 is on introductory pricing until 31 August 2026. On 1 September it goes from $2 and $10 to $3 and $15 per million tokens."
-  - "Vendor benchmark scores tell you where a lab spent its effort. They do not tell you what will happen on your data."
+  - "<strong>ChatGPT</strong> ranks first for everyday questions, writing and PDFs. You need a paid plan for its best model."
+  - "<strong>Claude</strong> ranks first for office work and Excel. Its free model is also the best free AI for office work."
+  - "<strong>Gemini</strong> ranks first for Google Sheets and for facts, because it makes up the fewest answers."
+  - "<strong>All three</strong> have a main plan for about $20 a month. Start free, and pay only if you hit a limit every week."
 entries:
-  - name: "Claude Opus 5"
-    bestFor: "long agent runs and code that has to survive review"
-    price: "$5 / $25 per M"
-    what: "Anthropic's flagship, released 24 July 2026 with a one million token context window and extended thinking turned on by default. The reported gains at launch were concentrated in agentic work rather than knowledge tests, which is an unusually specific claim for a launch and matches what the model is being sold for."
-    good: "Multi step tool use, operating software, and holding a large codebase in context without a retrieval layer in front of it."
-    bad: "Cost control. Thinking tokens bill as output at $25 per million, and above high effort you cannot switch thinking off at all."
-    skip: "Anyone doing single turn text generation. You will pay for reasoning you did not need on a task that never required it."
-  - name: "GPT-5.6 Sol"
-    bestFor: "one default model across mixed work"
-    price: "$2.50 / $15 per M"
-    what: "OpenAI's current top text model, listed at $2.50 per million input tokens and $15 per million output, with short and long context options at 128k and 200k tokens. Cached input bills at a tenth of the standard rate, which matters more than it sounds if your prompts share a long preamble."
-    good: "Being the model you do not have to think about. Broad competence, a large ecosystem of tooling, and the cheapest cached input arrangement of anything at this tier."
-    bad: "Context length. A 200k ceiling is half what Anthropic, Google and DeepSeek offer, and long document work will hit it."
-    skip: "Teams whose main workload is one enormous document at a time. Buy context, not brand."
-  - name: "Gemini 2.5 Pro"
-    bestFor: "long documents without paying flagship rates"
-    price: "$1.25 / $10 per M"
-    what: "Google prices this in two bands. Requests under 200,000 tokens bill at $1.25 input and $10 output per million; above that it steps to $2.50 and $15. That is an unusual pricing shape and it rewards anyone willing to chunk their work."
-    good: "Analysis over long inputs at a price that undercuts every other model in its capability class, provided you stay under the tier boundary."
-    bad: "The cliff. Cross 200,000 tokens on a request and the price doubles with no warning in the response."
-    skip: "Anyone who cannot control input length, because the tier boundary turns an unpredictable prompt into an unpredictable invoice."
-  - name: "Claude Sonnet 5"
-    bestFor: "everyday production work behind a product"
-    price: "$2 / $10 per M"
-    what: "The workhorse of Anthropic's range, at a fifth of Opus pricing with a 200k context window. The important detail is temporary: $2 and $10 is introductory pricing that runs to 31 August 2026, after which the published rate becomes $3 and $15."
-    good: "Drafting, summarising, classification with reasoning attached, and most of what a shipped feature actually asks a model to do."
-    bad: "Anything that needs the full million token window, and anything where a 50% price rise in three weeks would break your unit economics."
-    skip: "Teams budgeting past September on the introductory number. Model the September price, not the one on the page today."
-  - name: "Gemini 2.5 Flash"
-    bestFor: "high volume work that still needs a big window"
-    price: "$0.30 / $2.50 per M"
-    what: "A million token context window at thirty cents per million input tokens. That combination does not otherwise exist at this price. Audio input is billed separately and higher, at $1.00 per million, which is easy to miss."
-    good: "Processing a lot of material cheaply. Support transcripts, document piles, log analysis, anything where volume is the problem and depth is not."
-    bad: "Hard reasoning. This is a fast model at a fast model's price and it behaves like one under pressure."
-    skip: "Anyone whose failure mode is an expensive wrong answer rather than a slow one."
-  - name: "DeepSeek V4 Pro"
-    bestFor: "reasoning at the lowest credible price"
-    price: "$0.435 / $0.87 per M"
-    what: "A million token context, a 384,000 token maximum output, and output priced at eighty seven cents per million. Cache hits on input drop to $0.003625 per million, which is not a typo. DeepSeek's own documentation warns that pricing is expected to rise significantly in the near future."
-    good: "Long generation. Nothing else on this list lets you produce hundreds of thousands of tokens without the bill becoming the project's main risk."
-    bad: "Planning around. A vendor telling you in its own docs that prices are going up substantially is a vendor telling you not to build a business model on this number."
-    skip: "Organisations with data residency requirements or a procurement process that will ask where the inference runs."
-  - name: "GPT-5.6 Luna"
-    bestFor: "classification, extraction and other narrow jobs at scale"
-    price: "$0.10 / $0.60 per M"
-    what: "The small end of OpenAI's current family, at ten cents per million input tokens. It is not a general assistant and it is not sold as one. It is what you put behind a task that runs ten million times and produces twelve words each time."
-    good: "Structured extraction, routing, tagging, first pass filtering, and anything where the output is short and the volume is enormous."
-    bad: "Open ended work. Ask it to reason and it will produce something confident and shallow."
-    skip: "Anyone using it as their only model. It belongs in front of a bigger one, not instead of it."
-  - name: "Kimi K3"
-    bestFor: "teams that need the weights, not just the API"
-    price: "$2.80 / $14 per M"
-    what: "Moonshot's flagship, an open weight multimodal reasoning model with a one million token context window and weights published on Hugging Face. Prices quoted here are the OpenRouter listing, because Moonshot's own pricing pages did not give us a figure we could quote directly."
-    good: "The exit. You can run it yourself, audit it, fine tune it, and keep working if the hosted endpoint disappears."
-    bad: "Self hosting economics. Open weights are only cheap once you are running enough volume to justify the hardware, and most teams never get there."
-    skip: "Anyone treating open weights as a discount rather than as a form of insurance. As a hosted API it is not the cheapest thing here."
-excludedHeading: "What we left out, and why"
-excluded:
-  - name: "Claude Fable 5 and Claude Mythos 5"
-    why: "Both list at $10 and $50 per million, twice Opus 5 on input and output, with a 200k context window rather than a million. We could not identify a job on this list where that trade is the right one, so recommending them would have meant inventing a use case."
-  - name: "GPT-5.5 Pro and GPT-5.4 Pro"
-    why: "Listed at $15 and $90 per million. Both may well be worth it for a specific class of hard problem, but we have no way to demonstrate that from published material, and a $90 output rate deserves evidence rather than a shrug."
-  - name: "Gemini 3.1 Pro Preview"
-    why: "Priced and documented, but still labelled preview. Preview models change behaviour and pricing without the notice period a production system needs."
-  - name: "Qwen and GLM families"
-    why: "Widely used and frequently cheaper than anything here, but we could not read a current price off the vendor's own documentation in a form we were willing to quote. That is a limit of our checking, not a judgement on the models."
-  - name: "Grok 4.5"
-    why: "Aggregators list it at $2 and $6 per million with a 500k window, which would place it well. We could not confirm that at source before publishing."
+  - name: "Claude Fable 5.2"
+    bestFor: "long office tasks and Excel"
+    price: "$100 a month"
+    what: "It scores 1,442, the highest work score of all. It also passed more Excel tasks than any other AI, 70.0%."
+    good: "Long tasks with many steps, Excel files and coding."
+    bad: "Speed. A typical task takes about 30 minutes. It also makes up an answer 59% of the time when it doesn't know."
+    skip: "Anyone with short questions. Claude Sonnet 5.6 is free and faster."
+  - name: "ChatGPT with GPT-6.3 Astra"
+    bestFor: "writing, PDFs and everyday questions"
+    price: "$20 a month"
+    what: "It scores 1,393 for office work. It also comes first in the tests for writing, PDFs and everyday questions."
+    good: "Doing many different jobs well with one $20 plan."
+    bad: "Saying “I don't know”. It makes up an answer 64% of the time. Its work score drops to 1,316 when it thinks for less time."
+    skip: "Anyone who wants to stay free. Free ChatGPT gives you GPT-6 Luna instead."
+  - name: "Claude Opus 5.6"
+    bestFor: "faster office work on a $20 plan"
+    price: "$20 a month"
+    what: "It scores 1,352. A typical task takes about 5 minutes, and Fable 5.2 needs about 30."
+    good: "Strong work in less time. It gets 76% of hard factual questions right."
+    bad: "Heavy use. The plan has a limit for every 5 hours and one for every week."
+    skip: "Anyone who is happy with free Claude. Sonnet 5.6 scores only 9 points less."
+  - name: "Claude Sonnet 5.6"
+    bestLine: "Best free AI for office work"
+    price: "Free"
+    what: "It scores 1,343 and it's the normal model on the free Claude plan. It has the highest work score of the three free models."
+    good: "Reports, emails and writing without paying."
+    bad: "Long days. You will hit the free limit if you use it for hours."
+    skip: "People who chat all day. Free ChatGPT has no limit for normal text chats."
+  - name: "Gemini 4 Neon"
+    bestFor: "Google Sheets"
+    price: "$19.99 a month"
+    what: "It scores 1,325. It also passed 70.4% of the Google Sheets tasks, and Claude passed 55.5%."
+    good: "Work inside Google Sheets, and careful answers."
+    bad: "Excel. It passed 63.6% of the tasks there, behind Claude."
+    skip: "Anyone who works in Excel all day."
+  - name: "Gemini 4 Carbon"
+    bestFor: "careful answers"
+    price: "From $99.99 a month"
+    what: "It scores 1,299. It makes up an answer only 11% of the time when it doesn't know, the lowest in this list."
+    good: "Saying “I don't know”. It's also tied for first place in writing."
+    bad: "Price. You need the AI Ultra plan."
+    skip: "Most people. Gemini 4 Neon costs $19.99 and is almost as careful."
+  - name: "Gemini Helium"
+    bestLine: "Best free AI for everyday questions"
+    price: "Free"
+    what: "It scores 1,260. This is an early score, so it may still move."
+    good: "Everyday questions. It also makes up the fewest answers of the free models, 18%."
+    bad: "Choice. On the free plan, Google decides when you get Helium and when you get a lighter model."
+    skip: "Anyone with long files. Free Gemini reads roughly 24,000 words at once."
+  - name: "ChatGPT with GPT-6 Luna"
+    bestFor: "unlimited free chats"
+    price: "Free"
+    what: "It scores 1,095, which is place 51 of 70 on the full list. This is the model you get on free ChatGPT."
+    good: "Quick questions all day. Normal text chats have no message limit."
+    bad: "Facts. It gets 40% of hard questions right and makes up an answer 79% of the time when it doesn't know."
+    skip: "Anyone who writes reports or works with files. Try free Claude or free Gemini first."
 faq:
-  - q: "Which large language model is best overall in 2026?"
-    a: "There is no single answer, and any list that gives you one is selling something. Claude Opus 5 is the strongest choice for long agent runs and serious code work. GPT-5.6 Sol is the safest single default across mixed workloads. Gemini 2.5 Flash and DeepSeek V4 Pro win on price for high volume work. The right question is which job you are buying for, not which model is best."
-  - q: "Why is output so much more expensive than input?"
-    a: "Reading a prompt can be processed in parallel across the whole sequence. Writing a response happens one token at a time, and each new token requires another pass through the model. The pricing reflects the compute, and the ratio sits between five and ten to one on every model in this list."
-  - q: "Does a lower price per token mean a lower bill?"
-    a: "Not reliably. Different models split the same text into different numbers of tokens, so two models at the same rate can produce different invoices for identical work. Anthropic states that its models from Claude 4.7 onward produce roughly 30% more tokens for the same text than earlier ones. Benchmark on your own prompts before you trust a rate card."
-  - q: "Are open weight models cheaper than hosted APIs?"
-    a: "Only above a volume threshold most teams never reach. Kimi K3 as a hosted API costs more than several closed models here. The reason to take open weights seriously is control, portability and the ability to keep running when a vendor changes its mind, not the price."
-  - q: "How often do these prices change?"
-    a: "Often enough that any list like this has a shelf life. In the three weeks before publication, one model on this list moved to a scheduled price rise and one vendor stated in its own documentation that increases were coming. Read the vendor page before you commit to a budget."
-revisit: "A general availability launch from any of the four vendors, the Claude Sonnet 5 price change on 1 September 2026, the DeepSeek increase its documentation already warns about, or a credible independent evaluation that contradicts the vendor benchmarks we have had to rely on for capability claims."
+  - q: "Is ChatGPT still the best AI in 2027?"
+    a: "For everyday questions, writing and PDFs, yes. For office work and Excel, Claude is ahead. For Google Sheets and facts, Gemini is ahead. The winning ChatGPT model, GPT-6.3 Astra, needs a paid plan."
+  - q: "Is ChatGPT an LLM?"
+    a: "Not exactly. ChatGPT is the app. The LLM is the model inside it, such as GPT-6.3 Astra. Read <a href=\"/articles/what-is-a-large-language-model/\">what a large language model is</a> for the simple version."
+  - q: "What is the most powerful LLM right now?"
+    a: "Claude Opus 5.6 is first on the <a href=\"https://artificialanalysis.ai/leaderboards/models\" rel=\"noopener\" target=\"_blank\">Artificial Analysis Intelligence Index</a> with 65 points. Claude Fable 5.2 has 62 and GPT-6.3 Astra has 61. That index mixes work, coding, science and knowledge tests."
+  - q: "Why do rankings show different winners?"
+    a: "Each test measures something different. One asks people which answer they like. Another checks if a spreadsheet is correct. That's why we show a winner for each task."
+  - q: "Do I need to change my AI when a new model comes out?"
+    a: "No. Change only when your AI fails a task you do every week. Most apps move you to a newer model by themselves."
+# Structured data from best-llms-2027.html, used in place of the generated one.
+schema: [{"@type": "Article", "headline": "Best LLMs in 2027, Ranked by Performance on Real Tasks", "description": "Which LLM is best for writing, Excel, PDFs and office work in 2027? See the winner for each task, the best free AI and the weak point of each one.", "url": "https://thinkinggravity.com/best/best-large-language-models/", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Parsa Abbasi", "url": "https://thinkinggravity.com/about/", "image": "https://thinkinggravity.com/img/about/parsa-abbasi-author.webp", "jobTitle": "Founder of Thinking Gravity", "sameAs": ["https://www.linkedin.com/in/parsaabbasii/"]}, "publisher": {"@id": "https://thinkinggravity.com/#organization"}}, {"@type": "ItemList", "name": "The best LLMs of 2027, ranked by real office work", "itemListOrder": "https://schema.org/ItemListOrderAscending", "numberOfItems": 8, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Claude Fable 5.2"}, {"@type": "ListItem", "position": 2, "name": "ChatGPT with GPT-6.3 Astra"}, {"@type": "ListItem", "position": 3, "name": "Claude Opus 5.6"}, {"@type": "ListItem", "position": 4, "name": "Claude Sonnet 5.6"}, {"@type": "ListItem", "position": 5, "name": "Gemini 4 Neon"}, {"@type": "ListItem", "position": 6, "name": "Gemini 4 Carbon"}, {"@type": "ListItem", "position": 7, "name": "Gemini Helium"}, {"@type": "ListItem", "position": 8, "name": "ChatGPT with GPT-6 Luna"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ChatGPT still the best AI in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "For everyday questions, writing and PDFs, yes. For office work and Excel, Claude is ahead. For Google Sheets and facts, Gemini is ahead. The winning ChatGPT model, GPT-6.3 Astra, needs a paid plan."}}, {"@type": "Question", "name": "Is ChatGPT an LLM?", "acceptedAnswer": {"@type": "Answer", "text": "Not exactly. ChatGPT is the app. The LLM is the model inside it, such as GPT-6.3 Astra. Read what a large language model is for the simple version."}}, {"@type": "Question", "name": "What is the most powerful LLM right now?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Opus 5.6 is first on the Artificial Analysis Intelligence Index with 65 points. Claude Fable 5.2 has 62 and GPT-6.3 Astra has 61. That index mixes work, coding, science and knowledge tests."}}, {"@type": "Question", "name": "Why do rankings show different winners?", "acceptedAnswer": {"@type": "Answer", "text": "Each test measures something different. One asks people which answer they like. Another checks if a spreadsheet is correct. That's why we show a winner for each task."}}, {"@type": "Question", "name": "Do I need to change my AI when a new model comes out?", "acceptedAnswer": {"@type": "Answer", "text": "No. Change only when your AI fails a task you do every week. Most apps move you to a newer model by themselves."}}]}]
 ---
 
-Prices on this page were read on 9 August 2026 from the vendors themselves: [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [OpenAI](https://developers.openai.com/api/docs/pricing), [Google](https://ai.google.dev/gemini-api/docs/pricing) and [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing). They change often, so check before you budget.
+<p>The best LLM in 2027 depends on your task. An LLM (large language model) is the AI inside apps like ChatGPT, Claude and Gemini.</p>
 
-Everyone comparing models compares the wrong number. The rate card is the easiest thing to find and the least useful thing to know, because the price per token only becomes a price once you know how many tokens your work turns into, and that is a property of the model, not of your text.
+<div data-block="takeaways"></div>
 
-Start with the number that does decide the bill.
+<p>So which AI is best for work? Find your task in the table, open that AI, and read its weak point first. You don't need to follow every new model.</p>
 
-## Output is where the money goes
+<h2 id="best-llm-by-task">Which LLM is best for each work task in 2027?</h2>
 
-Input and output are not priced alike anywhere on this list. Reading a prompt can be processed across the whole sequence at once. Writing a reply happens one token at a time, and every token means another pass through the model. The pricing follows the compute.
+<p>Each row names the app first. The name in brackets is the model inside it. On a paid plan, you can choose the model from a menu in the app. On a free plan, the app usually chooses for you.</p>
 
-<figure class="chart">
-  <img src="/img/illustrations/charts/llm-input-vs-output.svg" alt="Grouped bar chart comparing input and output prices per million tokens for six large language models" width="680" height="338" loading="lazy" />
-  <figcaption>The gap between the pale bar and the solid one is the part of your bill you control by changing what the product writes, not by changing the prompt.</figcaption>
-</figure>
+<div class="tw"><table><thead><tr><th scope="col">Your task</th><th scope="col">Best AI</th><th scope="col">Best free choice</th><th scope="col">Weak point</th></tr></thead><tbody><tr><th scope="row" data-label="Your task">Everyday questions</th><td data-label="Best AI">ChatGPT (GPT-6.3 Astra)</td><td data-label="Best free choice">Gemini (Helium)</td><td data-label="Weak point">Astra is not on the free plan</td></tr><tr><th scope="row" data-label="Your task">Writing</th><td data-label="Best AI">ChatGPT (GPT-6.3 Astra)</td><td data-label="Best free choice">Claude (Sonnet 5.6)</td><td data-label="Weak point">Tied with Gemini 4 Carbon</td></tr><tr><th scope="row" data-label="Your task">Office work, such as turning notes into a report</th><td data-label="Best AI">Claude (Fable 5.2)</td><td data-label="Best free choice">Claude (Sonnet 5.6)</td><td data-label="Weak point">Slow, about 30 minutes for a typical task</td></tr><tr><th scope="row" data-label="Your task">PDFs and long documents</th><td data-label="Best AI">ChatGPT (GPT-6.3 Astra)</td><td data-label="Best free choice">No score yet</td><td data-label="Weak point">The newest Gemini models are not in the test</td></tr><tr><th scope="row" data-label="Your task">Excel</th><td data-label="Best AI">Claude (Fable 5.2)</td><td data-label="Best free choice">No score yet</td><td data-label="Weak point">Failed 3 tasks in 10</td></tr><tr><th scope="row" data-label="Your task">Google Sheets</th><td data-label="Best AI">Gemini (Gemini 4 Neon)</td><td data-label="Best free choice">No score yet</td><td data-label="Weak point">Failed 3 tasks in 10</td></tr><tr><th scope="row" data-label="Your task">Fewest made up facts</th><td data-label="Best AI">Gemini (Gemini 4 Carbon)</td><td data-label="Best free choice">Gemini (Helium)</td><td data-label="Weak point">Knows fewer answers than Claude, but guesses less</td></tr><tr><th scope="row" data-label="Your task">Images</th><td data-label="Best AI">OpenAI (GPT-Image-2.5)</td><td data-label="Best free choice">No score yet</td><td data-label="Weak point">Check every word inside the picture</td></tr></tbody></table></div>
 
-The ratio sits between five and ten to one across the board. That has a practical consequence most teams discover late: a product that reads a lot and says little is cheap almost regardless of which model it uses, and a product that generates long output is expensive almost regardless of how carefully you trim the prompt.
+<p class="note">“No score yet” means we found no independent test of the free version. It doesn't mean the free version can't do the task. Scores read on 26 December 2026.</p>
 
-If you are optimising cost, look at what your product writes before you look at what it reads.
+<h2 id="ranking">The best LLMs of 2027, ranked by real office work</h2>
 
-## The spread is wider than the capability gap
+<p>Claude Fable 5.2 is the best LLM for office work right now. It scores 1,442 on the <a href="https://arena.ai/leaderboard/agent/work" rel="noopener" target="_blank">Arena Work Index</a>, which follows more than 3 million real work sessions. ChatGPT with GPT-6.3 Astra is second with 1,393.</p>
 
-Laid out side by side, the range of output prices on this list is not subtle.
+<p><strong>Best value.</strong> GPT-6.3 Astra comes with a $20 plan, and Fable 5.2 is included from the $100 plan. Claude Sonnet 5.6 is free and ranks fourth.</p>
 
-<figure class="chart">
-  <img src="/img/illustrations/charts/llm-output-pricing.svg" alt="Horizontal bar chart of price per million output tokens for ten large language models, from Claude Fable 5 at fifty dollars to DeepSeek V4 Flash at twenty eight cents" width="680" height="430" loading="lazy" />
-  <figcaption>Ten models, one axis. The four at the bottom are not toys, they are the models most production traffic should be running on.</figcaption>
-</figure>
+<div data-block="entries"></div>
 
-From twenty eight cents to fifty dollars per million output tokens is a factor of 178. The capability difference between the top and the bottom of that range is real, and it is nowhere near 178 times.
+<p>We list only the current models you can open in ChatGPT, Claude and Gemini, at their best tested setting. We left out older versions.</p>
 
-That does not make the expensive models bad value. It means the question is never "which model is best" but "at what point does the extra capability pay for itself on this task", and for most tasks running at volume, the answer arrives sooner than people expect. Our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers why the benchmark scores that justify the premium are so hard to translate into your own workload.
+<p>In this test the AI plans the steps and uses tools by itself. That's what people call an AI agent. Read <a href="/articles/how-ai-agents-work/">how AI agents work</a>.</p>
 
-## A price per token is not a price per word
+<h3>What about DeepSeek, Kimi and Grok?</h3>
 
-Here is the part that almost no comparison mentions.
+<p>They sit between places 7 and 8 for office work. Kimi K3.2 Flash scores 1,223, DeepSeek V4.1 Flash 1,160 and Grok 4.7 scores 1,106. So all three beat the free ChatGPT model. DeepSeek and Kimi also share models that anyone can download, which is <a href="/articles/what-open-source-ai-means/">what open source AI means</a> in practice.</p>
 
-Models do not split text the same way. The same paragraph becomes a different number of tokens depending on whose tokeniser processes it, which means two models advertising the same rate can produce different invoices for identical work.
+<h2 id="how-we-ranked">How we ranked the best LLMs</h2>
 
-This is not speculation. [Anthropic's own pricing documentation](https://platform.claude.com/docs/en/about-claude/pricing) notes that models from Claude 4.7 onward use a newer tokeniser that produces roughly 30% more tokens for the same text than earlier models.
+<p>We ranked the best LLMs with scores from independent test groups, not from the companies that sell the models. Each score links to its source.</p>
 
-<figure class="chart">
-  <img src="/img/illustrations/charts/llm-tokenizer-effect.svg" alt="Bar chart showing an unchanged twenty five dollar list rate alongside an adjusted thirty two dollar fifty effective rate for the same text" width="680" height="164" loading="lazy" />
-  <figcaption>The third bar is our calculation, not a published price. It applies Anthropic's stated 30% token increase to the unchanged list rate to show the effect on the same body of text.</figcaption>
-</figure>
+<h3>What do the scores mean?</h3>
 
-The rate card held still. The unit it is denominated in did not. Anyone who moved from Claude Opus 4.6 to a newer model and found their costs up by about a third has just read the explanation.
+<ul><li><strong>Arena score.</strong> People see two answers without names and pick the better one. Strong models score about 1,400 to 1,600. A gap of 3 points is a tie. A gap of 70 is a clear lead.</li><li><strong>Arena Work Index.</strong> Arena follows real work sessions and checks if the AI finished the job.</li><li><strong>SpreadsheetBench.</strong> Each AI gets 247 spreadsheet tasks. The score is the share it passes.</li><li><strong>Hallucination rate.</strong> A hallucination is an answer the AI made up. Artificial Analysis asks 3,000 factual questions and counts how often the AI invents an answer when it doesn't know.</li></ul>
 
-The lesson generalises beyond one vendor. Before you commit to a model on price, run a few thousand of your own real prompts through each candidate and compare the token counts you are actually billed, not the rates you were quoted. Two hours of that will tell you more than any pricing table, including this one.
+<p>Want more detail? Read <a href="/articles/how-ai-models-are-evaluated/">how AI models are tested and scored</a>.</p>
 
-## What the benchmarks can and cannot settle
+<h3>What should you keep in mind?</h3>
 
-Capability claims on this page lean on vendor published figures, because that is largely what exists. When [Claude Opus 5 launched](/news/claude-opus-5-thinking-by-default/), the reported jumps were concentrated in agentic benchmarks, with FrontierBench going from 18.7% to 43.3% and computer use from 55.7% to 70.57%. Those are Anthropic's numbers, run by Anthropic.
+<ul><li><strong>Your app may do a little worse.</strong> Most tests use the strongest setting of each model.</li><li><strong>We did not run these tests.</strong> We read them, compare them and explain them.</li><li><strong>Claude helped us.</strong> We used Claude to research and write this page, and Claude is in the ranking. That's why we use only outside scores. No company paid for a place. See our <a href="/editorial-policy/">editorial policy</a>.</li></ul>
 
-That is still useful information. A lab choosing which benchmarks to publish is telling you where it spent its engineering budget, and that is a genuine signal about what the model is for. It is not an independent result and we do not present it as one.
+<h2 id="by-job">Best LLM for each job in 2027</h2>
 
-The number worth holding onto from that launch was the least flattering one. On Zapier's AutomationBench, which measures real workflow automation, the best available model scored 26%. Read next to a 96% on a curated software benchmark, that is the honest picture of where agents currently are.
+<h3>Best LLM for writing</h3>
 
-## How to choose in practice
+<p>ChatGPT with GPT-6.3 Astra is the best LLM for writing, with 1,549 points in the <a href="https://arena.ai/leaderboard/chat/text/creative-writing" rel="noopener" target="_blank">Arena writing test</a>, where people vote without seeing the names. Gemini 4 Carbon has 1,546, so it's a tie.</p>
 
-Four questions settle it faster than any list.
+<p>Both need a paid plan. For free, Claude Sonnet 5.6 has 1,509 and Gemini Helium has 1,504. The free ChatGPT model has 1,406.</p>
 
-**What does your product write?** Long output pushes you down the price column hard. Short output means you can afford a better model than you assumed.
+<p><strong>Weak point.</strong> The test is about creative writing, not company reports. Give the AI one sample of your own writing first. Our guide shows <a href="/use-ai/create/">how to write and create content with AI</a>.</p>
 
-**How long is your input, and can you control it?** If you cannot control it, avoid tiered pricing, because Gemini's boundary at 200,000 tokens turns an unpredictable prompt into an unpredictable bill.
+<h3>Best AI for PDFs and long documents</h3>
 
-**Does the work need reasoning, or does it need throughput?** These are different products at different prices, and using a reasoning model for extraction is the most common way to overspend. [How reasoning models work](/articles/how-reasoning-models-work/) explains what the extra money is buying.
+<p>ChatGPT with GPT-6.3 Astra is the best AI for PDFs, with 1,585 points in the <a href="https://arena.ai/leaderboard/chat/document" rel="noopener" target="_blank">Arena document test</a>. Claude Fable 5.1 is second with 1,513. That's a clear lead.</p>
 
-**What happens if this vendor changes the deal?** DeepSeek has already said prices are rising. Anthropic has a scheduled increase on 1 September. Open weights, covered in [what open source AI means](/articles/what-open-source-ai-means/), are the only answer to that question that does not depend on somebody else's roadmap.
+<p><strong>Weak point.</strong> The newest Gemini 4 models are not in this test yet. And free Gemini reads roughly 24,000 words at once (<a href="https://support.google.com/gemini/answer/16275805?hl=en" rel="noopener" target="_blank">32,000 tokens</a>), so split long files.</p>
 
-Most teams should run two models, not one: something small and cheap for the high volume path, and something strong for the cases that fail it. That is nearly always cheaper than picking a single model good enough for the hardest case and paying that rate for everything.
+<h3>Best AI for Excel and Google Sheets</h3>
+
+<p>Claude is the best AI for Excel, and Gemini is the best AI for Google Sheets. In <a href="https://spreadsheetbench.github.io/" rel="noopener" target="_blank">SpreadsheetBench</a>, Claude Fable 5.2 passed 70.0% of the Excel tasks. Gemini 4 Neon passed 70.4% of the Google Sheets tasks. Claude passed 55.5% there.</p>
+
+<figure class="chart bars"><p class="c-title">Claude wins in Excel, Gemini wins in Google Sheets</p><p class="c-sub">Share of 247 spreadsheet tasks each AI passed. Higher is better.</p><p class="c-key"><span><i class="on"></i>Winner</span><span><i></i>Others</span></p><p class="c-group">Excel</p><ul class="c-bars"><li><span class="c-name">Claude Fable 5.2</span><span class="c-track"><span class="c-bar on" style="width:87.5%"></span><b>70.0%</b></span></li><li><span class="c-name">Claude Sonnet 5.5</span><span class="c-track"><span class="c-bar" style="width:81.0%"></span><b>64.8%</b></span></li><li><span class="c-name">Claude Opus 5.5</span><span class="c-track"><span class="c-bar" style="width:80.5%"></span><b>64.4%</b></span></li><li><span class="c-name">Gemini 4 Neon</span><span class="c-track"><span class="c-bar" style="width:79.5%"></span><b>63.6%</b></span></li></ul><p class="c-group">Google Sheets</p><ul class="c-bars"><li><span class="c-name">Gemini 4 Neon</span><span class="c-track"><span class="c-bar on" style="width:88.0%"></span><b>70.4%</b></span></li><li><span class="c-name">Claude Fable 5.2</span><span class="c-track"><span class="c-bar" style="width:69.4%"></span><b>55.5%</b></span></li><li><span class="c-name">GPT-6.3 Astra</span><span class="c-track"><span class="c-bar" style="width:51.1%"></span><b>40.9%</b></span></li></ul><p class="c-src">Source: SpreadsheetBench 2 Verified, read 26 December 2026. The Google Sheets tests used a medium setting.</p><figcaption>Choose by where your file lives. Use Claude for Excel and Gemini for Google Sheets.</figcaption></figure>
+
+<p><strong>Weak point.</strong> Even the winners failed 3 tasks in 10. Check every formula before you send the file. For money work, start with <a href="/use-ai/finance/">how to use AI in finance</a>.</p>
+
+<h3>Best AI for everyday questions</h3>
+
+<p>ChatGPT with GPT-6.3 Astra leads for everyday questions, with 1,552 points in the <a href="https://arena.ai/leaderboard/chat/text" rel="noopener" target="_blank">Arena text test</a>. Gemini 4 Carbon is next with 1,529.</p>
+
+<p><strong>Weak point.</strong> This test shows which answer people like more, not which answer is true. You can find easy first tasks in <a href="/use-ai/everyday/">AI for everyday life</a>.</p>
+
+<h2 id="hallucinations">Which AI makes up the fewest facts?</h2>
+
+<p>Gemini makes up the fewest facts. When Gemini 4 Carbon doesn't know an answer, it invents one 11% of the time. GPT-6.3 Astra does it 64% of the time and Claude Fable 5.2 does it 59% of the time, in the <a href="https://artificialanalysis.ai/evaluations/omniscience" rel="noopener" target="_blank">Artificial Analysis test</a>.</p>
+
+<p>There's another side. Claude Fable 5.2 gets the most answers right, 79%. So Gemini is more careful, and Claude knows more.</p>
+
+<figure class="chart bars"><p class="c-title">Gemini makes up the fewest answers</p><p class="c-sub">How often each AI makes up an answer when it doesn't know. Lower is better.</p><p class="c-key"><span><i class="on"></i>Free model</span><span><i></i>Paid model</span></p><ul class="c-bars"><li><span class="c-name">Gemini 4 Carbon</span><span class="c-track"><span class="c-bar" style="width:13.8%"></span><b>11%</b></span></li><li><span class="c-name">Gemini 4 Neon</span><span class="c-track"><span class="c-bar" style="width:17.5%"></span><b>14%</b></span></li><li><span class="c-name">Gemini Helium</span><span class="c-track"><span class="c-bar on" style="width:22.5%"></span><b>18%</b></span></li><li><span class="c-name">Claude Opus 5.6</span><span class="c-track"><span class="c-bar" style="width:38.8%"></span><b>31%</b></span></li><li><span class="c-name">Claude Sonnet 5.6</span><span class="c-track"><span class="c-bar on" style="width:43.8%"></span><b>35%</b></span></li><li><span class="c-name">Claude Fable 5.2</span><span class="c-track"><span class="c-bar" style="width:73.8%"></span><b>59%</b></span></li><li><span class="c-name">GPT-6.3 Astra</span><span class="c-track"><span class="c-bar" style="width:80.0%"></span><b>64%</b></span></li><li><span class="c-name">GPT-6 Luna</span><span class="c-track"><span class="c-bar on" style="width:98.8%"></span><b>79%</b></span></li></ul><p class="c-src">Source: Artificial Analysis, AA-Omniscience, read 26 December 2026.</p><figcaption>Free ChatGPT makes up an answer more than 4 times as often as free Gemini.</figcaption></figure>
+
+<p class="note">These are hard questions, asked without web search. Your app can search the web, so your results may differ.</p>
+
+<p><strong>Weak point.</strong> No AI is safe to trust alone for health, legal or money questions. Learn <a href="/articles/how-to-check-ai-output/">how to check AI output</a> before you use an answer at work.</p>
+
+<h2 id="research-images-coding">Best AI for research, images and coding</h2>
+
+<ul><li><strong>Online research has no clear winner.</strong> The top three in the <a href="https://arena.ai/leaderboard/chat/search" rel="noopener" target="_blank">Arena search test</a> are only 10 points apart, and the newest models are not in it yet. Use the AI you have, ask for sources, and open them. Here is <a href="/articles/ai-search-engines-explained/">how AI search engines find answers</a>.</li><li><strong>OpenAI leads for images.</strong> GPT-Image-2.5, from the company behind ChatGPT, has 1,428 points for <a href="https://arena.ai/leaderboard/image/text-to-image" rel="noopener" target="_blank">making images</a> and 1,518 for editing them. Google's Nano Banana 3 has 1,341 and 1,471. See <a href="/articles/how-multimodal-ai-works/">how AI understands images and sound</a>.</li><li><strong>Claude Fable 5.2 leads for coding.</strong> It has 1,484 points in the <a href="https://arena.ai/leaderboard/agent/code" rel="noopener" target="_blank">Arena Coding Index</a>. If you don't code and want a simple web app from one prompt, GPT-6.3 Astra <a href="https://arena.ai/leaderboard/code/webdev" rel="noopener" target="_blank">leads that test</a>. For bigger projects, compare the <a href="/best/best-ways-to-hire-ai-development-help/">best ways to hire AI development help</a>.</li></ul>
+
+<h2 id="best-free-ai">Which free AI is best in 2027?</h2>
+
+<p>Claude is the best free AI for office work in 2027. Its free plan runs on Sonnet 5.6, which scores 1,343 on the Arena Work Index. Free ChatGPT runs on GPT-6 Luna, which scores 1,095. For writing and everyday questions, free Claude and free Gemini (Helium) are almost tied, and both beat free ChatGPT.</p>
+
+<div class="tw"><table><thead><tr><th scope="col">Free app</th><th scope="col">Model you get</th><th scope="col">Office work</th><th scope="col">Writing</th><th scope="col">Everyday questions</th><th scope="col">The catch</th></tr></thead><tbody><tr><th scope="row" data-label="Free app">Claude</th><td data-label="Model you get">Sonnet 5.6</td><td data-label="Office work">1,343</td><td data-label="Writing">1,509</td><td data-label="Everyday questions">1,492</td><td data-label="The catch">Limits for every 5 hours and every week</td></tr><tr><th scope="row" data-label="Free app">Gemini</th><td data-label="Model you get">Helium or a lighter model</td><td data-label="Office work">1,260</td><td data-label="Writing">1,504</td><td data-label="Everyday questions">1,497</td><td data-label="The catch">Google picks the model for you</td></tr><tr><th scope="row" data-label="Free app">ChatGPT</th><td data-label="Model you get">GPT-6 Luna</td><td data-label="Office work">1,095</td><td data-label="Writing">1,406</td><td data-label="Everyday questions">1,441</td><td data-label="The catch">Text chats are unlimited, but uploads are not</td></tr></tbody></table></div>
+
+<p>This is the part most rankings skip. The paid models win the tests, and the free plan often gives you a different model. If you chat all day, free ChatGPT is still the easy choice, because normal text chats have no message limit.</p>
+
+<h2 id="free-or-paid">Is it worth paying for ChatGPT, Claude or Gemini in 2027?</h2>
+
+<p>Pay only if you hit a limit every week, or if you work with files every day. All three main plans cost about $20 a month.</p>
+
+<div class="tw"><table><thead><tr><th scope="col">Plan</th><th scope="col">Price a month</th><th scope="col">What you gain</th></tr></thead><tbody><tr><th scope="row" data-label="Plan"><a href="https://help.openai.com/en/articles/6950777" rel="noopener" target="_blank">ChatGPT Plus</a></th><td data-label="Price a month">$20</td><td data-label="What you gain">GPT-6.3 Astra, the best for PDFs. Pick it in the model list or in the Work tab</td></tr><tr><th scope="row" data-label="Plan"><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude Pro</a></th><td data-label="Price a month">$20, or $17 if you pay for a year</td><td data-label="What you gain">Opus 5.6, number 3 for office work</td></tr><tr><th scope="row" data-label="Plan"><a href="https://gemini.google/subscriptions/" rel="noopener" target="_blank">Google AI Pro</a></th><td data-label="Price a month">$19.99</td><td data-label="What you gain">Gemini 4 Neon, the best in Google Sheets</td></tr></tbody></table></div>
+
+<ul><li><strong>None of them promises a fixed number of messages.</strong> Long chats, big files and strong models use up your limit faster.</li><li><strong>ChatGPT Go does not give you a stronger model.</strong> It costs $8 and runs GPT-6 Luna, the same as the free plan, with more uploads.</li><li><strong>Start with one month.</strong> Don't pay for a year before you know which limit you hit.</li></ul>
+
+<h2 id="how-to-choose">How do you choose the right LLM for you?</h2>
+
+<p>Test two AI apps with one real task from your week. It takes about 10 minutes, and it tells you more than any ranking.</p>
+
+<ol><li><strong>Pick a task you did last week.</strong> You already know what a good answer looks like.</li><li><strong>Paste the same prompt into two apps.</strong> Use the prompt below.</li><li><strong>Compare four things.</strong> Are the facts right? Did it follow every instruction? How much did you need to fix? Would you send it?</li></ol>
+
+<div class="prompt"><p>Prompt to copy</p><pre>I need to [task]. It is for [person].
+Use only the text below. Keep it under [number] words.
+If something is missing, tell me. Do not guess.
+Text: [paste your text]</pre></div>
+
+<p><strong>Before you paste.</strong> Remove names, passwords and client data. You'll find ready tasks for emails, reports and meetings in <a href="/use-ai/work/">AI for work</a>.</p>
+
+<p>And don't worry too much about the choice. In a <a href="https://hai.stanford.edu/news/most-americans-who-use-ai-chatbots-say-theyre-benefiting" rel="noopener" target="_blank">Stanford survey of 1,853 chatbot users</a>, the chatbot people used explained less than 1 percentage point of the difference in how much they benefited. What they used it for, and how much, mattered far more.</p>
+
+<div data-block="faq"></div>
+
+<h2 id="what-changed">What changed in this update</h2>
+
+<p><strong>26 December 2026.</strong> We rebuilt this list around real tasks instead of price per token. We added GPT-6.3 Astra, Gemini Helium, Claude Opus 5.6 and Claude Sonnet 5.6, all released in December 2026. We removed GPT-5.6 Sol, GPT-5.6 Luna, Gemini 2.5 and Claude Opus 5 because newer versions replaced them.</p>
+
+<p class="next"><strong>Your next step.</strong> Pick one task from the first table and try it today. Not sure where you stand with AI? <a href="/ai-skills-test/">Take the free AI skills test</a>.</p>

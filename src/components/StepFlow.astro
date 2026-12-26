@@ -1,0 +1,142 @@
+---
+// Numbered steps in a row, such as "The 4 parts of every AI agent": a title, an
+// optional example line, then up to four numbered steps across a line. The last
+// step is red. On a phone the steps run down a line instead. Driven by a
+// `steps:` block in a page's frontmatter, placed in the text with
+// <div data-block="steps"></div>.
+//
+//   steps:
+//     title: "The 4 parts of every AI agent"
+//     sub: "Example: an agent that sorts your customer emails"
+//     items:
+//       - title: "When it starts"
+//         text: "A new email arrives"
+const { title, sub, items = [] } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <figure class="steps">
+      {title && <p class="s-title">{title}</p>}
+      {sub && <p class="s-sub">{sub}</p>}
+      <ol style={`--n:${items.length}`}>
+        {items.map((s, i) => (
+          <li>
+            <span class="s-n" aria-hidden="true">{i + 1}</span>
+            <strong>{s.title}</strong>
+            <span class="s-text">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )
+}
+
+<style>
+  .steps {
+    margin: 28px 0 0;
+    padding: 24px 24px 20px;
+    border: 1px solid #e7dfc6;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .s-title {
+    font: 400 var(--fs-read-h3) / 1.25 var(--font-head);
+    font-synthesis: none;
+    color: var(--navy);
+  }
+
+  .s-sub {
+    margin-top: 4px;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: #415c54;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 20px 0 4px;
+    padding: 0;
+  }
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 22px 0 0;
+    border-top: 3px solid #bccdc0;
+  }
+
+  li:last-child {
+    border-top-color: #c8372d;
+  }
+
+  .s-n {
+    position: absolute;
+    top: -17px;
+    left: 0;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: #086859;
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--fs-label);
+    line-height: 31px;
+    text-align: center;
+  }
+
+  li:last-child .s-n {
+    background: #c8372d;
+  }
+
+  li strong {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
+    color: var(--navy);
+  }
+
+  .s-text {
+    font-size: var(--fs-label);
+    line-height: 1.45;
+    color: #2f4a42;
+  }
+
+  @media (max-width: 640px) {
+    .steps {
+      padding: 20px 18px 16px;
+    }
+
+    ol {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    li {
+      margin-left: 15px;
+      padding: 2px 0 22px 30px;
+      border-top: 0;
+      border-left: 3px solid #bccdc0;
+    }
+
+    li:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .s-n {
+      top: 0;
+      left: -17px;
+    }
+  }
+</style>

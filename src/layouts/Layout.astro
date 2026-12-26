@@ -147,7 +147,12 @@ const graph = [...baseGraph, ...extra, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 
         --fs-home: clamp(2.5rem, 1.37rem + 4.83vw, 4.75rem);
         --fs-page: clamp(2.125rem, 1.43rem + 2.95vw, 3.5rem);
-        --fs-article: clamp(1.9375rem, 1.4rem + 2.28vw, 3rem);
+        --fs-article: clamp(2rem, 5vw, 2.75rem);
+        /* headings and tables inside articles, guides, news and Best Picks
+           (src/styles/article-text.css) */
+        --fs-read-h2: clamp(1.5625rem, 3.6vw, 1.9375rem);
+        --fs-read-h3: 1.3125rem;
+        --fs-table: 1rem;
         --fs-h2: clamp(1.625rem, 1.31rem + 1.34vw, 2.25rem);
         --fs-h3: clamp(1.3125rem, 1.19rem + 0.54vw, 1.5625rem);
         --fs-h4: 1.1875rem;

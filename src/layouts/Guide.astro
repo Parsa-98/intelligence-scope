@@ -2,6 +2,9 @@
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
 import Byline from "../components/Byline.astro";
+import AuthorLine from "../components/AuthorLine.astro";
+import "../styles/article-text.css";
+import { prepareTables } from "../lib/tables.js";
 import { crumbsFor } from "../data/site.js";
 import Arrow from "../components/Arrow.astro";
 import EndLinks from "../components/EndLinks.astro";
@@ -69,6 +72,8 @@ const jsonld = faq.length
       })),
     }
   : graph;
+// the page text, with its tables prepared for the article style
+const text = prepareTables(await Astro.slots.render("default"));
 ---
 
 <Layout
@@ -87,7 +92,7 @@ const jsonld = faq.length
       <p class="eyebrow">{eyebrow}</p>
       <h1>{heading}</h1>
       <p class="lede">{lede}</p>
-      <p class="stamp"><Byline /> <span class="sep" aria-hidden="true">&middot;</span> Reviewed {formatDate(updated)}</p>
+      <p class="stamp"><Byline date={updated} /></p>
     </div>
 
     <figure class="head-art">
@@ -103,9 +108,10 @@ const jsonld = faq.length
       </ol>
     </aside>
 
-    <div class="prose">
-      <slot />
+    <div class="prose read">
+      <Fragment set:html={text} />
       <EndLinks />
+      <AuthorLine />
     </div>
   </section>
 
@@ -167,7 +173,7 @@ const jsonld = faq.length
   .head h1 {
     margin: 1rem 0 0;
     font-size: var(--fs-article);
-    line-height: 1.1;
+    line-height: 1.18;
   }
 
   .lede {

@@ -156,10 +156,8 @@ Copy this AI fact checking prompt:
 
 <div class="copy-box">
 <p class="copy-box-title">Prompt to copy</p>
-<pre>Compare the answer below with the source below. List every claim in the answer that the source does not support, contradicts or only partly supports. Quote the matching line from the source for each one. If there is no matching line, say so. Do not rewrite the answer.
-
-ANSWER: [paste the AI answer]
-
+<pre>Compare the answer below with the source below. List every claim in the answer that the source does not support, contradicts or only partly supports. Quote the matching line from the source for each one. If there is no matching line, say so. Do not rewrite the answer.&#10;
+ANSWER: [paste the AI answer]&#10;
 SOURCE: [paste the original source]</pre>
 </div>
 

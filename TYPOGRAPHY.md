@@ -21,7 +21,10 @@ They are defined in `src/layouts/Layout.astro`. Always use these names. Never wr
 | `--font-code` | monospace, only for real code and copyable prompts |
 | `--fs-home` | clamp(2.5rem, 1.37rem + 4.83vw, 4.75rem) |
 | `--fs-page` | clamp(2.125rem, 1.43rem + 2.95vw, 3.5rem) |
-| `--fs-article` | clamp(1.9375rem, 1.4rem + 2.28vw, 3rem) |
+| `--fs-article` | clamp(2rem, 5vw, 2.75rem) |
+| `--fs-read-h2` | clamp(1.5625rem, 3.6vw, 1.9375rem), H2 inside articles |
+| `--fs-read-h3` | 1.3125rem, H3 inside articles |
+| `--fs-table` | 1rem, tables inside articles |
 | `--fs-h2` | clamp(1.625rem, 1.31rem + 1.34vw, 2.25rem) |
 | `--fs-h3` | clamp(1.3125rem, 1.19rem + 0.54vw, 1.5625rem) |
 | `--fs-h4` | 1.1875rem |
@@ -37,7 +40,9 @@ They are defined in `src/layouts/Layout.astro`. Always use these names. Never wr
 |---|---|---|---|
 | Homepage heading | Caprasimo | `--fs-home` | 1.02 |
 | Page heading and big homepage section headings | Caprasimo | `--fs-page` | 1.06 |
-| Article title | Caprasimo | `--fs-article` | 1.1 |
+| Article title | Caprasimo | `--fs-article` | 1.18 |
+| H2 in articles, guides, news and Best Picks | Caprasimo | `--fs-read-h2` | 1.18 |
+| H3 in articles, guides, news and Best Picks | Figtree 700 | `--fs-read-h3` | 1.3 |
 | H2 | Caprasimo | `--fs-h2` | 1.16 |
 | H3 and card titles | Caprasimo | `--fs-h3` | 1.24 |
 | H4 | Figtree 700 | `--fs-h4` | 1.35 |
@@ -49,6 +54,10 @@ They are defined in `src/layouts/Layout.astro`. Always use these names. Never wr
 | Dates, captions, breadcrumbs, footer | Figtree | `--fs-small` | 1.5 |
 
 The site name next to the umbrella, and large numbers such as the test score, are also set in Caprasimo.
+
+## Article text
+
+Every article, guide, news story and Best Picks page uses `src/styles/article-text.css`, matched to best-llms-2027.html (26 December 2026). It covers headings, text size (`--fs-read`, `--fs-body` on phones), spacing, tables (`--fs-table`, cards on phones), prompt boxes and "Your next step" boxes. Their layouts wrap the text in `<div class="prose read">` and prepare tables with `src/lib/tables.js`. The author line at the end is `src/components/AuthorLine.astro`.
 
 ## Rules for Caprasimo
 

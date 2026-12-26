@@ -1,6 +1,8 @@
 ---
 // The About page. Its body is copied from about.html (the part between its START
-// and END comments) with the text unchanged. Fonts and colours come from the site.
+// and END comments) with the text unchanged. Fonts, sizes, the page width and the
+// gutters come from the site (--container, --gutter), so every section lines up
+// with the header and footer.
 import Layout from "../layouts/Layout.astro";
 import { crumbsFor } from "../data/site.js";
 
@@ -23,42 +25,67 @@ const jsonld = {
 <div class="ab">
 <style is:inline>
 .ab{--ab-ink:var(--tg-ink,#083f34);--ab-mute:var(--tg-mute,#39564e);--ab-line:var(--tg-line,#94a99a);--ab-head:var(--font-head);--ab-body:var(--font-body);
- background:var(--tg-bg,#fff9ea);color:var(--ab-ink);font:400 1.1875rem/1.7 var(--ab-body)}
-.ab *{box-sizing:border-box}.ab-col{max-width:720px;margin:0 auto;padding:0 20px}
+ background:var(--tg-bg,#fff9ea);color:var(--ab-ink);font:400 var(--fs-read)/1.7 var(--ab-body)}
+.ab *{box-sizing:border-box}
+.ab-w{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.ab-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(32px,5vw,72px);align-items:start}
+.ab-row p:first-child{margin-top:0}
+.ab-row+.ab-row{margin-top:clamp(40px,5vw,64px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--ab-line)}
+.ab-hero{padding-top:clamp(48px,7vw,88px)}
 .ab h1,.ab h2{font-family:var(--ab-head);font-weight:400;font-style:normal;font-synthesis:none;color:inherit;text-wrap:balance;margin:0}
-.ab h1{font-size:clamp(2.125rem,1.43rem + 2.95vw,3.5rem);line-height:1.08;letter-spacing:-.01em;padding-top:clamp(48px,7vw,88px)}
-.ab h2{font-size:clamp(1.625rem,1.31rem + 1.34vw,2.25rem);line-height:1.16;margin:56px 0 0}
-.ab p{margin:18px 0 0;text-wrap:pretty}.ab h1+p{margin-top:24px}
-.ab-pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;margin-top:40px}
-.ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}.ab-act .ab-btn{margin:0}.ab-in{color:#ffcf87;font-weight:600;font-size:1.0625rem;text-underline-offset:4px}.ab-in:hover{color:#ffe0ad}
-.ab-end{background:#073f35;color:#fff7e2;margin-top:clamp(64px,8vw,96px);overflow:hidden}
-.ab-duo{max-width:1184px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}.ab-say{padding:clamp(56px,7vw,92px) 0;align-self:center}
+.ab h1{font-size:var(--fs-page);line-height:1.08;letter-spacing:-.01em}
+.ab h2{font-size:var(--fs-h2);line-height:1.16;margin:0}
+.ab p{margin:18px 0 0;text-wrap:pretty}
+.ab-pic{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;border-radius:2px;margin:clamp(40px,5vw,64px) 0}
+.ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}.ab-act .ab-btn{margin:0}.ab-in{color:#ffcf87;font-weight:600;font-size:var(--fs-ui);text-underline-offset:4px}.ab-in:hover{color:#ffe0ad}
+.ab-team{margin-top:clamp(40px,5vw,64px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--ab-line)}
+.ab-jobs{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ab-line)}
+.ab-jobs li{padding:28px 26px 4px}.ab-jobs li:first-child{padding-left:0}.ab-jobs li:last-child{padding-right:0}.ab-jobs li+li{border-left:1px solid var(--ab-line)}
+.ab-jobs b{display:block;font:400 3.25rem/1 var(--ab-head);color:#c8372d}.ab-jobs h3{font:400 1.375rem/1.2 var(--ab-head);font-synthesis:none;color:inherit;margin:14px 0 0}
+.ab-jobs p{margin-top:10px;font-size:var(--fs-ui);line-height:1.6;color:var(--ab-mute)}
+.ab-end{background:#073f35;color:#fff7e2;margin-top:clamp(56px,7vw,88px);overflow:hidden}
+.ab-duo{max-width:var(--container);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,5vw,72px);align-items:end}.ab-say{padding:clamp(56px,7vw,92px) 0;align-self:center}
 .ab-me{position:relative;max-width:500px;width:100%;margin:clamp(40px,5vw,64px) 0 0 auto}.ab-me:before{content:"";position:absolute;left:4%;right:4%;top:2%;aspect-ratio:1;border-radius:50%;background:#e9a94f}.ab-me img{position:relative;display:block;width:100%;height:auto}
 .ab-end h2{margin:0}
-.ab-sign{font-family:var(--ab-head);font-size:1.5rem;line-height:1.3;margin-top:36px!important}.ab-sign span{display:block;font:400 1.0625rem/1.5 var(--ab-body);color:#c9dacb}
-.ab-btn{display:inline-block;margin-top:32px;background:#ffcf87;color:#083f34;border-radius:999px;padding:15px 28px;font:600 1.0625rem/1.3 var(--ab-body);text-decoration:none}.ab-btn:hover{background:#ffe0ad}
+.ab-sign{font-family:var(--ab-head);font-size:1.5rem;line-height:1.3;margin-top:36px!important}.ab-sign span{display:block;font:400 var(--fs-ui)/1.5 var(--ab-body);color:#c9dacb}
+.ab-btn{display:inline-block;margin-top:32px;background:#ffcf87;color:#083f34;border-radius:999px;padding:15px 28px;font:600 var(--fs-ui)/1.3 var(--ab-body);text-decoration:none}.ab-btn:hover{background:#ffe0ad}
 .ab a:focus-visible{outline:3px solid #c8372d;outline-offset:4px}
-.ab-more{max-width:1184px;margin:0 auto;padding:clamp(52px,6vw,80px) 20px clamp(60px,8vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;font-size:1.0625rem;line-height:1.6;color:var(--ab-mute)}
+.ab-more{max-width:var(--container);margin:0 auto;padding:clamp(52px,6vw,80px) var(--gutter) clamp(60px,8vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;font-size:var(--fs-ui);line-height:1.6;color:var(--ab-mute)}
 .ab-more h2{font-size:1.4375rem;margin:0;color:var(--ab-ink)}.ab-more p{margin-top:12px}.ab-more a{color:var(--ab-ink);font-weight:600;text-underline-offset:3px}
-@media(max-width:860px){.ab-duo{grid-template-columns:minmax(0,1fr);max-width:720px;gap:0}.ab-say{padding-bottom:8px}.ab-me{max-width:360px;margin:36px auto 0}.ab-more{grid-template-columns:minmax(0,1fr);max-width:720px}}
+@media(max-width:960px){.ab-jobs li+li{border-left:0}.ab-jobs{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.ab-jobs li,.ab-jobs li:first-child,.ab-jobs li:last-child{padding:24px 24px 24px 0;border-left:0;border-top:1px solid var(--ab-line)}}
+@media(max-width:560px){.ab-jobs{grid-template-columns:minmax(0,1fr)}.ab-jobs li,.ab-jobs li:first-child,.ab-jobs li:last-child{display:grid;grid-template-columns:52px minmax(0,1fr);padding:22px 0}.ab-jobs b{grid-row:1/3;font-size:2.75rem}.ab-jobs h3{margin-top:8px}}
+@media(max-width:860px){.ab-row{grid-template-columns:minmax(0,1fr)}.ab-row h1{margin-bottom:24px}.ab-row h2{margin-bottom:16px}.ab-pic{aspect-ratio:16/9}.ab-duo{grid-template-columns:minmax(0,1fr);gap:0}.ab-say{padding-bottom:8px}.ab-me{max-width:360px;margin:36px auto 0}.ab-more{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article>
-<div class="ab-col">
-<h1>I was afraid of falling behind on AI too</h1>
+<div class="ab-w">
+<div class="ab-row ab-hero"><h1>I was afraid of falling behind on AI too</h1><div>
 <p>Every week there’s a new AI model, a new tool and a new thing you “must” know. Many people look at all of it and feel the same fear: what if I’m already too late?</p>
 <p>I know that fear. One day, I was one of those people.</p>
 <p>So I had an idea. What if all the important things about AI were in one place, in simple words, and could take you from beginner to AI native? That’s how Thinking Gravity started.</p>
-<img class="ab-pic" src="/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp" width="828" height="466" alt="A person with a red umbrella standing where three paths lead to golden mountains">
-<h2>It started in a store</h2>
+</div></div>
+<img class="ab-pic" src="/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp" width="828" height="462" alt="A person with a red umbrella standing where three paths lead to golden mountains">
+<div class="ab-row"><h2>It started in a store</h2><div>
 <p>My name is Parsa Abbasi. I began my career in 2017 as a salesman. Later I became an assistant manager, and then the manager.</p>
 <p>As a manager, I always wanted to predict what our visitors would do. How many started from the left side of the store? Why did one part sell more than another? I studied the data, changed things based on what I saw, and our sales grew. I loved that feeling.</p>
 <p>But a store only has so many visitors. I wanted to understand more people.</p>
-<h2>From visitors to search</h2>
+</div></div>
+<div class="ab-row"><h2>From visitors to search</h2><div>
 <p>In 2020 I started learning SEO. The question was the same, but the store was now the whole internet. What are people looking for, and why?</p>
 <p>SEO taught me how to search well, how to find data I can trust, and how to turn it into something useful. That’s still how I work today, in SEO and in AI search.</p>
-<h2>Now I’m trying to understand AI</h2>
+</div></div>
+<div class="ab-row"><h2>Now I’m trying to understand AI</h2><div>
 <p>Today I work with AI every day. I build automated workflows with it, and I’m still curious about the same thing: how does it work, and how does it make its decisions?</p>
-<p>I’m still learning. There’s a lot to learn. Here I collect the parts that matter most, so your path can be easier than mine.</p>
+<p>I’m still learning. There’s a lot to learn. Here we collect the parts that matter most, so your path can be easier than mine.</p>
+</div></div>
+<section class="ab-team" id="team" aria-labelledby="ab-team-h">
+<div class="ab-row"><h2 id="ab-team-h">Now we’re a team of 8</h2><div><p>Thinking Gravity is a 100% free AI learning website made by a team of 8 people. Each of us has one clear job, so what you read is accurate and easy to follow.</p></div></div>
+<ul class="ab-jobs">
+<li><b>3</b><h3>R&amp;D specialists</h3><p>Research is all they do. They find the original source, check that it’s up to date and leave out what can’t be proven.</p></li>
+<li><b>2</b><h3>AI engineers</h3><p>They’re AI native. They build and test automations and AI agents, then add their own experience to our guides.</p></li>
+<li><b>2</b><h3>Content writers</h3><p>They turn the research and the tests into articles with clear steps and examples.</p></li>
+<li><b>1</b><h3>Founder</h3><p>That’s me. I take the hard parts and explain them in detail, step by step, until someone new to AI can follow them.</p></li>
+</ul>
+</section>
 </div>
 <div class="ab-end"><div class="ab-duo"><div class="ab-say">
 <h2>You’re not too late</h2>
@@ -72,7 +99,7 @@ const jsonld = {
 </div></div>
 </article>
 <div class="ab-more">
-<section><h2>How an article gets made</h2><p>We follow five steps, called the <a href="/#gravity-loop">Gravity Loop</a>. Research starts from primary sources where they exist: papers, model documentation and published evaluation code. Press releases are treated as claims, not as evidence.</p><p>AI tools are used in producing this site. Our <a href="/editorial-policy/">editorial policy</a> explains how, and what a person must check before anything is published.</p></section>
+<section><h2>How an article gets made</h2><p>Our team follows five steps, called the <a href="/#gravity-loop">Gravity Loop</a>. Research starts from primary sources where they exist: papers, model documentation and published evaluation code. Press releases are treated as claims, not as evidence.</p><p>AI tools are used in producing this site. Our <a href="/editorial-policy/">editorial policy</a> explains how, and what a person must check before anything is published.</p></section>
 <section><h2>Independence</h2><p>Thinking Gravity is independently owned and published. It carries no advertising and no sponsored content, and nothing on the site is written to promote a product.</p><p>If that ever changes, it will be disclosed here and on the article itself before you read a word of it.</p></section>
 <section><h2>Get in touch</h2><p>Corrections take priority over everything else. Story tips and reader questions go through the form on the <a href="/contact/">contact page</a>.</p></section>
 </div>

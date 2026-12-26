@@ -56,7 +56,7 @@ its primary source, and links down into the evergreen explainer that survives it
 
 | Article | Primary keyword | Intent | Evergreen page it feeds |
 |---|---|---|---|
-| The EU Just Moved Its Biggest AI Deadline | EU AI Act delay | Event + consequence | `/articles/how-ai-models-are-evaluated` |
+| Does the EU AI Act Affect You If You Use AI at Work? | EU AI Act delay | Event + consequence | `/articles/how-ai-models-are-evaluated` |
 | What Claude Opus 5 Changes For Developers | Claude Opus 5 | Launch analysis + pricing | `/articles/how-reasoning-models-work` |
 | Prompt Injection Still Breaks AI Agents | prompt injection | Research finding + mitigation | `/articles/how-ai-agents-work` |
 | The Numbers Behind The 2026 AI Index | AI Index 2026 | Data report read critically | `/articles/what-is-artificial-intelligence` |

@@ -1,12 +1,20 @@
 ---
-// "By Parsa Abbasi", linked to the About page, with the link to how articles
-// are checked beside it. Used on every article, guide, news story and Best
-// Picks page, so the wording and links stay the same everywhere.
+// The line under every article, guide, news story and Best Picks title:
+// "Facts checked" with the date the page already carries, then the link to how
+// articles are checked. Pass no date and only the link shows (Best Picks pages
+// show their checked date in their own badge). The author's name is at the end
+// of the page, in AuthorLine.astro.
+const { date = null, label = "Facts checked" } = Astro.props;
+const { formatDate } = await import("../lib/posts.js");
 ---
 
 <span class="byline">
-  By <a href="/about/">Parsa Abbasi</a>
-  <span class="dot" aria-hidden="true">&middot;</span>
+  {date && (
+    <>
+      <span>{label} <time datetime={date}>{formatDate(date)}</time></span>
+      <span class="dot" aria-hidden="true">&middot;</span>
+    </>
+  )}
   <a class="check" href="/editorial-policy/">How we check our articles</a>
 </span>
 
@@ -22,10 +30,6 @@
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  a:first-child {
-    font-weight: 600;
   }
 
   a:hover {

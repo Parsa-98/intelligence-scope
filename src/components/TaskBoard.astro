@@ -1,0 +1,117 @@
+---
+// The task board: up to four coloured columns that sort tasks by what they
+// need, such as "Fine", "Say it's AI", "Ask first" and "Banned". Driven by a
+// `board:` list in a page's frontmatter, placed in the text with
+// <div data-block="board"></div>. Two columns side by side, one on a phone.
+//
+//   board:
+//     - kind: ok        (ok = green, label = amber, ask = orange, no = red)
+//       title: "Fine"
+//       note: "No extra step under this law"
+//       items: ["Write or improve an email", "Translate a text"]
+const { columns = [] } = Astro.props;
+---
+
+{
+  columns.length > 0 && (
+    <div class="board">
+      {columns.map((c) => (
+        <section class={`b-${c.kind ?? "ok"}`}>
+          <p class="b-head">
+            <strong>{c.title}</strong>
+            {c.note && <span>{c.note}</span>}
+          </p>
+          <ul>
+            {(c.items ?? []).map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  section {
+    padding: 18px 20px 16px;
+    border: 1px solid #e7dfc6;
+    border-top: 6px solid;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .b-ok {
+    border-top-color: #35a877;
+  }
+
+  .b-label {
+    border-top-color: #e3a93c;
+  }
+
+  .b-ask {
+    border-top-color: #d98b6a;
+  }
+
+  .b-no {
+    border-top-color: #c8372d;
+  }
+
+  .b-head {
+    margin: 0 0 10px;
+  }
+
+  .b-head strong {
+    display: block;
+    font: 400 1.375rem / 1.2 var(--font-head);
+    font-synthesis: none;
+    color: var(--navy);
+  }
+
+  .b-head span {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: #415c54;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin: 0 0 7px;
+    font-size: var(--fs-ui);
+    line-height: 1.45;
+    color: #2f4a42;
+  }
+
+  .b-ok li::marker {
+    color: #35a877;
+  }
+
+  .b-label li::marker {
+    color: #e3a93c;
+  }
+
+  .b-ask li::marker {
+    color: #d98b6a;
+  }
+
+  .b-no li::marker {
+    color: #c8372d;
+  }
+
+  @media (max-width: 640px) {
+    .board {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

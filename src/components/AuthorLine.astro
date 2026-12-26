@@ -1,0 +1,55 @@
+---
+// The small author line at the end of every article, guide, news story and
+// Best Picks page: a 48px round photo and "Written by Parsa Abbasi", both
+// opening LinkedIn in a new tab. No box, no bio, no button.
+---
+
+<div class="author-line">
+  <a class="al-link" href="https://www.linkedin.com/in/parsaabbasii/" target="_blank" rel="author noopener">
+    <img class="al-photo" src="/img/about/parsa-abbasi-author.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+    <span>Written by <strong class="al-name">Parsa Abbasi</strong></span>
+  </a>
+</div>
+
+<style>
+  .author-line {
+    max-width: 44rem;
+    margin: 2.5rem 0 0;
+    font: 400 var(--fs-ui) / 1.4 var(--font-body);
+  }
+
+  .author-line .al-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #1f3d35;
+    text-decoration: none;
+  }
+
+  .author-line .al-photo {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffcf87;
+  }
+
+  .author-line .al-name {
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .author-line .al-link:hover .al-name {
+    color: #c8372d;
+  }
+
+  .author-line .al-link:focus-visible {
+    outline: 3px solid #c8372d;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+</style>

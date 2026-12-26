@@ -87,4 +87,4 @@ Set against a mitigation, each failure mode looks less mysterious and more like 
 
 ---
 
-The interesting engineering in agents is not the model. It is the scaffolding: what tools exist, how errors surface, where the limits sit, and who approves what. Products differ far more in that scaffolding than in which model they call.
+The interesting engineering in agents is not the model. It is the scaffolding: what tools exist, how errors surface, where the limits sit, and who approves what. [Products](/best/no-code-ai-agent-builders/) differ far more in that scaffolding than in which model they call.
